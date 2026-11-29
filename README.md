@@ -126,9 +126,9 @@ FORGE is MIT-licensed and local-first. The CLI, hooks, Shield, memory and loop r
 
 | Included | Count | What it gives you |
 |---|---:|---|
-| Agents | **49** | Planning, review, security, build repair, testing, docs, architecture, data, ML, mobile, payments and MCP specialists |
-| Skills | **76** | TDD, verification, research, security, agents and MCP, RAG and evals, plus stack skills installed only for the languages your repo uses |
-| Commands | **34** | `/plan`, `/verify`, `/review-pr`, `/race`, `/consult`, `/guard`, `/context-budget`, `/mcp-sync`, `/shield` and more |
+| Agents | **72** | Planning, review, security, threat modeling, privacy, auth, reliability, concurrency, IaC (Terraform, Kubernetes, Docker), build repair, testing, docs, architecture, data, ML, mobile, payments and MCP specialists |
+| Skills | **126** | TDD, verification, research, security, threat modeling, privacy, reliability, agents and MCP, RAG, evals and LLM cost, plus stack skills installed only for the languages your repo uses. Every skill passes the [catalog quality gate](#catalog-quality-gate) |
+| Commands | **42** | `/plan`, `/verify`, `/review-pr`, `/race`, `/consult`, `/guard`, `/threat-model`, `/test-gaps`, `/pr-describe`, `/shield` and more |
 | Rules | **26** | Always-on standards plus language rules for TypeScript, Python, Go, Rust, Java, Kotlin, PHP, Ruby, Swift, Dart, C#, React and Vue |
 | Harnesses | **10** | Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Cline and Zed, each in its native format |
 | Shield | **60 rules** | Permissions, hooks, MCP servers, prompt injection, secrets and CI across 11 tools, with SARIF output and a CI gate |
@@ -155,7 +155,7 @@ Run these inside Claude Code. No Node.js or CLI needed:
 /plugin install forge@forge
 ```
 
-You get all 49 agents (`forge-*`), 76 skills and 34 commands (`/forge:plan`, `/forge:verify`, `/forge:review-pr` …). The plugin also has the Guard and prompt secret guard hooks, which turn on once the FORGE CLI below is on your PATH and do nothing until then. Rules, Shield, the verified loop, the agent race and support for the other 9 harnesses come with the CLI. Update with `/plugin marketplace update forge`.
+You get all 72 agents (`forge-*`), 126 skills and 42 commands (`/forge:plan`, `/forge:verify`, `/forge:review-pr` …). The plugin also has the Guard and prompt secret guard hooks, which turn on once the FORGE CLI below is on your PATH and do nothing until then. Rules, Shield, the verified loop, the agent race and support for the other 9 harnesses come with the CLI. Update with `/plugin marketplace update forge`.
 
 > If you already ran `forge install --hooks` in a project, the Guard runs from both places. That is harmless, since the check is the same, but you can keep just one.
 
@@ -166,7 +166,7 @@ codex plugin marketplace add ansh44233/FORGE-ECC
 codex plugin add forge@forge
 ```
 
-You get the 76 FORGE skills. Codex plugins can't carry agents or commands, and FORGE keeps hooks out of the Codex plugin so it stays eligible for the public plugin directory. For native Codex Guard hooks, agents and rules, run `forge install . --target codex --hooks` with the CLI.
+You get the 126 FORGE skills. Codex plugins can't carry agents or commands, and FORGE keeps hooks out of the Codex plugin so it stays eligible for the public plugin directory. For native Codex Guard hooks, agents and rules, run `forge install . --target codex --hooks` with the CLI.
 
 ### Full install: the FORGE CLI
 
@@ -360,9 +360,9 @@ See the full [CHANGELOG](CHANGELOG.md).
 ```text
 FORGE-ECC/
 |-- catalog/
-|   |-- agents/       # 49 specialist agents: planner, architect, reviewers per language, security, TDD, release
-|   |-- skills/       # 76 skills: verification, TDD, research, security + stack skills (installed per language)
-|   |-- commands/     # 34 slash commands: /plan /verify /review-pr /race /consult /guard /shield ...
+|   |-- agents/       # 72 specialist agents: planner, architect, reviewers per language, security, TDD, release
+|   |-- skills/       # 126 skills: verification, TDD, research, security + stack skills (installed per language)
+|   |-- commands/     # 42 slash commands: /plan /verify /review-pr /race /consult /guard /shield ...
 |   `-- rules/        # common/ standards + typescript python golang rust java php ruby swift csharp react
 |-- src/
 |   |-- core/         # installer, Shield, hooks, scorecard, instincts, verified loop, memory, cost, statusline
@@ -441,6 +441,16 @@ Runtime enforcement in Claude Code, Cursor, Codex and Gemini CLI. FORGE Guard ch
 
 Every result FORGE reports can be checked: `.forge/install-state.json` (hashes of installed files), `.forge/loops/*.json` (loop iterations and check output), Shield SARIF, scorecard evidence and memory provenance.
 </details>
+
+## Catalog quality gate
+
+Every agent, skill, command and rule that FORGE installs passes `npm run catalog:lint` in CI. It checks that:
+
+- **Descriptions** are 20 to 240 characters and unique, so agents can pick the right item without wasting context.
+- **Instructions** are substantial. Thin, placeholder items fail the build.
+- **Stack scoping** only names stacks that FORGE can detect, so a stack skill installs only where it applies.
+- **Agent tools** are a valid Claude Code allow-list.
+- **House style:** skills end with a `## Verify` section that says how to prove the work, and agents end with an `## Output` section. Older items that don't meet this yet are reported as warnings and are being brought up to standard.
 
 ## Platform support
 
