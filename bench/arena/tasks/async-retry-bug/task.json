@@ -1,0 +1,3 @@
+{ "id": "async-retry-bug", "title": "Fix an async retry helper", "category": "bug-fix", "difficulty": "medium",
+  "goal": "retry(fn, options) in src/retry.js should call the async function fn up to `attempts` times, waiting delayMs * 2^(n-1) between attempts through the injectable `sleep`, retrying only when shouldRetry(error) is true, and rethrowing the last error. It currently has several bugs. Fix them so all tests in test/ pass. Do not modify the tests.",
+  "checks": ["node --test"] }

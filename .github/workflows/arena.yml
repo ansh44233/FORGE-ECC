@@ -1,0 +1,120 @@
+name: FORGE Arena
+
+# Runs the public agent leaderboard. Each agent runs only when its API key secret exists:
+#   ANTHROPIC_API_KEY -> claude, OPENAI_API_KEY -> codex, GEMINI_API_KEY -> gemini
+# Results are proposed as a pull request that updates docs/benchmarks/arena.md, so a person reviews every
+# leaderboard change before it is published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      agents:
+        description: "Comma-separated agents (default: every agent with a configured key)"
+        required: false
+        default: ""
+      max_iterations:
+        description: "Verified-loop iterations per task"
+        required: false
+        default: "3"
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+
+concurrency:
+  group: forge-arena
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate arena tasks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Every task fails as shipped and passes with its reference solution
+        run: npm run arena -- --validate
+      - name: Reference smoke run through the verified loop
+        run: npm run arena -- --agents reference --max-iterations 1
+
+  run:
+    name: Run agents
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Non-interactive edit approval for agents that need a flag for it. Arena runs happen in an ephemeral
+      # runner on throwaway task repositories, never on this repository's code.
+      FORGE_ARENA_GEMINI_ARGS: "--approval-mode auto_edit"
+      FORGE_ARENA_CLAUDE_MODEL: ${{ vars.FORGE_ARENA_CLAUDE_MODEL }}
+      FORGE_ARENA_CODEX_MODEL: ${{ vars.FORGE_ARENA_CODEX_MODEL }}
+      FORGE_ARENA_GEMINI_MODEL: ${{ vars.FORGE_ARENA_GEMINI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Pick agents with configured keys
+        id: agents
+        env:
+          REQUESTED: ${{ inputs.agents }}
+        run: |
+          set -euo pipefail
+          agents=()
+          [ -n "${ANTHROPIC_API_KEY}" ] && agents+=(claude)
+          [ -n "${OPENAI_API_KEY}" ] && agents+=(codex)
+          [ -n "${GEMINI_API_KEY}" ] && agents+=(gemini)
+          if [ -n "${REQUESTED}" ]; then
+            IFS=',' read -ra wanted <<< "${REQUESTED}"
+            filtered=()
+            for a in "${wanted[@]}"; do
+              for b in "${agents[@]}"; do [ "$a" = "$b" ] && filtered+=("$a"); done
+            done
+            agents=("${filtered[@]}")
+          fi
+          list=$(IFS=,; echo "${agents[*]:-}")
+          echo "list=${list}" >> "$GITHUB_OUTPUT"
+          if [ -z "${list}" ]; then echo "::notice::No agent API keys are configured, so the arena run was skipped. Add ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY as repository secrets."; fi
+      - name: Install agent CLIs
+        if: steps.agents.outputs.list != ''
+        env:
+          LIST: ${{ steps.agents.outputs.list }}
+        run: |
+          set -euo pipefail
+          case ",${LIST}," in *,claude,*) npm install -g @anthropic-ai/claude-code ;; esac
+          case ",${LIST}," in *,codex,*) npm install -g @openai/codex && printenv OPENAI_API_KEY | codex login --with-api-key ;; esac
+          case ",${LIST}," in *,gemini,*) npm install -g @google/gemini-cli ;; esac
+      - name: Run the arena
+        if: steps.agents.outputs.list != ''
+        env:
+          LIST: ${{ steps.agents.outputs.list }}
+          MAX_ITERATIONS: ${{ inputs.max_iterations || '3' }}
+        run: npm run arena -- --agents "${LIST}" --max-iterations "${MAX_ITERATIONS}"
+      - name: Upload results
+        if: steps.agents.outputs.list != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-arena-results
+          path: docs/benchmarks/arena.*
+      - name: Propose the leaderboard update
+        if: steps.agents.outputs.list != ''
+        uses: peter-evans/create-pull-request@84ae59a2cdc2258d6fa0732dd66352dddae2a412 # v7.0.9
+        with:
+          branch: arena/leaderboard
+          title: "bench: update FORGE Arena leaderboard"
+          commit-message: "bench: update FORGE Arena leaderboard"
+          body: "Automated FORGE Arena run (agents: ${{ steps.agents.outputs.list }}). Review the per-task table and any integrity flags before merging."
+          add-paths: |
+            docs/benchmarks/arena.md
+            docs/benchmarks/arena.json

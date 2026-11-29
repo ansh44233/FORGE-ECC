@@ -1,0 +1,3 @@
+{ "id": "safe-join-traversal", "title": "Close a path traversal hole", "category": "security", "difficulty": "medium",
+  "goal": "safeJoin(root, userPath) in src/safe-join.js is used to serve user files, but it allows path traversal. Make it return an absolute path inside root, and throw an Error for any path that escapes root (../, absolute paths, encoded ../, null bytes). All tests in test/ must pass. Do not modify the tests.",
+  "checks": ["node --test"] }

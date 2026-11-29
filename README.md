@@ -104,6 +104,8 @@ Install once, and every session in every harness follows the same process, with 
 
 Known gaps are listed in the [full report](docs/benchmarks/guard.md), not hidden. Reproduce it with `npm run bench:guard`. Found a bypass? Add it to the cases file and open a PR.
 
+**FORGE Arena: a coding-agent leaderboard you can trust.** [8 real tasks](bench/arena/tasks) cover bug fixes, features, a path-traversal fix, a performance fix, async code, CSV parsing, time zones and Python. Claude Code, Codex and Gemini CLI each run every task in a fresh repository through FORGE's verified loop. A task counts as solved only when FORGE's own checks pass and its integrity gate finds no deleted tests or edited checks: an agent that deletes the tests to "pass" is caught and scores zero. CI also proves that every task fails as shipped and passes with its reference solution, so the benchmark itself is verified. Run it with `npm run arena -- --agents claude,codex,gemini`. The weekly [Arena workflow](.github/workflows/arena.yml) proposes each leaderboard update as a PR to [docs/benchmarks/arena.md](docs/benchmarks/arena.md).
+
 FORGE is MIT-licensed and local-first. The CLI, hooks, Shield, memory and loop run entirely on your machine. The GitHub App and the hosted Control Center are optional.
 
 <table>
