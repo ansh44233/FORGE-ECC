@@ -14,7 +14,7 @@ describe("npm package release metadata", () => {
     };
 
     expect(packageJson.version).toBe("4.1.0");
-    expect(packageJson.bin?.forge).toBe("./dist/cli.js");
+    expect(packageJson.bin?.forge).toBe("dist/cli.js");
     expect(packageJson.files).toEqual(expect.arrayContaining(["dist", "README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md"]));
     expect(packageJson.engines?.node).toBe(">=22");
     expect(packageJson.scripts?.prepack).toContain("npm run build");
