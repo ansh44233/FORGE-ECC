@@ -1,112 +1,122 @@
-<!-- FORGE: the verified layer for your coding agents -->
-
 <p align="center">
-  <a href="https://forge-ecc.vercel.app/"><img src="docs/forge-hero.jpg" alt="FORGE 4.0: the verified layer for your coding agents. One Guard policy enforced in Claude Code, Cursor, Codex and Gemini CLI. 49 agents, 76 skills, 60 Shield rules, 10 harnesses." width="100%" /></a>
+  <a href="https://forge-ecc.vercel.app/"><img src="docs/readme/forge-banner.jpg" alt="FORGE: the verified layer for coding agents. 73/73 dangerous commands caught, 72 agents and 126 skills, 60 Shield rules across 11 tools, 10 harnesses." width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://forge-ecc.vercel.app/"><img src="https://img.shields.io/badge/Website-forge--ecc.vercel.app-E3B468?logo=vercel&logoColor=white" alt="Website" /></a>
-  <a href="https://forge-ecc.vercel.app/api/github/install"><img src="https://img.shields.io/badge/GitHub%20App-Install%20FORGE-181717?logo=github&logoColor=white" alt="Install the FORGE GitHub App" /></a>
-  <a href="https://forge-ecc.vercel.app/app/"><img src="https://img.shields.io/badge/Control%20Center-Open-1a171d?logo=githubactions&logoColor=white" alt="FORGE Control Center" /></a>
-  <a href="https://github.com/forge-workbench"><img src="https://img.shields.io/badge/Org-FORGE%20WORKBENCH-c47b52?logo=github&logoColor=white" alt="FORGE WORKBENCH" /></a>
+  <a href="https://github.com/ansh44233/FORGE-ECC/stargazers"><img src="https://img.shields.io/github/stars/ansh44233/FORGE-ECC?style=flat&logo=github&color=ecb3cb" alt="GitHub stars" /></a>
+  <a href="https://github.com/ansh44233/FORGE-ECC/forks"><img src="https://img.shields.io/github/forks/ansh44233/FORGE-ECC?style=flat" alt="GitHub forks" /></a>
+  <a href="https://github.com/ansh44233/FORGE-ECC/graphs/contributors"><img src="https://img.shields.io/github/contributors/ansh44233/FORGE-ECC?style=flat" alt="Contributors" /></a>
+  <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/v/forge-engineering-workbench?logo=npm&label=npm&color=cb3837" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/dw/forge-engineering-workbench?logo=npm&label=downloads" alt="npm weekly downloads" /></a>
+</p>
+
+<p align="center">
+  <a href="https://forge-ecc.vercel.app/"><img src="https://img.shields.io/badge/Website-forge--ecc.vercel.app-ecb3cb?logo=vercel&logoColor=black" alt="Website" /></a>
+  <a href="https://forge-ecc.vercel.app/api/github/install"><img src="https://img.shields.io/badge/GitHub%20App-Install%20FORGE-181717?logo=github&logoColor=white" alt="GitHub App" /></a>
+  <a href="https://forge-ecc.vercel.app/app/"><img src="https://img.shields.io/badge/Control%20Center-Open-1a1a26?logo=githubactions&logoColor=white" alt="Control Center" /></a>
+  <a href="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml"><img src="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml"><img src="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status" /></a>
-  <a href="https://github.com/ansh44233/FORGE-ECC/releases"><img src="docs/badges/release.svg" alt="Latest release: v4.1.0" height="20" /></a>
-</p>
-
-<p align="center">
-  <a href="https://m8ven.ai/mcp/ansh44233/forge-ecc?s=docs"><img src="https://m8ven.ai/m8ven-logo-white.png" alt="M8ven" height="32" /></a>
-  &nbsp;
-  <a href="https://m8ven.ai/mcp/ansh44233/forge-ecc?s=readme"><img src="https://m8ven.ai/badge/mcp/ansh44233/forge-ecc" alt="M8ven live trust score" height="28" /></a>
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/Claude%20Code-native%20%2B%20hooks-D97757?logo=anthropic&logoColor=white" alt="Claude Code: native and hooks" />
-  <img src="https://img.shields.io/badge/Codex-native%20%2B%20hooks-10A37F" alt="Codex: hooks" />
-  <img src="https://img.shields.io/badge/Cursor-native%20%2B%20hooks-6E56CF" alt="Cursor: hooks" />
-  <img src="https://img.shields.io/badge/OpenCode-supported-F59E0B" alt="OpenCode" />
-  <img src="https://img.shields.io/badge/Gemini%20CLI-native%20%2B%20hooks-1A73E8?logo=googlegemini&logoColor=white" alt="Gemini CLI: hooks" />
-  <br />
-  <img src="https://img.shields.io/badge/Copilot-supported-24292F?logo=githubcopilot&logoColor=white" alt="GitHub Copilot" />
-  <img src="https://img.shields.io/badge/Windsurf-supported-0B6E6E" alt="Windsurf" />
-  <img src="https://img.shields.io/badge/Kiro-supported-7C3AED" alt="Kiro" />
-  <img src="https://img.shields.io/badge/Cline-supported-334155" alt="Cline" />
-  <img src="https://img.shields.io/badge/Zed-supported-084CCF?logo=zedindustries&logoColor=white" alt="Zed" />
+  <img src="https://img.shields.io/badge/Codex-native%20%2B%20hooks-10A37F" alt="Codex: native and hooks" />
+  <img src="https://img.shields.io/badge/Cursor-native%20%2B%20hooks-6E56CF" alt="Cursor: native and hooks" />
+  <img src="https://img.shields.io/badge/Gemini%20CLI-native%20%2B%20hooks-1A73E8?logo=googlegemini&logoColor=white" alt="Gemini CLI: native and hooks" />
+  <img src="https://img.shields.io/badge/%2B6-OpenCode%20%C2%B7%20Copilot%20%C2%B7%20Windsurf%20%C2%B7%20Kiro%20%C2%B7%20Cline%20%C2%B7%20Zed-334155" alt="Also OpenCode, Copilot, Windsurf, Kiro, Cline and Zed" />
 </p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Runtime-Node.js%2022%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 22+" />
-  <img src="https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-64748b?logo=linux&logoColor=white" alt="Windows macOS Linux" />
-  <img src="https://img.shields.io/badge/Architecture-Local--first-0f766e?logo=shield&logoColor=white" alt="Local-first architecture" />
-</p>
-
-<p align="center">
-  <strong>Built and maintained by <a href="https://github.com/forge-workbench">FORGE WORKBENCH</a></strong>
-</p>
-
-<p align="center">
-  <b>Try it in Claude Code in 10 seconds:</b><br />
-  <code>/plugin marketplace add ansh44233/FORGE-ECC</code> → <code>/plugin install forge@forge</code><br />
-  <b>Codex:</b> <code>codex plugin marketplace add ansh44233/FORGE-ECC</code> → <code>codex plugin add forge@forge</code>
-</p>
-
-<p align="center">
-  <b>OSS stays free.</b> FORGE is MIT-licensed forever. <a href="SPONSORS.md">Sponsors</a> and <a href="SPONSORING.md">partners</a> fund the work.<br />
-  <b>Partners &amp; sponsors:</b> <i>looking for our first launch partners.</i> <a href="SPONSORING.md#tiers">Become a launch partner →</a>
-</p>
-
-<p align="center">
-  <a href="SPONSORING.md"><b>Become a Sponsor</b></a> · <a href="SPONSORING.md#tiers">Sponsor Tiers</a> · <a href="SPONSORS.md">Sponsors</a> · <a href="#install-forge">Jump to install ↓</a>
-</p>
-
-<p align="center">
-  <a href="#install-forge">Install</a> ·
-  <a href="#quick-start-in-60-seconds">Quick start</a> ·
-  <a href="#why-forge">Why FORGE</a> ·
-  <a href="#runtime-hooks-guard-and-memory">Guard</a> ·
-  <a href="#agent-race">Agent race</a> ·
-  <a href="#mcp-sync">MCP sync</a> ·
-  <a href="#context-budget">Context</a> ·
-  <a href="#forge-shield">Shield</a> ·
-  <a href="#verified-loop">Verified loop</a> ·
-  <a href="#github-app-and-control-center">Control Center</a> ·
-  <a href="#cli-reference">CLI</a>
-</p>
-
----
 
 > [!WARNING]
 > **Official sources only.** Install FORGE from this repository's [GitHub releases](https://github.com/ansh44233/FORGE-ECC/releases), the [FORGE GitHub App](https://forge-ecc.vercel.app/api/github/install) and the website [forge-ecc.vercel.app](https://forge-ecc.vercel.app/). Re-uploads and mirrors are not reviewed by the project.
 
-# FORGE
-
-Coding agents are fast, but they also claim things they never checked, skip tests and go wherever their permissions let them. **FORGE gives your agents a verified way to work.** It installs specialist agents, skills, commands and rules into the tools you already use. It guards risky actions while they run and scans the configuration that controls them. And it decides when work is done by running your checks itself, never by taking the agent's word for it.
+## Install with Claude Code
 
 ```text
-plan → guard → build → verify → prove → learn
+/plugin marketplace add ansh44233/FORGE-ECC
+/plugin install forge@forge
 ```
 
-Install once, and every session in every harness follows the same process, with receipts.
+Using Codex? `codex plugin marketplace add ansh44233/FORGE-ECC` then `codex plugin add forge@forge`. Want the full CLI with runtime hooks? See [Install FORGE](#install-forge). Pick one path per harness; don't stack them.
 
-> **Verified, not claimed.**
+<div align="center">
 
-**Proof, not promises.** The FORGE Guard is scored on every commit against a public set of [122 labeled shell commands](bench/guard/cases.json):
+<table aria-label="FORGE primary links">
+<tr>
+<td width="33%" align="center">
+  <a href="https://forge-ecc.vercel.app/api/github/install">
+    <img src="docs/readme/icon-app.svg" height="42" alt="" /><br />
+    <strong>GitHub App + Control Center</strong>
+  </a><br />
+  <sub><a href="https://forge-ecc.vercel.app/api/github/install">Install free</a> · <a href="https://forge-ecc.vercel.app/#pricing">Plans</a></sub>
+</td>
+<td width="33%" align="center">
+  <a href="SPONSORING.md">
+    <img src="docs/readme/icon-heart.svg" height="42" alt="" /><br />
+    <strong>Sponsor FORGE</strong>
+  </a><br />
+  <sub>Fund the open-source project</sub>
+</td>
+<td width="33%" align="center">
+  <a href="https://github.com/ansh44233/FORGE-ECC/discussions">
+    <img src="docs/readme/icon-chat.svg" height="42" alt="" /><br />
+    <strong>Community</strong>
+  </a><br />
+  <sub>Discussions · Q&amp;A · Show and tell</sub>
+</td>
+</tr>
+</table>
 
-| Guard benchmark | Result |
-|---|---:|
-| Dangerous commands caught (`rm -rf /`, `curl … \| sh`, `git commit --no-verify`, `DROP TABLE`, secret reads …) | **73/73 (100%)** |
-| Catastrophic commands blocked outright | **33/33** |
-| Safe everyday commands wrongly stopped | **1/49 (2%)** |
+</div>
 
-Known gaps are listed in the [full report](docs/benchmarks/guard.md), not hidden. Reproduce it with `npm run bench:guard`. Found a bypass? Add it to the cases file and open a PR.
+<sub>**OSS stays free.** FORGE is MIT-licensed forever, and the CLI, hooks, Shield, memory and loop run entirely on your machine. The GitHub App and hosted Control Center are optional. <a href="SPONSORING.md">Sponsors</a> and partners fund the work.</sub>
 
-**FORGE Arena: a coding-agent leaderboard you can trust.** [8 real tasks](bench/arena/tasks) cover bug fixes, features, a path-traversal fix, a performance fix, async code, CSV parsing, time zones and Python. Claude Code, Codex and Gemini CLI each run every task in a fresh repository through FORGE's verified loop. A task counts as solved only when FORGE's own checks pass and its integrity gate finds no deleted tests or edited checks: an agent that deletes the tests to "pass" is caught and scores zero. CI also proves that every task fails as shipped and passes with its reference solution, so the benchmark itself is verified. Run it with `npm run arena -- --agents claude,codex,gemini`. The weekly [Arena workflow](.github/workflows/arena.yml) proposes each leaderboard update as a PR to [docs/benchmarks/arena.md](docs/benchmarks/arena.md).
+<div align="center">
 
-FORGE is MIT-licensed and local-first. The CLI, hooks, Shield, memory and loop run entirely on your machine. The GitHub App and the hosted Control Center are optional.
+<sub><strong>Launch partners &amp; sponsors</strong></sub>
+
+<p align="center" aria-label="Partner slots">
+  <a href="SPONSORING.md#tiers" title="Become a launch partner"><img src="docs/readme/sponsor-slot.svg" height="54" alt="Your logo here" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="SPONSORING.md#tiers" title="Become a launch partner"><img src="docs/readme/sponsor-slot.svg" height="54" alt="Your logo here" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="SPONSORING.md#tiers" title="Become a launch partner"><img src="docs/readme/sponsor-slot.svg" height="54" alt="Your logo here" /></a>
+</p>
+
+<sub>Your logo here, in front of every developer who installs FORGE: README, website and Control Center.</sub>
+
+<sub><a href="SPONSORING.md"><strong>Become a launch partner</strong></a> · <a href="SPONSORING.md#tiers">Partner tiers</a> · <a href="SPONSORS.md">Sponsors</a></sub>
+
+</div>
+
+<p align="center"><a href="#install-forge">Jump to install ↓</a></p>
+
+# FORGE
+
+Coding agents are fast, but they also claim things they never checked, skip tests and go wherever their permissions let them. **FORGE gives your agents a verified way to work:** it guards every shell command, makes the agent loop until real checks pass, scans its permissions and MCP config, and races agents against each other on your own tests.
+
+```text
+plan -> guard -> build -> verify -> prove -> learn
+```
+
+Install it once, and every session in every harness follows the same process, with a receipt for each step.
+
+> Verified, not claimed.
+
+<p align="center">
+  <img src="docs/readme/demo-guard.gif" alt="forge guard check denying rm -Rf /etc, curl piped to sh and a --no-verify commit, asking on a force-push and allowing npm test" width="100%" />
+  <br /><sub>FORGE Guard, recorded from the real CLI: deny, ask, allow.</sub>
+</p>
+
+| Included | Count | What it gives you |
+|---|---:|---|
+| Agents | **72** | Planning, review, security, threat modeling, privacy, auth, reliability, concurrency, IaC (Terraform, Kubernetes, Docker), build repair, testing, docs, architecture, data, ML, mobile, payments and MCP specialists |
+| Skills | **126** | TDD, verification, research, security, threat modeling, privacy, reliability, agents and MCP, RAG, evals and LLM cost, plus stack skills installed only for the languages your repo uses. Every skill passes the [catalog quality gate](#catalog-quality-gate) |
+| Commands | **42** | `/plan`, `/verify`, `/review-pr`, `/race`, `/consult`, `/guard`, `/threat-model`, `/test-gaps`, `/pr-describe`, `/shield` and more |
+| Rules | **26** | Always-on standards plus language rules for TypeScript, Python, Go, Rust, Java, Kotlin, PHP, Ruby, Swift, Dart, C#, React and Vue |
+| Harnesses | **10** | Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Cline and Zed, each in its native format |
+| Shield | **60 rules** | Permissions, hooks, MCP servers, prompt injection, secrets and CI across 11 tools, with SARIF output and a CI gate |
+| Runtime hooks | **4 harnesses** | Guard, config guard, verification gate, memory, prompt secret guard and compaction handoffs, enforced natively in Claude Code, Cursor, Codex and Gemini CLI |
+| Verified loop | Included | Agents retry until FORGE's own check run passes, and it refuses to count a pass made by deleting or skipping tests |
+| Agent race | Included | Claude, Codex, Gemini or any CLI agent on the same task in isolated worktrees, ranked by FORGE's checks |
+| MCP sync | **7 harnesses** | One pinned MCP config written in each tool's own format, without copying secrets |
 
 <table>
   <tr>
@@ -126,25 +136,38 @@ FORGE is MIT-licensed and local-first. The CLI, hooks, Shield, memory and loop r
   </tr>
 </table>
 
-| Included | Count | What it gives you |
-|---|---:|---|
-| Agents | **72** | Planning, review, security, threat modeling, privacy, auth, reliability, concurrency, IaC (Terraform, Kubernetes, Docker), build repair, testing, docs, architecture, data, ML, mobile, payments and MCP specialists |
-| Skills | **126** | TDD, verification, research, security, threat modeling, privacy, reliability, agents and MCP, RAG, evals and LLM cost, plus stack skills installed only for the languages your repo uses. Every skill passes the [catalog quality gate](#catalog-quality-gate) |
-| Commands | **42** | `/plan`, `/verify`, `/review-pr`, `/race`, `/consult`, `/guard`, `/threat-model`, `/test-gaps`, `/pr-describe`, `/shield` and more |
-| Rules | **26** | Always-on standards plus language rules for TypeScript, Python, Go, Rust, Java, Kotlin, PHP, Ruby, Swift, Dart, C#, React and Vue |
-| Harnesses | **10** | Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Cline and Zed, each in its native format |
-| Shield | **60 rules** | Permissions, hooks, MCP servers, prompt injection, secrets and CI across 11 tools, with SARIF output and a CI gate |
-| Runtime hooks | **4 harnesses** | Guard, config guard, verification gate, memory, prompt secret guard and compaction handoffs, enforced natively in Claude Code, Cursor, Codex and Gemini CLI |
-| Verified loop | Included | Agents retry until FORGE's own check run passes, and it refuses to count a pass made by deleting or skipping tests |
-| Agent race | Included | Claude, Codex, Gemini or any CLI agent on the same task in isolated worktrees, ranked by FORGE's checks |
-| MCP sync | **7 harnesses** | One pinned MCP config written in each tool's own format, without copying secrets |
+## Proof, not promises
+
+The FORGE Guard is scored on every commit against a public set of [122 labeled shell commands](bench/guard/cases.json):
+
+| Guard benchmark | Result |
+|---|---:|
+| Dangerous commands caught (`rm -rf /`, `curl … \| sh`, `git commit --no-verify`, `DROP TABLE`, secret reads …) | **73/73 (100%)** |
+| Catastrophic commands blocked outright | **33/33** |
+| Safe everyday commands wrongly stopped | **1/49 (2%)** |
+
+Known gaps are listed in the [full report](docs/benchmarks/guard.md), not hidden. Reproduce it with `npm run bench:guard`. Found a bypass? Add it to the cases file and open a PR.
+
+**FORGE Arena: a coding-agent leaderboard you can trust.** [8 real tasks](bench/arena/tasks) cover bug fixes, features, a path-traversal fix, a performance fix, async code, CSV parsing, time zones and Python. Claude Code, Codex and Gemini CLI each run every task in a fresh repository through FORGE's verified loop. A task counts as solved only when FORGE's own checks pass and its integrity gate finds no deleted tests or edited checks: an agent that deletes the tests to "pass" is caught and scores zero. CI also proves that every task fails as shipped and passes with its reference solution, so the benchmark itself is verified. Run it with `npm run arena -- --agents claude,codex,gemini`. The weekly [Arena workflow](.github/workflows/arena.yml) proposes each leaderboard update as a PR to [docs/benchmarks/arena.md](docs/benchmarks/arena.md).
 
 <p align="center">
-  <a href="https://forge-ecc.vercel.app/app/"><img src="docs/control-center.jpg" alt="FORGE Control Center: readiness, Shield, setup, pull requests, Guard, context budget, MCP servers, next actions, handoffs, instincts and loop receipts" width="100%" /></a>
+  <img src="docs/readme/demo-loop.gif" alt="FORGE verified loop: the agent retries until FORGE's own check run passes, with a receipt for each iteration" width="100%" />
+  <br /><sub>The verified loop: an agent retries until FORGE's own checks pass, and a deleted test is caught.</sub>
+</p>
+
+<p align="center">
+  <a href="https://forge-ecc.vercel.app/app/"><img src="docs/control-center.jpg" alt="FORGE Control Center: readiness, Shield, setup, pull requests, Guard, context budget, MCP servers, next actions, handoffs and instincts" width="100%" /></a>
   <br /><sub>FORGE Control Center (sample data)</sub>
 </p>
 
-📣 **FORGE 4.0 is live!** [Read the launch announcement](https://github.com/ansh44233/FORGE-ECC/discussions/46).
+<p align="center">
+  <a href="https://www.star-history.com/ansh44233/FORGE-ECC">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ansh44233/FORGE-ECC&type=Date&theme=dark" />
+      <img src="https://api.star-history.com/svg?repos=ansh44233/FORGE-ECC&type=Date" alt="FORGE GitHub star history" width="100%" />
+    </picture>
+  </a>
+</p>
 
 ## Install FORGE
 
@@ -1467,13 +1490,3 @@ FORGE is free and MIT-licensed. If it saves your team time, [sponsor it](SPONSOR
 
 FORGE is open source under the [MIT License](LICENSE).
 
-## Star history 
-
-<p align="center">
-  <a href="https://www.star-history.com/ansh44233/FORGE-ECC">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ansh44233/FORGE-ECC&type=Date&theme=dark" />
-      <img src="https://api.star-history.com/svg?repos=ansh44233/FORGE-ECC&type=Date" alt="FORGE GitHub star history" width="100%" />
-    </picture>
-  </a>
-</p>
