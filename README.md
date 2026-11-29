@@ -8,6 +8,7 @@
   <a href="https://github.com/ansh44233/FORGE-ECC/graphs/contributors"><img src="https://img.shields.io/github/contributors/ansh44233/FORGE-ECC?style=flat" alt="Contributors" /></a>
   <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/v/forge-engineering-workbench?logo=npm&label=npm&color=cb3837" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/dw/forge-engineering-workbench?logo=npm&label=downloads" alt="npm weekly downloads" /></a>
+  [![M8ven Score](https://m8ven.ai/badge/mcp/ansh44233/forge-ecc)](https://m8ven.ai/mcp/ansh44233/forge-ecc?s=readme)
 </p>
 
 <p align="center">
