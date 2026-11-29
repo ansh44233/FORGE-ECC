@@ -56,6 +56,9 @@ jobs:
       # Non-interactive edit approval for agents that need a flag for it. Arena runs happen in an ephemeral
       # runner on throwaway task repositories, never on this repository's code.
       FORGE_ARENA_GEMINI_ARGS: "--approval-mode auto_edit"
+      # Gemini CLI refuses auto-edit in untrusted folders and has no trust prompt in headless mode. Arena task
+      # repositories are throwaway copies of bench/arena/tasks, so trusting them for the session is safe.
+      GEMINI_CLI_TRUST_WORKSPACE: "true"
       FORGE_ARENA_CLAUDE_MODEL: ${{ vars.FORGE_ARENA_CLAUDE_MODEL }}
       FORGE_ARENA_CODEX_MODEL: ${{ vars.FORGE_ARENA_CODEX_MODEL }}
       FORGE_ARENA_GEMINI_MODEL: ${{ vars.FORGE_ARENA_GEMINI_MODEL }}
