@@ -49,6 +49,20 @@
 </p>
 
 <p align="center">
+  <b>Try it in Claude Code in 10 seconds:</b><br />
+  <code>/plugin marketplace add ansh44233/FORGE-ECC</code> → <code>/plugin install forge@forge</code>
+</p>
+
+<p align="center">
+  <b>OSS stays free.</b> FORGE is MIT-licensed forever. <a href="SPONSORS.md">Sponsors</a> and <a href="SPONSORING.md">partners</a> fund the work.<br />
+  <b>Partners &amp; sponsors:</b> <i>looking for our first launch partners.</i> <a href="SPONSORING.md#tiers">Become a launch partner →</a>
+</p>
+
+<p align="center">
+  <a href="SPONSORING.md"><b>Become a Sponsor</b></a> · <a href="SPONSORING.md#tiers">Sponsor Tiers</a> · <a href="SPONSORS.md">Sponsors</a> · <a href="#install-forge">Jump to install ↓</a>
+</p>
+
+<p align="center">
   <a href="#install-forge">Install</a> ·
   <a href="#quick-start-in-60-seconds">Quick start</a> ·
   <a href="#why-forge">Why FORGE</a> ·
@@ -120,6 +134,21 @@ FORGE is MIT-licensed and local-first. The CLI, hooks, Shield, memory and loop r
 📣 **FORGE 4.0 is live!** [Read the launch announcement](https://github.com/ansh44233/FORGE-ECC/discussions/46).
 
 ## Install FORGE
+
+### Fastest: Claude Code plugin
+
+Run these inside Claude Code. No Node.js or CLI needed:
+
+```text
+/plugin marketplace add ansh44233/FORGE-ECC
+/plugin install forge@forge
+```
+
+You get all 49 agents (`forge-*`), 76 skills and 34 commands (`/forge:plan`, `/forge:verify`, `/forge:review-pr` …). The plugin also has the Guard and prompt secret guard hooks, which turn on once the FORGE CLI below is on your PATH and do nothing until then. Rules, Shield, the verified loop, the agent race and support for the other 9 harnesses come with the CLI. Update with `/plugin marketplace update forge`.
+
+> If you already ran `forge install --hooks` in a project, the Guard runs from both places. That is harmless, since the check is the same, but you can keep just one.
+
+### Full install: the FORGE CLI
 
 **Requirements:** Node.js 22 or newer and Git. Works on Windows, macOS and Linux.
 
@@ -1384,6 +1413,10 @@ For release-by-release changes, see [CHANGELOG.md](CHANGELOG.md).
 ## Support
 
 For questions about FORGE or help with the GitHub App, contact [THEGODOFEARTH3@gmail.com](mailto:THEGODOFEARTH3@gmail.com).
+
+## Sponsors
+
+FORGE is free and MIT-licensed. If it saves your team time, [sponsor it](SPONSORING.md) or [build an integration with us](SPONSORING.md#tiers). Current sponsors are listed in [SPONSORS.md](SPONSORS.md).
 
 ## Maintainer
 

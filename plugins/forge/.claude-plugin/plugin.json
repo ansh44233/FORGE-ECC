@@ -1,0 +1,22 @@
+{
+  "name": "forge",
+  "version": "4.0.0",
+  "description": "The verified layer for your coding agents: specialist agents, skills and commands, with guard hooks that block destructive commands and secret reads. 49 agents, 76 skills and 34 commands, plus the FORGE Guard hooks.",
+  "author": {
+    "name": "Ansh",
+    "url": "https://github.com/ansh44233"
+  },
+  "homepage": "https://forge-ecc.vercel.app/",
+  "repository": "https://github.com/ansh44233/FORGE-ECC",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "skills",
+    "hooks",
+    "security",
+    "verification",
+    "tdd",
+    "code-review",
+    "mcp"
+  ]
+}

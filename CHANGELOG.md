@@ -1,5 +1,10 @@
 # FORGE Changelog
 
+## Unreleased
+
+- **Claude Code plugin marketplace:** install FORGE without the CLI with `/plugin marketplace add ansh44233/FORGE-ECC` and `/plugin install forge@forge`. The plugin, which ships 49 agents, 76 skills, 34 commands and the Guard hooks, is generated from `catalog/` by `npm run plugin:build`, and CI fails if it drifts.
+- **Sponsor program:** added `SPONSORING.md` (tiers and rules for sponsors), `SPONSORS.md` and a GitHub Sponsors button.
+
 ## 4.0.0 — Guard everywhere
 
 In FORGE 3.0, the runtime layer (Guard, the verification gate, the prompt secret guard, session memory and handoffs) ran only inside Claude Code. FORGE 4.0 runs the same policy natively in **Cursor, Codex and Gemini CLI**. One rule set and one log now cover four agents. Previously the other tools got instructions and no enforcement.
