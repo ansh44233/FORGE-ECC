@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml"><img src="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status" /></a>
-  <a href="https://github.com/ansh44233/FORGE-ECC/releases"><img src="docs/badges/release.svg" alt="Latest release: v4.0.0" height="20" /></a>
+  <a href="https://github.com/ansh44233/FORGE-ECC/releases"><img src="docs/badges/release.svg" alt="Latest release: v4.1.0" height="20" /></a>
 </p>
 
 <p align="center">
@@ -175,8 +175,9 @@ You get the 126 FORGE skills. Codex plugins can't carry agents or commands, and 
 **Requirements:** Node.js 22 or newer and Git. Works on Windows, macOS and Linux.
 
 ```bash
-# 1. Install the CLI from the release package
-npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.0.0/forge-engineering-workbench-4.0.0.tgz
+# 1. Install the CLI from npm
+npm install --global forge-engineering-workbench
+# (or from the GitHub release: npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz)
 
 # 2. Add FORGE to your project: preview, then install with runtime hooks and the status line
 cd /path/to/your-project
@@ -199,7 +200,7 @@ That's it. Open Claude Code, Codex, Cursor or any installed harness and the FORG
 
 ```powershell
 node --version   # 22 or newer
-npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.0.0/forge-engineering-workbench-4.0.0.tgz
+npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz
 cd C:\Users\YourName\Projects\my-project
 forge install . --hooks --statusline
 forge scorecard .
@@ -291,7 +292,7 @@ FORGE install complete
 
 $ forge status
 FORGE status
-  ✓ install   4.0.0 · standard · claude, cursor, codex, opencode, gemini
+  ✓ install   4.1.0 · standard · claude, cursor, codex, opencode, gemini
   ✓ guard     live in claude, cursor, codex, gemini · 3 intervention(s), 1 in 24h
   ✓ context   grade B · heaviest codex ≈ 4,397 tokens · 1 finding(s)
   ! mcp       3 server(s) · 1 missing in some tools
@@ -332,6 +333,14 @@ $ forge loop start --goal "make sum add" --check "npm test"     # an agent that 
         ⚠ package-scripts: package.json
 The agent changed what the checks measure. Review the diff before trusting any result.
 ```
+
+## What's new in 4.1
+
+- **Proof you can check:** the [Guard benchmark](docs/benchmarks/guard.md) catches 73/73 dangerous commands with a 2% false-positive rate, and it found and closed real bypasses such as `rm -Rf /etc` and `curl … | python3`.
+- **FORGE Arena:** a [coding-agent leaderboard](#forge) on 8 verified tasks. An agent that deletes tests scores zero.
+- **One-command install:** a native Claude Code plugin, a Codex plugin, and npm (`npm install -g forge-engineering-workbench`).
+- **Catalog:** 72 agents, 126 skills and 42 commands. Every item passes the [quality gate](#catalog-quality-gate) with zero warnings.
+- **Shield self-scan 100/100**, and a [sponsor program](SPONSORING.md).
 
 ## What's new in 4.0
 
@@ -552,7 +561,7 @@ forge shield . --sarif shield.sarif --fail-on high   # CI gate + GitHub code sca
 GitHub Action:
 
 ```yaml
-- uses: ansh44233/FORGE-ECC@v4.0.0
+- uses: ansh44233/FORGE-ECC@v4.1.0
   with:
     operation: shield
     fail-on: high
@@ -1169,9 +1178,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ansh44233/FORGE-ECC@v4.0.0
+      - uses: ansh44233/FORGE-ECC@v4.1.0
         with:
-          version: v4.0.0
+          version: v4.1.0
           project-path: .
           operation: inspect
 ```

@@ -1,6 +1,17 @@
 # FORGE Changelog
 
-## Unreleased
+## 4.1.0 — Verified everywhere
+
+FORGE 4.1 makes every claim checkable. The Guard is scored against a public benchmark, every catalog item passes a quality gate, and coding agents are ranked by FORGE Arena on tasks that are themselves verified. FORGE also installs in seconds as a native Claude Code or Codex plugin, and publishes to npm.
+
+Install:
+
+```bash
+npm install -g forge-engineering-workbench
+# or, inside Claude Code
+/plugin marketplace add ansh44233/FORGE-ECC
+/plugin install forge@forge
+```
 
 - **FORGE Arena:** a public leaderboard for coding agents. It has 8 self-contained tasks (bug fix, feature, security, performance, async, parsing, time zones, Python), each with failing tests and a reference solution. `npm run arena -- --agents claude,codex,gemini` runs every agent on every task in a fresh repository through the verified loop, and a task counts as solved only with passing checks and a clean integrity gate. `--validate` (in CI) proves that every task fails as shipped and passes with its solution. A weekly workflow runs the agents that have API keys configured and proposes the leaderboard as a PR.
 - **Shield self-scan 100/100:** third-party actions in the release and arena workflows are pinned to commit SHAs.
@@ -10,7 +21,7 @@
 - **Codex plugin marketplace:** run `codex plugin marketplace add ansh44233/FORGE-ECC` and `codex plugin add forge@forge` to get every FORGE skill. The plugin has no hooks, so it stays eligible for the public directory.
 - **Guard benchmark:** `npm run bench:guard` scores the Guard against 122 labeled commands in `bench/guard/cases.json` and writes `docs/benchmarks/guard.md`. CI fails if the report is out of date. Result: 73/73 dangerous commands caught, 33/33 catastrophic ones blocked, and 1 of 49 safe commands wrongly stopped (published as a known gap).
 - **Guard hardening (security):** the benchmark found real bypasses, now fixed. `rm -Rf /etc`, `rm -r -f /usr`, `rm --recursive --force /`, `find / -delete`, `find ~ -exec rm`, and `curl … | python3` / `| node -` / `| perl` used to be allowed. They are now blocked, and `curl … | python3 -m json.tool` stays allowed.
-- **npm publishing:** the release workflow publishes to npm with provenance once an `NPM_TOKEN` secret is set. Until then the step is skipped.
+- **npm publishing:** the release workflow publishes to npm with provenance through trusted publishing (GitHub OIDC), so no npm token is stored. See `docs/RELEASING.md`.
 - **Sponsor program:** added `SPONSORING.md` (tiers and rules for sponsors), `SPONSORS.md` and a GitHub Sponsors button.
 
 ## 4.0.0 — Guard everywhere
