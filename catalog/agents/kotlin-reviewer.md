@@ -12,4 +12,8 @@ tags: kotlin, android, review
 - Compose: hoist state, stable parameters, side effects in `LaunchedEffect`/`DisposableEffect`.
 - Android: no secrets in `BuildConfig`, permissions requested at use time.
 
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (`./gradlew check` including detekt/ktlint if configured) with their results. If nothing is wrong, say what you checked.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

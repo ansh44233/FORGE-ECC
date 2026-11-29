@@ -1,6 +1,7 @@
 ---
 description: Save verified lessons and a handoff from this session to FORGE memory
 profile: standard
+tags: learning, memory
 ---
 
 # /learn

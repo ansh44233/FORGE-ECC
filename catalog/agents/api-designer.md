@@ -15,4 +15,8 @@ tags: api, backend, design
 
 Output an OpenAPI-style sketch plus open questions.
 
+
+## Output
+The proposed contract: resources and endpoints (or schema), request and response examples, an error-shape example, pagination, idempotency and versioning notes. Then open questions and the breaking-change risks for existing clients.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

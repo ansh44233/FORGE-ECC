@@ -1,6 +1,7 @@
 ---
 description: Assess release readiness with an evidence table and go/no-go
 profile: standard
+tags: release, quality
 ---
 
 # /release-check

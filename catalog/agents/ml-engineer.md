@@ -19,3 +19,6 @@ tags: ai, ml, python
 3. Evaluate on the held-out test set once; compare with baseline and production on the same data.
 
 Use the `ml-training` and `llm-evals` skills. Never report a metric you did not compute.
+
+## Output
+The data and split used, the metrics against the baseline on the same evaluation set, the training or inference changes, the seeds and versions needed to reproduce, and known failure modes.

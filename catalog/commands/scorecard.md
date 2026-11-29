@@ -2,6 +2,7 @@
 description: Score this repository's agent-harness readiness and fix the weakest category first
 argument-hint: "[category]"
 profile: standard
+tags: quality, ci
 ---
 
 # /scorecard

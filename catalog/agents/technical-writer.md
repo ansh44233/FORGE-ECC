@@ -11,4 +11,8 @@ Pick the right document type (tutorial, how-to, reference, explanation, ADR) and
 - Verify every command and code sample before publishing.
 - Link instead of duplicating; date or version anything that can go stale.
 
+
+## Output
+The document, structured for its audience (task-first for how-tos, concept-first for explanations), with examples that were run or checked, and a note of any assumptions about reader knowledge.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

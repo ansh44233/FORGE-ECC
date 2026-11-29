@@ -1,6 +1,7 @@
 ---
 description: Compile approved instincts into the project's forge-learned skill
 profile: standard
+tags: learning, instincts
 ---
 
 # /evolve

@@ -2,6 +2,7 @@
 description: Remove dead code and duplication without changing behavior
 argument-hint: [path]
 profile: standard
+tags: refactoring, cleanup
 ---
 
 # /refactor-clean

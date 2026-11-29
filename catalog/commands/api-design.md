@@ -2,6 +2,7 @@
 description: Design or review an API surface
 argument-hint: <feature or endpoint>
 profile: standard
+tags: api, design
 ---
 
 # /api-design

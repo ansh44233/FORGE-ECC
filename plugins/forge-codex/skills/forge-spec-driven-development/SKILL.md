@@ -10,3 +10,6 @@ description: Turn requirements into a written spec with acceptance tests before 
 2. Turn each acceptance criterion into a test (or a manual check if untestable).
 3. Get the spec reviewed before implementation.
 4. Implement against the tests; update the spec when decisions change.
+
+## Verify
+Each acceptance criterion maps to a test or a written manual check, and all of them pass on the final implementation.

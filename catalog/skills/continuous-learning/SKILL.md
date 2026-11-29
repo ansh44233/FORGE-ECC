@@ -11,3 +11,6 @@ At the end of meaningful work:
 3. Save a handoff for unfinished work: `forge memory handoff . --content "..."`.
 4. Do not save guesses, secrets or facts that are obvious from the code.
 Lessons that keep recurring should become a skill or rule — propose one.
+
+## Verify
+`forge memory list .` (or `forge instincts list`) shows the saved entry with its evidence, and it contains no secrets or guesses.

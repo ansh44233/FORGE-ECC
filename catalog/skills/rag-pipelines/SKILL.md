@@ -29,3 +29,6 @@ Use when an application answers questions from your own documents.
 
 ## Operate
 Re-index on document change, version the index with the embedding model, and log queries with retrieved ids (not personal data) to find gaps.
+
+## Verify
+Run the retrieval and answer eval set: report recall@k and answer quality before and after, and confirm a permission-restricted document never appears for an unauthorized user.

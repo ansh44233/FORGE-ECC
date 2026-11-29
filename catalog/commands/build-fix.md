@@ -2,6 +2,7 @@
 description: Fix the failing build or typecheck with minimal changes
 argument-hint: [command]
 profile: minimal
+tags: build, debugging
 ---
 
 # /build-fix

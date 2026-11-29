@@ -15,3 +15,6 @@ tags: devops, ci
 - Deploys: preview environments, health checks, rollback path, environment parity.
 
 Do not claim a workflow passes without a run link or log.
+
+## Output
+The infrastructure or pipeline change, the blast radius, the rollout and rollback steps, and the validation commands you ran (plan, dry-run, health checks) with results. Production changes need explicit user approval first.

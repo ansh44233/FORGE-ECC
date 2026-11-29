@@ -2,6 +2,7 @@
 description: Run incident response or write a blameless postmortem
 argument-hint: <symptom or incident>
 profile: full
+tags: incidents, sre
 ---
 
 # /incident

@@ -14,3 +14,6 @@ Work through in order and stop to report blockers early:
 5. **Performance** — queries in loops, unbounded work, payload sizes.
 6. **Tests** — would they fail without the change? Do they cover failure paths?
 7. **Readability** — names, structure, comments that explain *why*.
+
+## Verify
+Every finding cites file:line and says what would break; for each claimed bug, describe or run the input that triggers it.

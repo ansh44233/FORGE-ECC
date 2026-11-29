@@ -31,18 +31,23 @@ describe("catalog quality gate", () => {
       "skill:dup2:description-duplicate",
       "skill:elixir:language-undetectable",
       "skill:thin:body-thin",
+      "skill:thin:skill-verify",
     ]);
   });
 
-  it("warns when skills lack Verify and agents lack Output", () => {
-    const report = lintCatalog({ root: "/c", items: [item("skill", "s", { body: `# S\n\n${long}` }), item("agent", "a", { body: `# A\n\n${long}` })] });
-    expect(report.errors).toEqual([]);
-    expect(report.warnings.map(f => f.rule).sort()).toEqual(["agent-output", "skill-verify"]);
+  it("enforces the house style: Verify in skills, Output in agents, tags, and $ARGUMENTS use", () => {
+    const report = lintCatalog({ root: "/c", items: [
+      item("skill", "s", { body: `# S\n\n${long}` }),
+      item("agent", "a", { body: `# A\n\n${long}` }),
+      item("command", "c", { tags: [], argumentHint: "<x>" }),
+    ] });
+    expect(report.errors.map(f => `${f.item}:${f.rule}`).sort()).toEqual(["agent:a:agent-output", "command:c:command-arguments", "command:c:tags", "skill:s:skill-verify"]);
   });
 
-  it("the shipped catalog has no errors", async () => {
+  it("the shipped catalog has no errors or warnings", async () => {
     const report = lintCatalog(await loadHarnessCatalog());
     expect(report.errors).toEqual([]);
+    expect(report.warnings).toEqual([]);
     expect(report.counts.agent).toBeGreaterThanOrEqual(72);
     expect(report.counts.skill).toBeGreaterThanOrEqual(126);
   });

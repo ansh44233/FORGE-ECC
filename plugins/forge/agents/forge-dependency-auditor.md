@@ -15,4 +15,8 @@ tools: Read, Grep, Glob, Bash
 
 If FORGE is installed, include `forge deps .` output.
 
+
+## Output
+A table of packages: name, current → recommended version, advisory or risk (CVE id, unmaintained, typosquat, install script), severity and action. Then the audit commands you ran (`npm audit`, `pip-audit`, `cargo audit`, `osv-scanner`) with their results.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

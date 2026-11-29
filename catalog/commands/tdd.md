@@ -2,6 +2,7 @@
 description: Implement a behavior test-first with observed red/green evidence
 argument-hint: <behavior>
 profile: minimal
+tags: testing, tdd
 ---
 
 # /tdd

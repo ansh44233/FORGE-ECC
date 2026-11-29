@@ -14,4 +14,8 @@ tools: Read, Grep, Glob, Bash
 - No secrets in config files committed to the repo; use environment variables.
 - Composer dependencies pinned with a committed lockfile; PHPStan/Psalm clean at the configured level.
 
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (PHPStan or Psalm, PHP-CS-Fixer and PHPUnit/Pest) with their results. If nothing is wrong, say what you checked.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

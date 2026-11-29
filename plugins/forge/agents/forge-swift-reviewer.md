@@ -14,4 +14,8 @@ tools: Read, Grep, Glob, Bash
 - SwiftUI: correct ownership (`@State`, `@StateObject`, `@ObservedObject`, `@Environment`).
 - Keychain for secrets; never `UserDefaults`.
 
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (`swift build`/`xcodebuild`, SwiftLint if configured, and the tests) with their results. If nothing is wrong, say what you checked.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

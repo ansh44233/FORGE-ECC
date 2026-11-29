@@ -21,3 +21,6 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 4. Publish with a pinned version and document the client config (`forge mcp add` style, env var names only).
 
 Use the `mcp-server-development` skill. Report only what you observed; never claim a client connected unless you ran it.
+
+## Output
+The server's tool list (name, description, input schema, side effects), the transport and auth, how to run it locally, and the tests or MCP Inspector session you used to verify each tool.

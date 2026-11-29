@@ -2,6 +2,7 @@
 description: Race several coding agents on the same goal in isolated worktrees and keep the verified winner
 argument-hint: "<goal>"
 profile: standard
+tags: agents, benchmarking
 ---
 
 # /race

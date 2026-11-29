@@ -14,3 +14,6 @@ tags: agents, testing, reliability
 5. For races, show the ranking and the winner's diff, and ask before `forge race pick`.
 
 Never declare success from an agent's summary; only FORGE's own check runs count. Report the receipt id with every claim.
+
+## Output
+The receipt id, the goal and the checks, the baseline vs final check results, iterations used, files changed, and any integrity flags. For races, the ranking table and the winner's diff.

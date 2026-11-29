@@ -2,6 +2,7 @@
 description: Write a spec with acceptance criteria before building
 argument-hint: <feature>
 profile: standard
+tags: planning, requirements
 ---
 
 # /spec

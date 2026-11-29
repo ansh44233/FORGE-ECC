@@ -2,9 +2,10 @@ import type { CatalogItem, HarnessCatalog } from "./harness-catalog.js";
 
 /**
  * Quality gate for catalog/. Every agent, skill, command and rule that FORGE installs into a
- * user's harness passes these checks in CI. Errors fail the build. Warnings point at items that
- * fall short of the FORGE house style (a `## Verify` section in skills, an `## Output` section in
- * agents) and are reported so they can be fixed over time.
+ * user's harness passes these checks in CI, and any error fails the build. The house style is
+ * enforced too: every skill ends with a `## Verify` section that says how to prove the work, every
+ * agent has an `## Output` section, and every agent, skill and command is tagged. Warnings are
+ * reserved for future advisory checks.
  */
 
 export type LintSeverity = "error" | "warning";
@@ -50,14 +51,14 @@ export function lintCatalog(catalog: HarnessCatalog): LintReport {
     if (item.kind === "agent") {
       if (!item.tools?.length) add("error", item, "agent-tools", "Agents must declare a tools allow-list.");
       for (const tool of item.tools ?? []) if (!KNOWN_AGENT_TOOLS.has(tool)) add("error", item, "agent-tool-unknown", `Unknown tool "${tool}".`);
-      if (!/^##\s+Output\b/m.test(item.body)) add("warning", item, "agent-output", "Agents should end with an `## Output` section that says what they report.");
+      if (!/^##\s+Output\b/m.test(item.body)) add("error", item, "agent-output", "Agents should end with an `## Output` section that says what they report.");
     }
     if (item.kind === "skill") {
       if (!/^#\s+\S/m.test(item.body)) add("error", item, "skill-title", "Skills need a `# Title` heading.");
-      if (!/^##\s+Verify\b/m.test(item.body)) add("warning", item, "skill-verify", "Skills should have a `## Verify` section with the checks that prove the work.");
+      if (!/^##\s+Verify\b/m.test(item.body)) add("error", item, "skill-verify", "Skills should have a `## Verify` section with the checks that prove the work.");
     }
-    if (item.kind === "command" && item.argumentHint && !item.body.includes("$ARGUMENTS")) add("warning", item, "command-arguments", "Command declares argument-hint but never uses $ARGUMENTS.");
-    if (!item.tags.length && item.kind !== "rule") add("warning", item, "tags", "Add tags so `forge consult` can find this item.");
+    if (item.kind === "command" && item.argumentHint && !item.body.includes("$ARGUMENTS")) add("error", item, "command-arguments", "Command declares argument-hint but never uses $ARGUMENTS.");
+    if (!item.tags.length && item.kind !== "rule") add("error", item, "tags", "Add tags so `forge consult` can find this item.");
   }
   return { errors, warnings, counts };
 }

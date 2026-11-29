@@ -13,4 +13,8 @@ tools: Read, Grep, Glob
 - Distributed tracing across service hops.
 - Alerts on symptoms (user-facing SLOs), with runbooks; no noisy cause-based paging.
 
+
+## Output
+The logs, metrics, traces and alerts added (names and where), the dashboards or queries to use, a runbook link for each alert, and proof that a test failure shows up end to end.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

@@ -14,4 +14,8 @@ tags: react, frontend, review
 - Next.js/RSC: no secrets or server-only code in client components; correct `"use client"` boundaries.
 - Accessible names for interactive elements; focus management in dialogs.
 
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (the type checker, the lint with `react-hooks` rules, and the tests) with their results. If nothing is wrong, say what you checked.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

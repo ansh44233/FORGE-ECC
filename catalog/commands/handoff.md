@@ -1,6 +1,7 @@
 ---
 description: Prepare a handoff so another session or agent can continue the work
 profile: standard
+tags: memory, workflow
 ---
 
 # /handoff

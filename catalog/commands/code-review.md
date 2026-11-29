@@ -2,6 +2,7 @@
 description: Review the current changes with severity-ranked findings
 argument-hint: [path or ref]
 profile: minimal
+tags: review, quality
 ---
 
 # /code-review

@@ -11,3 +11,6 @@ description: Fast, secure and reproducible CI/CD pipelines
 - Cache dependencies by lockfile hash.
 - Deploy from protected branches only, with preview environments and a rollback path.
 - Scan agent configuration in CI: `forge shield . --fail-on high`.
+
+## Verify
+Push a branch: the pipeline runs green, a second run hits the dependency cache, and a deliberately failing test makes the pipeline fail.

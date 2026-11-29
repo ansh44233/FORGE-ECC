@@ -2,6 +2,7 @@
 description: Create a reviewable implementation plan before writing code
 argument-hint: <goal>
 profile: minimal
+tags: planning
 ---
 
 # /plan

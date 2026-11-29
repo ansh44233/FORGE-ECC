@@ -11,3 +11,6 @@ tags: git
 - Never commit secrets, generated artifacts or unrelated formatting churn.
 - Before a PR: rebase or merge the base branch, run checks, review your own diff.
 - PR description: what, why, how verified (commands + results), risks.
+
+## Verify
+`git status` is clean, `git log` shows focused commits with clear messages, and the branch is up to date with its base with checks passing.

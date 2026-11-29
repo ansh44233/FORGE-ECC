@@ -16,3 +16,6 @@ tools: Read, Grep, Glob, Bash
 - Reconciliation job exists and alerts on mismatches.
 
 Report findings by severity with file and line, the failure scenario (e.g. "retry after timeout double-charges"), and the fix. Label anything you did not verify as inferred.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Any path that can double-charge, lose a payment or trust a client-side amount is a blocker. Then list the checks you ran (the payment provider's test mode, the webhook tests and the idempotency tests) with their results. If nothing is wrong, say what you checked.

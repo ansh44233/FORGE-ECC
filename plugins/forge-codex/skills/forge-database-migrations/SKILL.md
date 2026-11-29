@@ -11,3 +11,6 @@ description: Write safe, reversible schema migrations and backfills
 - Every migration has a tested down path or a documented forward-fix.
 - Avoid long locks on large tables (create indexes concurrently where supported).
 - Deploy schema changes compatible with both the old and new application version.
+
+## Verify
+Apply the migration on a copy of production-like data, run it down (or the forward-fix), apply it again, and run the test suite against the old and new application code.

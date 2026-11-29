@@ -2,6 +2,7 @@
 description: Explain how a part of the codebase works, with file references
 argument-hint: <area or question>
 profile: standard
+tags: onboarding, documentation
 ---
 
 # /explain

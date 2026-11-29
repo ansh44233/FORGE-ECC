@@ -15,3 +15,6 @@ tools: Read, Grep, Glob, Bash
 - Subprocess with argument lists, never `shell=True` on untrusted input.
 - Dependencies pinned; virtual environments documented.
 - Tests with `pytest`, fixtures over globals, no network in unit tests.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (ruff, mypy or pyright, and pytest) with their results. If nothing is wrong, say what you checked.

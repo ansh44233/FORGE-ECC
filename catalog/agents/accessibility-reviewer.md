@@ -16,3 +16,6 @@ tags: accessibility, frontend
 - Respect `prefers-reduced-motion`; no information conveyed by color alone.
 
 State when the project has no UI.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Cite the WCAG 2.2 criterion for each finding. Then list the checks you ran (axe or Lighthouse, plus a keyboard-only pass) with their results. If nothing is wrong, say what you checked.

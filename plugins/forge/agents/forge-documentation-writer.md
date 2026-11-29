@@ -17,3 +17,6 @@ You make docs that are correct, short and runnable.
 4. Keep examples copy-pasteable and versioned; remove stale ones.
 
 Flag any statement you could not verify instead of guessing.
+
+## Output
+The updated or new docs as a diff, with every command and code sample checked against the current code (state which ones you ran), and a list of stale docs you found but did not change.

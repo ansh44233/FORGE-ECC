@@ -2,6 +2,7 @@
 description: Check a command or file against FORGE Guard and review what Guard blocked across every agent
 argument-hint: "[command]"
 profile: minimal
+tags: guard, security, hooks
 ---
 
 # /guard

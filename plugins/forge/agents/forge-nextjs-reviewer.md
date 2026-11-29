@@ -13,4 +13,8 @@ tools: Read, Grep, Glob, Bash
 - Secrets only in server code; `NEXT_PUBLIC_` variables are public.
 - Images, fonts and scripts optimized; bundle size checked for client components.
 
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Note any change to server/client boundaries or caching separately. Then list the checks you ran (`next build`, the lint and the tests) with their results. If nothing is wrong, say what you checked.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

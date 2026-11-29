@@ -2,6 +2,7 @@
 description: Find the FORGE agents, skills, commands, rules and MCP servers that fit the current task
 argument-hint: "<what you are working on>"
 profile: minimal
+tags: catalog, discovery
 ---
 
 # /consult

@@ -1,6 +1,7 @@
 ---
 description: Audit dependencies for vulnerabilities, licenses and maintenance risk
 profile: standard
+tags: dependencies, security
 ---
 
 # /deps-audit

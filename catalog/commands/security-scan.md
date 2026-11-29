@@ -1,6 +1,7 @@
 ---
 description: Audit agent configuration, hooks, MCP servers and code for security risks
 profile: minimal
+tags: security, shield
 ---
 
 # /security-scan

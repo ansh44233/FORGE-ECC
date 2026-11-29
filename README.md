@@ -450,7 +450,7 @@ Every agent, skill, command and rule that FORGE installs passes `npm run catalog
 - **Instructions** are substantial. Thin, placeholder items fail the build.
 - **Stack scoping** only names stacks that FORGE can detect, so a stack skill installs only where it applies.
 - **Agent tools** are a valid Claude Code allow-list.
-- **House style:** skills end with a `## Verify` section that says how to prove the work, and agents end with an `## Output` section. Older items that don't meet this yet are reported as warnings and are being brought up to standard.
+- **House style, enforced:** every skill has a `## Verify` section that says how to prove the work, every agent has an `## Output` section that says what it reports, and every item is tagged so `forge consult` can find it. All 266 items pass with zero warnings.
 
 ## Platform support
 
