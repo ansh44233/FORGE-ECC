@@ -17,3 +17,6 @@ tags: agents, context, performance
 3. Make edits only after approval, then re-run `forge context` and report the before/after estimate.
 
 Never delete rules or safety guidance to save tokens; move them. Token figures are estimates; say so.
+
+## Output
+Before/after token estimates per loaded file or source (instructions, rules, MCP tools, skills), the specific removals or rewrites, and the expected saving per session. Never remove a safety rule to save tokens.

@@ -14,4 +14,8 @@ tools: Read, Grep, Glob
 - Every data view has loading, empty, error and success states.
 - Copy is specific and action-oriented.
 
+
+## Output
+Findings per screen: issue, user impact and the fix (tokens or components to use), followed by the states checked (loading, empty, error, success) and the viewport widths reviewed.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

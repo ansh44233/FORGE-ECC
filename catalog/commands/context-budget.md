@@ -1,6 +1,7 @@
 ---
 description: Measure what each agent tool loads before the first prompt and trim the heaviest parts
 profile: standard
+tags: context, performance
 ---
 
 # /context-budget

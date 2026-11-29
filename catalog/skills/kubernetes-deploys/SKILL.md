@@ -26,3 +26,6 @@ Use when editing manifests, Helm charts or Kustomize overlays.
 4. Watch the rollout (`kubectl rollout status`) and know the rollback (`kubectl rollout undo` or reverting the commit).
 
 Never run `kubectl delete` or apply to production without explicit user confirmation.
+
+## Verify
+`kubectl apply --dry-run=server` (or `helm template` plus a schema check) passes, and `kubectl rollout status` shows the rollout completing in a non-production cluster.

@@ -2,6 +2,7 @@
 description: Threat-model the current change and report exploitable issues
 argument-hint: [path or ref]
 profile: standard
+tags: security, review
 ---
 
 # /security-review

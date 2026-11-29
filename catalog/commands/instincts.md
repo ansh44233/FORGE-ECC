@@ -2,6 +2,7 @@
 description: Review learned project instincts and promote or reject candidates with the user
 argument-hint: "[learn]"
 profile: standard
+tags: learning, instincts
 ---
 
 # /instincts

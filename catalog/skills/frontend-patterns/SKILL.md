@@ -10,3 +10,6 @@ tags: frontend, react
 - Keep state minimal and close to where it is used; derive instead of duplicating.
 - Fetch on the server or with a cache layer; show loading, empty and error states.
 - Measure bundle size and Core Web Vitals; lazy-load heavy routes and media.
+
+## Verify
+The changed screen shows correct loading, empty and error states (forced via network throttling or mocks), and the bundle-size report shows no unexpected growth.

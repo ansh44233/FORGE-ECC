@@ -13,4 +13,8 @@ tags: ruby, rails, review
 - Background jobs idempotent and retry-safe.
 - RuboCop and the test suite (RSpec/Minitest) green.
 
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (RuboCop and the test suite (RSpec or Minitest)) with their results. If nothing is wrong, say what you checked.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

@@ -2,6 +2,7 @@
 description: Set up a FORGE verified loop — an agent retries until checks FORGE runs itself pass
 argument-hint: "<goal>"
 profile: standard
+tags: verification, automation
 ---
 
 # /loop

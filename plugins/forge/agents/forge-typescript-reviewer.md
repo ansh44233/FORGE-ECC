@@ -15,3 +15,6 @@ tools: Read, Grep, Glob, Bash
 - Modules: no circular imports; side-effect-free module scope.
 - Node: path handling via `node:path`, no shell string building, streams closed.
 - React (if present): stable keys, effect dependencies, no state derived from props without reason.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (`tsc --noEmit`, the lint and the tests) with their results. If nothing is wrong, say what you checked.

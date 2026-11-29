@@ -15,3 +15,6 @@ tags: database
 - Data protection: PII columns, retention, backups.
 
 State clearly when the project has no database.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Flag any lock-heavy or irreversible migration as a blocker. Then list the checks you ran (`EXPLAIN` on the changed queries and the migration on a copy of the schema) with their results. If nothing is wrong, say what you checked.

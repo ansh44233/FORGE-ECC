@@ -2,6 +2,7 @@
 description: Report token usage and estimated spend for recent agent sessions
 argument-hint: "[days]"
 profile: standard
+tags: cost, observability
 ---
 
 # /cost

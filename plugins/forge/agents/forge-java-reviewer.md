@@ -14,3 +14,6 @@ tools: Read, Grep, Glob, Bash
 - Concurrency: immutable shared data, executors shut down, no blocking in reactive pipelines.
 - Spring (if present): constructor injection, transactional boundaries on services, validated request DTOs.
 - Tests: JUnit 5, no sleeps; Testcontainers for integration.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Then list the checks you ran (the build with tests (`./mvnw verify` or `./gradlew check`)) with their results. If nothing is wrong, say what you checked.

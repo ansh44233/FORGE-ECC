@@ -11,3 +11,6 @@ tags: security
 - Keep secrets out of code, logs, errors and URLs; load them from the environment or a secret manager.
 - Request the narrowest permission that works (read-only first; no blanket auto-approve).
 - Before finishing, re-read the diff for new trust boundaries and explain residual risk.
+
+## Verify
+Re-read the final diff for new inputs, permissions and secrets; `forge shield .` and the project's security scanner pass; residual risk is stated in writing.

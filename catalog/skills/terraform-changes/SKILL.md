@@ -25,3 +25,6 @@ Use when editing `.tf` files.
 - Remote state with locking. Never edit state by hand; use `terraform state mv` / `import` blocks.
 - No secrets in `.tf` or `.tfvars` committed to git; use variables marked `sensitive` fed from a secret store.
 - Run `tflint` / `checkov` / `tfsec` if the repo configures them.
+
+## Verify
+`terraform fmt -check`, `terraform validate` and `terraform plan` run clean; the plan shows no unexpected destroy or replace on stateful resources.

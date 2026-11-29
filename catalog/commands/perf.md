@@ -2,6 +2,7 @@
 description: Measure and fix a performance problem with before/after evidence
 argument-hint: <slow path>
 profile: full
+tags: performance, profiling
 ---
 
 # /perf

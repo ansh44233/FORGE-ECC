@@ -15,4 +15,8 @@ tags: ai, agents, evaluation
 
 Use `forge evaluate`, `forge benchmark` and `forge agent-intelligence` when available.
 
+
+## Output
+A scorecard per agent or configuration: task, checks run, pass/fail, iterations, cost and time where known, and integrity issues such as deleted tests or skipped checks. Then a ranked recommendation based only on check results, with the receipt or run ids.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

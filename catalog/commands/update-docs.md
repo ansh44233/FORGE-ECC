@@ -1,6 +1,7 @@
 ---
 description: Update docs to match current verified behavior
 profile: standard
+tags: documentation
 ---
 
 # /update-docs

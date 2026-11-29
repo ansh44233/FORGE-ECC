@@ -13,4 +13,8 @@ tags: migration, planning
 4. Define verification and rollback for every step; data backfills batched and idempotent.
 5. Communication plan and success metrics.
 
+
+## Output
+A phased plan (expand → migrate → contract) with each step's command, verification and rollback, the compatibility window between old and new code, and the risks for data size, locking and downtime.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

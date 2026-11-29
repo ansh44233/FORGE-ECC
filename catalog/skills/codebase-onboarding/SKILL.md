@@ -17,3 +17,6 @@ Use at the start of work in a repository you have not seen, before making change
 7. **Record what you learned** that is not obvious from the code: `forge memory add --kind architecture --content "..." --evidence <files>`.
 
 Deliver a short summary: how to build and test, the main modules and how a request flows, conventions to follow, and open questions.
+
+## Verify
+The build and test commands in your summary actually ran, with the results stated, and the request flow you described matches the files you cite.

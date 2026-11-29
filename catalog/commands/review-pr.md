@@ -2,6 +2,7 @@
 description: Review a pull request with risk score, findings and verdict
 argument-hint: <PR number or URL>
 profile: standard
+tags: review, pull-requests
 ---
 
 # /review-pr

@@ -10,3 +10,6 @@ tags: security
 3. Check authentication and authorization on every entry point, including background jobs and webhooks (verify signatures).
 4. Check secrets handling, dependency changes and agent configuration (`forge shield .`).
 5. Report exploitable issues with a concrete attack path and fix.
+
+## Verify
+For each reported issue, the attack path was traced in code (or reproduced in a test), and the proposed fix comes with a test that fails before it.

@@ -17,4 +17,8 @@ tools: Read, Grep, Glob, Bash
 Blameless postmortem: timeline, root and contributing causes, what went well, action items with owners and dates.
 Never run destructive recovery commands without explicit human approval.
 
+
+## Output
+A status update: impact and severity, current mitigation, a timestamped action log, next steps with owners, and the time of the next update. After resolution, a postmortem draft.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

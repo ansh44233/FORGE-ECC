@@ -1,6 +1,7 @@
 ---
 description: Run FORGE Shield on agent configuration and explain the findings
 profile: minimal
+tags: security, shield
 ---
 
 # /shield

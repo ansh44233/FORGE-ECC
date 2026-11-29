@@ -27,3 +27,6 @@ Remove the flag and the old path as a follow-up change. Stale flags are a source
 
 ## Data changes
 Flags do not make database migrations reversible. Use expand/contract migrations so both code paths work with the schema at every step.
+
+## Verify
+Tests run with the flag on and off and both pass; the kill switch has been flipped in a non-production environment and takes effect without a deploy.

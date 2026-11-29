@@ -18,3 +18,6 @@ tags: data, backend, reliability
 3. Run on a sample and a full partition; compare counts and aggregates with the source; re-run to prove idempotency.
 
 Use the `data-pipelines` skill. Report numbers you measured; label estimates.
+
+## Output
+The pipeline change: sources, transformations, schema and partitioning, idempotency and backfill plan, data-quality checks added, and the commands run to validate row counts and key totals.

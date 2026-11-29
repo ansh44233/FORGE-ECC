@@ -2,6 +2,7 @@
 description: Record a checkpoint of progress, decisions and next steps
 argument-hint: [label]
 profile: standard
+tags: memory, workflow
 ---
 
 # /checkpoint

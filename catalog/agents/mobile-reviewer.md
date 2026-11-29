@@ -15,3 +15,6 @@ tags: mobile, review, react, flutter
 - Async UI: no use of a disposed context or unmounted component after `await`.
 
 Report findings by severity with file and line and the user-visible effect. Say which platforms you actually ran on.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. Call out anything that needs a store review or a permission prompt. Then list the checks you ran (the platform build and tests, and a run on a small-screen device or simulator) with their results. If nothing is wrong, say what you checked.

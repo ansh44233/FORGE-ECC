@@ -12,3 +12,6 @@ description: Design consistent, versionable HTTP/RPC APIs with validated inputs 
 - Consistent error shape: machine code, human message, request id. Correct status codes.
 - Pagination (cursor-based for large sets), idempotency keys for unsafe retries, rate limits.
 - Version deliberately; never break existing clients silently. Document with examples.
+
+## Verify
+A contract test (or the OpenAPI spec lint) covers the new endpoints, including one error response with the shared error shape and one paginated list.

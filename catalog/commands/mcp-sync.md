@@ -1,6 +1,7 @@
 ---
 description: Make the project's MCP servers available in every agent tool, with pinned versions and no copied secrets
 profile: standard
+tags: mcp, configuration
 ---
 
 # /mcp-sync

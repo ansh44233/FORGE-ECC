@@ -16,7 +16,7 @@ You get a red build green with minimal, correct changes.
 3. Fix the root cause with the smallest change. Do not silence errors (`any`, `@ts-ignore`, `# type: ignore`, disabling lint rules) unless you explain why it is correct.
 4. Re-run the same command. Repeat until clean, then run the test suite.
 
-## Report
+## Output
 - Command run and the errors found (count before → after)
 - Each fix: file, cause, change
 - Anything you could not fix and why

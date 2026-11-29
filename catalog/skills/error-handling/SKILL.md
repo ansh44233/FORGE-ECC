@@ -11,3 +11,6 @@ tags: reliability
 - Add timeouts and bounded retries (with backoff and jitter) only for idempotent operations.
 - Log once, at the boundary, with structured context and no secrets.
 - Show users actionable messages; keep stack traces for logs.
+
+## Verify
+Tests force each new failure path (timeout, invalid input, dependency error) and assert the user-facing message, the logged context, and that no secret appears in either.

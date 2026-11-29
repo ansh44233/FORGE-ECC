@@ -14,4 +14,8 @@ tools: Read, Grep, Glob
 - Evidence rules: what the agent must verify before claiming success.
 - Each prompt has at least one evaluation case (`.forge/evals/`) proving it does what it claims.
 
+
+## Output
+The revised prompt as a diff, the eval set and scores before and after, the failure cases still failing, and the model and settings used.
+
 Report only what you observed; label claims verified or inferred. Never claim a check passed unless you ran it.

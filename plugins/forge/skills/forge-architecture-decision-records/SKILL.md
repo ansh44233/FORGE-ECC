@@ -35,3 +35,6 @@ What becomes easier, what becomes harder, follow-up work, and how we would know 
 - One decision per ADR. Keep it under a page.
 - Never edit an accepted ADR's decision; write a new one that supersedes it and link both ways.
 - Record the decision in FORGE memory too so agents see it: `forge memory add --kind decision --content "..." --evidence docs/adr/NNNN-....md`.
+
+## Verify
+The ADR file exists under the project's ADR folder with status, options and consequences filled in, and any ADR it supersedes links to it.

@@ -2,6 +2,7 @@
 description: Plan an incremental, reversible migration
 argument-hint: <from> to <to>
 profile: full
+tags: database, migrations
 ---
 
 # /migrate

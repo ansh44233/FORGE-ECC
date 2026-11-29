@@ -2,6 +2,7 @@
 description: Find untested behavior and add the highest-value tests
 argument-hint: [path]
 profile: standard
+tags: testing, coverage
 ---
 
 # /test-coverage

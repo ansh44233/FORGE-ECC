@@ -16,3 +16,6 @@ tools: Read, Grep, Glob, Bash
 - Secrets scoped to environments with reviewers; never echoed.
 
 Run `forge shield --json` and `actionlint` if available, and include their findings. Report each issue with the workflow, line, how it could be exploited and the fix.
+
+## Output
+Findings ordered by severity (**blocker**, **major**, **minor**): `file:line`, the issue, why it matters, and the fix as a code snippet. For each workflow finding, name the trigger and the permission it abuses. Then list the checks you ran (`forge shield . --fail-on high` and `actionlint` if available) with their results. If nothing is wrong, say what you checked.

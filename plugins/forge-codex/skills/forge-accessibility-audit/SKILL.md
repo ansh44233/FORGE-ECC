@@ -11,3 +11,6 @@ description: Audit UI accessibility against WCAG 2.2 AA with keyboard and screen
 3. Contrast and zoom (200%) checks; reduced motion respected.
 4. Run automated checks (axe/Lighthouse) as a supplement, not a substitute.
 5. Report issues with WCAG criterion, impact and fix.
+
+## Verify
+Keyboard-only pass through the changed flow (Tab, Shift+Tab, Enter, Escape) with visible focus everywhere, plus an axe or Lighthouse run with no new serious or critical violations.

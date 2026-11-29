@@ -1,6 +1,7 @@
 ---
 description: Run the project's checks and report evidence-backed results
 profile: minimal
+tags: verification, testing
 ---
 
 # /verify
