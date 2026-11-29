@@ -73,12 +73,10 @@ jobs:
           body_path: CHANGELOG.md
           files: release-assets/*.tgz
           generate_release_notes: true
-      - name: Publish to npm with provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm (trusted publishing, no token)
+        # Turn on by setting the repository variable NPM_PUBLISH=true after the first manual publish and
+        # after adding this workflow as a trusted publisher on npmjs.com. See docs/RELEASING.md.
+        if: vars.NPM_PUBLISH == 'true'
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::notice::NPM_TOKEN is not set, so the npm publish step was skipped. Add the secret to publish to npm."
-            exit 0
-          fi
+          npm install -g npm@latest   # trusted publishing needs npm >= 11.5.1; Node 22 ships npm 10
           npm publish --provenance --access public
