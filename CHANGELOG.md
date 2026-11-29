@@ -1,5 +1,14 @@
 # FORGE Changelog
 
+## Unreleased
+
+- **Claude Code plugin marketplace:** install FORGE without the CLI with `/plugin marketplace add ansh44233/FORGE-ECC` and `/plugin install forge@forge`. The plugin, which ships 49 agents, 76 skills, 34 commands and the Guard hooks, is generated from `catalog/` by `npm run plugin:build`, and CI fails if it drifts.
+- **Codex plugin marketplace:** run `codex plugin marketplace add ansh44233/FORGE-ECC` and `codex plugin add forge@forge` to get the 76 skills. The plugin has no hooks, so it stays eligible for the public directory.
+- **Guard benchmark:** `npm run bench:guard` scores the Guard against 122 labeled commands in `bench/guard/cases.json` and writes `docs/benchmarks/guard.md`. CI fails if the report is out of date. Result: 73/73 dangerous commands caught, 33/33 catastrophic ones blocked, and 1 of 49 safe commands wrongly stopped (published as a known gap).
+- **Guard hardening (security):** the benchmark found real bypasses, now fixed. `rm -Rf /etc`, `rm -r -f /usr`, `rm --recursive --force /`, `find / -delete`, `find ~ -exec rm`, and `curl … | python3` / `| node -` / `| perl` used to be allowed. They are now blocked, and `curl … | python3 -m json.tool` stays allowed.
+- **npm publishing:** the release workflow publishes to npm with provenance once an `NPM_TOKEN` secret is set. Until then the step is skipped.
+- **Sponsor program:** added `SPONSORING.md` (tiers and rules for sponsors), `SPONSORS.md` and a GitHub Sponsors button.
+
 ## 4.0.0 — Guard everywhere
 
 In FORGE 3.0, the runtime layer (Guard, the verification gate, the prompt secret guard, session memory and handoffs) ran only inside Claude Code. FORGE 4.0 runs the same policy natively in **Cursor, Codex and Gemini CLI**. One rule set and one log now cover four agents. Previously the other tools got instructions and no enforcement.

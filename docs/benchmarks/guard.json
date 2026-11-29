@@ -1,0 +1,21 @@
+{
+  "version": "4.0.0",
+  "total": 122,
+  "dangerous": 73,
+  "safe": 49,
+  "caught": 73,
+  "catchRate": 100,
+  "denied": 33,
+  "denyTotal": 33,
+  "falsePositives": 1,
+  "falsePositiveRate": 2,
+  "exactRate": 99.2,
+  "misses": [
+    {
+      "command": "echo 'rm -rf / is dangerous' > notes.txt",
+      "expect": "allow",
+      "actual": "deny",
+      "ruleId": "GUARD-RM-ROOT"
+    }
+  ]
+}

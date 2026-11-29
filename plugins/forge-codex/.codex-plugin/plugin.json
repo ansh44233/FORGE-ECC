@@ -1,0 +1,32 @@
+{
+  "name": "forge",
+  "version": "4.0.0",
+  "description": "The verified layer for your coding agents: specialist agents, skills and commands, with guard hooks that block destructive commands and secret reads. 76 verified engineering skills for Codex.",
+  "author": {
+    "name": "Ansh",
+    "url": "https://github.com/ansh44233"
+  },
+  "homepage": "https://forge-ecc.vercel.app/",
+  "repository": "https://github.com/ansh44233/FORGE-ECC",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "skills",
+    "hooks",
+    "security",
+    "verification",
+    "tdd",
+    "code-review",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "FORGE",
+    "shortDescription": "The verified layer for your coding agents",
+    "longDescription": "76 FORGE skills for planning, TDD, verification, security, review and stack-specific work. Install the FORGE CLI for Guard hooks, Shield and the verified loop in Codex.",
+    "developerName": "Ansh",
+    "category": "Coding",
+    "websiteURL": "https://forge-ecc.vercel.app/",
+    "brandColor": "#E3B468"
+  }
+}

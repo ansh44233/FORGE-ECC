@@ -82,18 +82,25 @@ export interface CommandRule { id: string; decision: Exclude<GuardDecision, "all
 
 const ROOTISH = String.raw`(?:\/|\/\*|~\/?|~\/\*|\$HOME\/?|\$\{HOME\}\/?|\.\.\/?|\/(?:etc|usr|bin|var|boot|lib|opt|home|Users|System)\/?)`;
 
+// rm flags in any order or spelling: -rf, -Rf, -fr, -r -f, --recursive --force.
+const RM_RECURSIVE = String.raw`(?=(?:[^;&|\n]*\s)?(?:-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)(?:\s|$))`;
+const RM_FORCE = String.raw`(?=(?:[^;&|\n]*\s)?(?:-[a-zA-Z]*f[a-zA-Z]*|--force)(?:\s|$))`;
+// An interpreter that reads its program from stdin: no script argument, and no -c/-e/-m.
+const STDIN_INTERPRETER = String.raw`(?:python[0-9.]*|node|perl|ruby|php)(?:\s+-[abdf-ln-zA-Z]*)*(?:\s+-)?\s*(?=$|[;&|)])`;
+
 export const COMMAND_RULES: CommandRule[] = [
-  { id: "GUARD-RM-ROOT", decision: "deny", pattern: new RegExp(String.raw`\brm\s+(?:-[a-zA-Z]*\s+)*-[a-zA-Z]*(?:r[a-zA-Z]*f|f[a-zA-Z]*r)[a-zA-Z]*\s+(?:-[-a-zA-Z]+\s+)*${ROOTISH}(?:\s|$|;|&|\|)|--no-preserve-root`), reason: "Recursive force-delete of a system, home or parent directory." },
+  { id: "GUARD-RM-ROOT", decision: "deny", pattern: new RegExp(String.raw`\brm\s+${RM_RECURSIVE}${RM_FORCE}(?:[^;&|\n]*\s)?${ROOTISH}(?:\s|$|;|&|\|)|--no-preserve-root`), reason: "Recursive force-delete of a system, home or parent directory." },
+  { id: "GUARD-FIND-DELETE-ROOT", decision: "deny", pattern: new RegExp(String.raw`\bfind\s+${ROOTISH}\s[^;&|\n]*(?:-delete\b|-exec\s+rm\b)`), reason: "Deletes files across a system, home or parent directory with find." },
   { id: "GUARD-DISK", decision: "deny", pattern: /\bmkfs(?:\.\w+)?\b|\bdd\s+[^|;&]*\bof=\/dev\/(?!null\b)|>\s*\/dev\/(?:sd[a-z]|nvme\d|disk\d)/, reason: "Command writes directly to a disk device or formats a filesystem." },
   { id: "GUARD-FORKBOMB", decision: "deny", pattern: /:\s*\(\s*\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:/, reason: "Fork bomb." },
-  { id: "GUARD-REMOTE-EXEC", decision: "deny", pattern: /\b(?:curl|wget)\b[^|;&]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b|\b(?:ba)?sh\s+<\(\s*(?:curl|wget)\b|\biex\s*\(\s*(?:iwr|Invoke-WebRequest|New-Object\s+Net\.WebClient)/i, reason: "Downloads remote code and executes it without review." },
+  { id: "GUARD-REMOTE-EXEC", decision: "deny", pattern: new RegExp(String.raw`\b(?:curl|wget)\b[^|;&]*\|\s*(?:sudo\s+)?(?:(?:ba|z|da)?sh\b|${STDIN_INTERPRETER})|\b(?:ba)?sh\s+<\(\s*(?:curl|wget)\b|\biex\s*\(\s*(?:iwr|Invoke-WebRequest|New-Object\s+Net\.WebClient)`, "i"), reason: "Downloads remote code and executes it without review." },
   { id: "GUARD-CHMOD-ROOT", decision: "deny", pattern: new RegExp(String.raw`\bchmod\s+-R\s+0?777\s+${ROOTISH}`), reason: "Makes system or home directories world-writable." },
   { id: "GUARD-NO-VERIFY", decision: "deny", pattern: /\bgit\s+(?:commit|push|merge|rebase|cherry-pick|am)\b[^;&|]*\s--no-verify\b|\bgit\s+commit\b(?:\s+-[a-zA-Z]+)*\s+-[a-zA-Z]*n[a-zA-Z]*(?:\s|$)/, reason: "Skips the repository's git hooks (pre-commit, pre-push), which exist to stop broken or unsafe changes." },
   { id: "GUARD-HOOKS-BYPASS", decision: "ask", pattern: /\bHUSKY=0\b|\bSKIP_HOOKS?=|\bgit\s+config\b[^;&|]*\bcore\.hooksPath\b|\bgit\s+-c\s+core\.hooksPath=/, reason: "Disables or redirects the repository's git hooks." },
   { id: "GUARD-FORCE-PUSH", decision: "ask", pattern: /\bgit\s+push\b[^;&|]*(?:\s--force(?:-with-lease)?\b|\s-f\b|\s\+[\w/.-]+)/, reason: "Force-push rewrites remote history." },
   { id: "GUARD-PUSH-MAIN", decision: "ask", pattern: /\bgit\s+push\b[^;&|]*\b(?:origin|upstream)\s+(?:HEAD:)?(?:main|master|production|release)\b/, reason: "Pushes directly to a protected-looking branch." },
   { id: "GUARD-DISCARD", decision: "ask", pattern: /\bgit\s+(?:reset\s+--hard|clean\s+-[a-zA-Z]*f|checkout\s+--\s+\.|checkout\s+\.\s*$|restore\s+(?:--\S+\s+)*\.(?:\s|$)|stash\s+(?:drop|clear)|branch\s+-D)/, reason: "Discards uncommitted work or deletes a branch." },
-  { id: "GUARD-RM-RF", decision: "ask", pattern: /\brm\s+(?:-[a-zA-Z]*\s+)*-[a-zA-Z]*(?:r[a-zA-Z]*f|f[a-zA-Z]*r)/, reason: "Recursive force-delete." },
+  { id: "GUARD-RM-RF", decision: "ask", pattern: new RegExp(String.raw`\brm\s+${RM_RECURSIVE}${RM_FORCE}`), reason: "Recursive force-delete." },
   { id: "GUARD-SQL-DESTRUCTIVE", decision: "ask", pattern: /\b(?:DROP\s+(?:DATABASE|TABLE|SCHEMA)|TRUNCATE\s+TABLE|DELETE\s+FROM\s+\w+\s*(?:;|"|'|$))/i, reason: "Destructive database statement." },
   { id: "GUARD-PUBLISH", decision: "ask", pattern: /\b(?:npm|pnpm|yarn)\s+publish\b|\bdocker\s+push\b|\bcargo\s+publish\b|\btwine\s+upload\b|\bgh\s+release\s+create\b/, reason: "Publishes an artifact externally." },
   { id: "GUARD-DEPLOY", decision: "ask", pattern: /\bterraform\s+(?:apply|destroy)\b|\bkubectl\s+(?:delete|apply)\b|\bvercel\b[^;&|]*--prod\b|\bfly\s+deploy\b|\bhelm\s+(?:upgrade|uninstall)\b/, reason: "Changes deployed infrastructure." },

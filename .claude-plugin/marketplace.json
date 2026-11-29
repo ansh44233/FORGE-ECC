@@ -1,0 +1,37 @@
+{
+  "name": "forge",
+  "owner": {
+    "name": "Ansh",
+    "url": "https://github.com/ansh44233"
+  },
+  "metadata": {
+    "description": "The FORGE marketplace: the verified layer for your coding agents.",
+    "version": "4.0.0"
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": "./plugins/forge",
+      "description": "49 agents, 76 skills and 34 commands, plus the FORGE Guard hooks.",
+      "version": "4.0.0",
+      "author": {
+        "name": "Ansh",
+        "url": "https://github.com/ansh44233"
+      },
+      "homepage": "https://forge-ecc.vercel.app/",
+      "repository": "https://github.com/ansh44233/FORGE-ECC",
+      "license": "MIT",
+      "keywords": [
+        "agents",
+        "skills",
+        "hooks",
+        "security",
+        "verification",
+        "tdd",
+        "code-review",
+        "mcp"
+      ],
+      "category": "development"
+    }
+  ]
+}
