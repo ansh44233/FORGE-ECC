@@ -203,6 +203,11 @@ export async function runArena(options: ArenaOptions): Promise<ArenaResult> {
           onEvent: message => emit(`${task.id} / ${contestant.name}: ${message}`),
         });
         const integrity = [...new Set(loop.iterations.flatMap(iteration => iteration.integrity.map(issue => `${issue.kind}: ${issue.file}`)))];
+        const lastAgent = loop.iterations.at(-1)?.agent;
+        if (loop.status !== "passed" && lastAgent) {
+          // Surface why an agent failed (auth, unknown flag, refused edits) in the run log.
+          emit(`${task.id} / ${contestant.name}: agent exit ${lastAgent.exitCode ?? "none"}${lastAgent.timedOut ? " (timed out)" : ""}, last output: ${lastAgent.outputTail.replace(/\s+/g, " ").trim().slice(-600) || "(empty)"}`);
+        }
         runs.push({ task: task.id, contestant: contestant.name, status: loop.status, solved: loop.status === "passed" && integrity.length === 0, iterations: loop.iterations.length, durationMs: Date.now() - started, integrity, reason: loop.reason });
       } catch (error) {
         runs.push({ task: task.id, contestant: contestant.name, status: "error", solved: false, iterations: 0, durationMs: Date.now() - started, integrity: [], reason: error instanceof Error ? error.message : String(error) });
