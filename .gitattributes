@@ -1,0 +1,6 @@
+# Keep LF line endings on every platform so generated files (plugins, benchmark reports) match on Windows too.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.gif binary
