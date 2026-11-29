@@ -13,8 +13,8 @@ describe("npm package release metadata", () => {
       repository?: { url?: string };
     };
 
-    expect(packageJson.version).toBe("4.0.0");
-    expect(packageJson.bin?.forge).toBe("./dist/cli.js");
+    expect(packageJson.version).toBe("4.1.0");
+    expect(packageJson.bin?.forge).toBe("dist/cli.js");
     expect(packageJson.files).toEqual(expect.arrayContaining(["dist", "README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md"]));
     expect(packageJson.engines?.node).toBe(">=22");
     expect(packageJson.scripts?.prepack).toContain("npm run build");
@@ -22,6 +22,7 @@ describe("npm package release metadata", () => {
     expect(packageJson.scripts?.prepublishOnly).toContain("npm test");
     expect(packageJson.repository?.url).toContain("FORGE-ECC");
     const changelog = await readFile(path.join(process.cwd(), "CHANGELOG.md"), "utf8");
+    expect(changelog).toContain("## 4.1.0 — Verified everywhere");
     expect(changelog).toContain("## 4.0.0 — Guard everywhere");
     expect(changelog).toContain("## 3.0.0 — Learn, loop and prove");
     expect(changelog).toContain("## 2.0.1 — Install and stability fixes");

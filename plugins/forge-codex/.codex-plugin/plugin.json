@@ -1,6 +1,6 @@
 {
   "name": "forge",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "The verified layer for your coding agents: specialist agents, skills and commands, with guard hooks that block destructive commands and secret reads. 126 verified engineering skills for Codex.",
   "author": {
     "name": "Ansh",
