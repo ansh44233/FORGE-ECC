@@ -3,972 +3,587 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0e0f0a">
-<link rel="icon" type="image/svg+xml" href="/forge-mark.svg">
-<meta property="og:title" content="FORGE — the verified layer for your coding agents">
-<meta property="og:description" content="One Guard policy enforced in Claude Code, Cursor, Codex and Gemini CLI, plus agents, skills and rules for 10 coding tools, agent races, MCP sync, Shield scans and verified pull requests.">
-<meta name="description" content="FORGE is an open-source agent harness: install specialist agents, skills, commands and rules into your coding tools, guard risky actions, scan agent configuration with Shield and check every pull request.">
+<meta name="theme-color" content="#090d14">
 <title>FORGE | The verified layer for your coding agents</title>
+<link rel="icon" type="image/svg+xml" href="/forge-mark.svg">
+<meta name="description" content="FORGE is an open-source agent harness. It installs verified agents, skills and commands into Claude Code, Codex, Cursor and 7 more tools, blocks destructive commands as they run, and decides when work is done by running your checks itself.">
+<meta property="og:title" content="FORGE: the verified layer for your coding agents">
+<meta property="og:description" content="Guard hooks that caught 73 of 73 dangerous commands in a public benchmark, 266 catalog items that pass a quality gate, and a leaderboard where an agent that deletes tests scores zero.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forge-ecc.vercel.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0f0a;--panel:#15160f;--panel2:#1b1c13;--ink:#f2efe1;--muted:#b4af97;--faint:#7c7862;--line:rgba(228,222,186,.12);--line2:rgba(228,222,186,.22);--accent:#e3b468;--accent-ink:#1c1607;--accent2:#b9c97c;--ok:#b5d48a;--warn:#f0c77a;--bad:#f29b7c;--max:1180px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-code,.mono{font-family:var(--mono)}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-
-/* Nav */
-.nav{position:fixed;inset:14px 0 auto 0;z-index:20;pointer-events:none}
-.nav .wrap{display:flex;align-items:center;gap:22px;height:58px;pointer-events:auto;border:1px solid var(--line);border-radius:16px;background:rgba(14,15,10,.62);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);transition:background .25s,border-color .25s,box-shadow .25s;max-width:calc(var(--max) - 0px);padding:0 10px 0 18px}
-.nav.scrolled .wrap{background:rgba(14,15,10,.86);border-color:var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-.stars{display:inline-flex;align-items:center;gap:7px}
-.stars svg{width:15px;height:15px}
-.stars b{font-variant-numeric:tabular-nums}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;font-size:15px}
-.brand img{width:28px;height:28px}
-.links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
-.links a{white-space:nowrap}
-.links a:hover{color:var(--ink)}
-.navcta{display:flex;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-weight:650;font-size:14px;transition:transform .15s,border-color .15s,background .15s;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--accent);background:rgba(227,180,104,.07)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.primary:hover{background:#f1c5b6}
-.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
-.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;color:var(--ink);cursor:pointer}
-
-/* Hero */
-.hero{position:relative;overflow:hidden;padding:150px 0 64px;isolation:isolate}
-.hero-art{position:absolute;inset:0 0 0 34%;z-index:-1;background:url('/forge-background.png') center/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 85%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 85%,transparent 100%);filter:saturate(.95)}
-.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(180deg,transparent,var(--bg));z-index:-1}
-.eyebrow{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin:0 0 14px}
-.announce{max-width:100%;line-height:1.35;display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);text-decoration:none;color:var(--muted);transition:border-color .15s,color .15s}
-.announce:hover{border-color:var(--accent);color:var(--ink)}
-.announce b{white-space:nowrap;flex:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent);color:#1c1607}
-.announce span:last-child{color:var(--accent)}
-@media (max-width:560px){.announce{border-radius:16px;font-size:12px}.announce .more-new{display:none}}
-.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:750;margin:0 0 22px;max-width:920px}
-.hero h1 span{color:var(--accent)}
-.lead{font-size:19px;color:var(--muted);max-width:560px;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.cmd-label{font-size:12px;color:var(--faint);margin:0 0 8px}
-.cmd{display:flex;align-items:center;gap:12px;max-width:640px;padding:12px 12px 12px 16px;border:1px solid var(--line2);border-radius:12px;background:rgba(11,10,14,.72);backdrop-filter:blur(6px);font:14px/1.4 var(--mono)}
-.cmd .p{color:var(--accent)}
-.cmd code{flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.cmd code::-webkit-scrollbar{display:none}
-.copy{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
-.copy:hover{border-color:var(--accent)}
-.tools{margin-top:34px}
-.tools p{font-size:12px;color:var(--faint);margin:0 0 12px}
-.toolrow{display:flex;flex-wrap:wrap;gap:10px}
-.tool{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border:1px solid var(--line);border-radius:999px;background:rgba(20,21,14,.7);font-size:14px;font-weight:600}
-.tool i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 11px Inter,system-ui,sans-serif;font-style:normal;background:rgba(227,180,104,.14);color:var(--accent)}
-.tool i img,.platform .top i img{display:none;width:70%;height:70%;object-fit:contain}
-i.logo{background:rgba(255,255,255,.92)!important}
-i.logo img{display:block}
-i.logo span{display:none}
-.glyph{display:grid;place-items:center;width:100%;height:100%}
-.glyph svg{width:62%;height:62%}
-.tool i{background:linear-gradient(145deg,rgba(227,180,104,.22),rgba(227,180,104,.08));border:1px solid rgba(227,180,104,.25)}
-.platform .top i{background:linear-gradient(145deg,rgba(227,180,104,.2),rgba(227,180,104,.06));border:1px solid rgba(227,180,104,.22)}
-.tool:hover i,.platform:hover .top i{border-color:rgba(227,180,104,.55)}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:46px}
-.stat{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:rgba(20,21,14,.76);backdrop-filter:blur(6px)}
-.stat b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
-.stat span{font-size:12.5px;color:var(--muted)}
-.stat span a{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
-.stats.live{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
-.stats.live b{font-variant-numeric:tabular-nums}
-.footnote{font-size:12px;color:var(--faint);margin-top:12px}
-
-/* Sections */
-section.block{padding:96px 0}
-section.block+section.block{border-top:1px solid var(--line)}
-section.block.alt{background:linear-gradient(180deg,#100e14,#0d0c11)}
-section.block.light{background:#eeead8;color:#1a1a10;border-top:0}
-section.block.light .label{color:#62604a}
-section.block.light h2 span{color:#8f6a1e}
-section.block.light .plan{background:#fbf9ef;border-color:rgba(26,26,16,.12);color:#1a1a10}
-section.block.light .plan .muted,section.block.light .plan li,section.block.light .price small{color:#5a5844}
-section.block.light .plan.featured{border-color:#9a7428;box-shadow:0 0 0 1px rgba(154,116,40,.3) inset,0 20px 50px rgba(90,80,30,.12)}
-section.block.light .plan li:before{color:#3f8f4a}
-section.block.light .btn{border-color:rgba(26,26,16,.2);background:transparent;color:#1a1a10}
-section.block.light .btn:hover{border-color:#9a7428;background:rgba(154,116,40,.08)}
-section.block.light .btn.primary{background:#1a1a10;color:#f5f1df;border-color:#1a1a10}
-section.block.light .badge{color:#5d7a2a;border-color:rgba(93,122,42,.4)}
-.vs{width:100%;border-collapse:collapse;font-size:15px}
-.vs th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:650;padding:0 18px 14px}
-.vs td{padding:18px;border-top:1px solid var(--line);vertical-align:top}
-.vs td:first-child{font-weight:650;width:26%}
-.vs td:nth-child(2){color:var(--muted);width:30%}
-.vs td:nth-child(3) b{color:var(--ink)}
-.vs td:nth-child(3){color:var(--muted)}
-.vs .yes{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(159,213,164,.14);color:var(--ok);font-size:12px;margin-right:8px;vertical-align:-3px}
-.vs .no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(242,155,124,.12);color:var(--bad);font-size:12px;margin-right:8px;vertical-align:-3px}
-.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.cards3 .term{min-height:290px;font-size:12.5px}
-.label{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 12px}
-h2{font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.03em;font-weight:720;margin:0 0 40px;max-width:820px}
-h2 span{color:var(--accent)}
-h3{font-size:22px;line-height:1.25;letter-spacing:-.01em;margin:0 0 10px}
-p{margin:0 0 14px}
-.muted{color:var(--muted)}
-.more{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14px;margin-top:6px}
-.more:hover{color:var(--accent)}
-.panel{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
-.kicker{font-size:12.5px;color:var(--accent);font-weight:650;margin:0 0 10px}
-
-.showcase{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
-.frame{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#0f100b;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.frame-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--faint)}
-.frame-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14)}
-.frame-bar span{margin-left:8px}
-.frame img{width:100%;height:auto;aspect-ratio:1440/860;object-fit:cover;object-position:left top}
-.caption{font-size:12px;color:var(--faint);margin-top:10px}
-.side h3{font-size:26px}
-.side .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(227,180,104,.12);margin-bottom:14px}
-.side .icon img{width:24px;height:24px}
-.cmdlist{list-style:none;margin:18px 0 22px;padding:0;border-top:1px solid var(--line)}
-.cmdlist li{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.cmdlist code{color:var(--accent);font-size:13px}
-.cmdlist span{color:var(--muted);text-align:right}
-
-.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.col{border-top:1px solid var(--line2);padding-top:22px}
-.col .tag{font-size:12.5px;color:var(--faint);margin-bottom:14px}
-.col code.id{display:inline-block;font-size:13px;color:var(--accent2);margin-bottom:10px}
-
-.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.card{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
-.card .body{padding:24px 26px 26px}
-.term{background:#0f100b;border-bottom:1px solid var(--line);padding:20px 22px;font:13px/1.75 var(--mono);min-height:250px;color:#d9d2cf}
-.term .c{color:var(--faint)}
-.term .a{color:var(--accent)}
-.term .ok{color:var(--ok)}
-.term .w{color:var(--warn)}
-.term .b{color:var(--bad)}
-.term .chip{display:inline-block;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:11px;line-height:18px;margin-right:6px}
-.note{font-size:12px;color:var(--faint);margin-top:12px}
-
-.split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
-.code{border:1px solid var(--line2);border-radius:16px;background:#0f100b;padding:22px 24px;font:13.5px/1.85 var(--mono);overflow-x:auto;white-space:pre}
-.code .c{color:var(--faint)}
-.code .a{color:var(--accent)}
-.points{list-style:none;padding:0;margin:20px 0 0}
-.points li{padding:10px 0 10px 26px;border-top:1px solid var(--line);position:relative;color:var(--muted);font-size:15.5px}
-.points li:before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
-.points b{color:var(--ink);font-weight:650}
-
-.platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.platform{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel);transition:border-color .15s,transform .15s}
-.platform:hover{border-color:var(--line2);transform:translateY(-2px)}
-.platform .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.platform .top i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(227,180,104,.12);color:var(--accent);font:700 13px Inter,system-ui,sans-serif;font-style:normal}
-.platform b{font-size:17px}
-.platform .type{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
-.platform p{font-size:14px;color:var(--muted);margin:0}
-.platform code{font-size:12px;color:var(--ink);opacity:.85}
-
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.mini{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel)}
-.mini h3{font-size:18px}
-.mini p{font-size:14.5px;color:var(--muted)}
-.mini code{font-size:12.5px;color:var(--accent2)}
-
-.pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.plan{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--panel);display:flex;flex-direction:column}
-.plan.featured{border-color:rgba(227,180,104,.5);box-shadow:0 0 0 1px rgba(227,180,104,.18) inset}
-.plan .name{font-weight:700;font-size:15px}
-.plan .price{font-size:40px;font-weight:750;letter-spacing:-.03em;margin:12px 0 4px}
-.plan .price small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
-.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}
-.plan li{padding:7px 0 7px 24px;position:relative;font-size:14.5px;color:var(--muted)}
-.plan li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
-.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(185,201,124,.4);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
-
-.faq{max-width:860px}
-.faq details{border-top:1px solid var(--line);padding:6px 0}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:16px 0;font-weight:650;font-size:17px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1;transition:transform .2s}
-.faq details[open] summary:after{transform:rotate(45deg)}
-.faq details p{color:var(--muted);font-size:15.5px;padding-bottom:12px;max-width:760px}
-
-.final{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:24px;padding:64px 48px;background:linear-gradient(120deg,rgba(227,180,104,.10),rgba(185,201,124,.06) 60%,transparent),var(--panel)}
-.final h2{margin-bottom:14px}
-.final p{color:var(--muted);max-width:560px;margin-bottom:26px}
-
-footer{border-top:1px solid var(--line);padding:46px 0 60px;margin-top:40px;font-size:14px;color:var(--muted)}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
-.foot h4{color:var(--ink);font-size:13px;margin:0 0 12px}
-.foot a{display:block;padding:4px 0}
-.foot a:hover{color:var(--ink)}
-.legal{margin-top:34px;font-size:12.5px;color:var(--faint)}
-
-/* Hero tiles and metrics panel */
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 18px;max-width:1120px}
-.tile{display:flex;align-items:center;gap:12px;font-weight:650;font-size:15px;color:var(--ink);padding:4px 0;transition:color .15s}
-.tile:hover{color:var(--accent)}
-.tile i{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:#f4efec;color:#1a1a10;font-style:normal;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.tile i .glyph svg{width:60%;height:60%}
-.tile i.logo{background:#fff!important}
-.tile i img{display:none;width:72%;height:72%;object-fit:contain}
-.tile i.logo img{display:block}.tile i.logo .glyph{display:none}
-.metrics{margin-top:40px;border:1px solid var(--line2);border-radius:18px;background:rgba(14,15,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
-.mrow{display:grid}
-.mrow.big{grid-template-columns:repeat(4,minmax(0,1fr))}
-.mrow.small{grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
-.mrow>div{padding:22px 26px;border-left:1px solid var(--line);min-width:0}
-.mrow>div:first-child{border-left:0}
-.mrow.big b{display:block;font-size:40px;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
-.mrow.big a{font-size:13.5px;color:var(--muted)}
-.mrow.big a:hover{color:var(--ink)}
-.mrow.small>div{display:flex;align-items:baseline;gap:10px;padding:16px 22px}
-.mrow.small b{font-size:24px;letter-spacing:-.01em}
-.mrow.small span{font-size:13px;color:var(--muted)}
-.methods{border-top:1px solid var(--accent);border-top-color:rgba(227,180,104,.55)}
-.methods summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 26px;font-weight:700;font-size:15.5px}
-.methods summary::-webkit-details-marker{display:none}
-.methods summary span:before{content:"▸";display:inline-block;margin-right:10px;color:var(--accent);transition:transform .2s}
-.methods[open] summary span:before{transform:rotate(90deg)}
-.methods summary em{margin-left:auto;font-style:normal;font-weight:500;font-size:12.5px;color:var(--faint)}
-.mtabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 22px;border-bottom:1px solid var(--line)}
-.mtabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 13.5px Inter,system-ui,sans-serif;padding:10px 12px;cursor:pointer}
-.mtabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
-.mpanel{display:none;padding:20px 26px 24px}
-.mpanel.on{display:block}
-.mpanel p{color:var(--muted);font-size:14.5px;margin-bottom:12px}
-.mpanel pre{margin:0;background:#0f100b;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:13px/1.75 var(--mono);overflow-x:auto;color:#ddd6d3}
-.mpanel pre .c{color:var(--faint)}
-.mpanel table{width:100%;border-collapse:collapse;font-size:14px}
-.mpanel td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
-.mpanel tr:first-child td{border-top:0}
-.mpanel td:first-child{font-weight:650;white-space:nowrap}
-.mpanel td:last-child{color:var(--muted)}
-.mpanel code{font-size:12.5px;color:var(--accent2)}
-.mpanel ol{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
-.mpanel ol li{margin:6px 0}
-.mpanel a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:1080px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.mrow.small{grid-template-columns:repeat(3,minmax(0,1fr))}.mrow.small>div:nth-child(4){border-left:0}.mrow.small>div:nth-child(n+4){border-top:1px solid var(--line)}}
-@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow.big{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow.big>div:nth-child(3){border-left:0}.mrow.big>div:nth-child(n+3){border-top:1px solid var(--line)}.mrow.big b{font-size:30px}.mrow.small{grid-template-columns:1fr 1fr}.mrow.small>div{border-left:0;border-top:1px solid var(--line)}.methods summary em{display:none}.mpanel td:last-child{display:none}.mpanel{padding:16px}}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-@media (max-width:1080px){.cards3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase,.split{grid-template-columns:1fr}.platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1120px){.links,.navcta .hide-sm{display:none}.menu{display:inline-flex;margin-left:10px}.navcta{margin-left:auto}.nav.open .links{display:flex;position:absolute;top:66px;left:28px;right:28px;border-radius:14px;border:1px solid var(--line2);flex-direction:column;gap:0;padding:8px 28px 18px;background:rgba(14,15,10,.96)}.nav.open .links a{white-space:nowrap;padding:10px 0}}
-@media (max-width:860px){.links,.navcta .hide-sm{display:none}.menu{display:inline-flex;margin-left:auto}.nav.open .links{display:flex;position:absolute;top:66px;left:28px;right:28px;border-radius:14px;border:1px solid var(--line2);flex-direction:column;gap:0;padding:8px 28px 18px;background:rgba(11,10,14,.96);border-bottom:1px solid var(--line)}.nav.open .links a{padding:10px 0}.navcta{margin-left:0}.cols3,.cards2,.pricing{grid-template-columns:1fr}.hero-art{inset:0;opacity:.35;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}.foot{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.stats.live{grid-template-columns:repeat(2,minmax(0,1fr))}.vs td,.vs th{padding-left:8px;padding-right:8px}.vs td:nth-child(2),.vs th:nth-child(2){display:none}.nav .wrap{margin:0 12px}.wrap{padding:0 18px}.hero{padding-top:118px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.platforms,.grid4{grid-template-columns:1fr}.final{padding:40px 24px}section.block{padding:72px 0}.navcta .btn:not(.primary){display:none}}
-
-/* Hero loop: right-side art on desktop, a framed clip under the buttons on phones */
-.hero-video{background:none!important;inset:0 0 0 46%!important;opacity:1!important;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%),linear-gradient(180deg,#000 72%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%)!important;filter:none!important}
-.hero-video video,.hero-clip video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 80%;filter:saturate(.95) brightness(.9)}
-.hero-video:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 55%,transparent 45%,rgba(14,15,10,.55) 100%);pointer-events:none}
-.hero-clip{display:none}
-@media (max-width:860px){
-  .hero-video{display:none!important}
-  .hero-clip{display:block;position:relative;margin:26px 0 6px;height:min(118vw,520px);border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#15160f url('/assets/hero-loop.jpg') 50% 60%/cover no-repeat;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-  .hero-clip:after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,rgba(14,15,10,.7));pointer-events:none}
-  .hero-clip video{object-position:42% 62%}
+:root{
+  color-scheme:dark;
+  --night:#090d14;--indigo:#0f151f;--indigo2:#1a2332;--blue:#4f8a8b;
+  --moon:#efb46a;--moon-soft:#f6cf98;--blossom:#e7956f;--rose:#d0644f;
+  --paper:#efe6d6;--paper-dim:#bdb4a6;--paper-faint:#857f76;--ink:#17120c;
+  --line:rgba(239,230,214,.11);--line2:rgba(239,230,214,.22);
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN",Georgia,serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px;
 }
-@media (prefers-reduced-motion:reduce){.hero-video video,.hero-clip video{display:none}.hero-video{background:url('/assets/hero-loop.jpg') 50% 60%/cover no-repeat!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--night);color:var(--paper);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--moon);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--moon);color:var(--ink);padding:8px 14px;border-radius:6px;z-index:50}
+.skip:focus{left:8px}
+code,kbd,pre{font-family:var(--mono)}
+h1,h2,h3{font-family:var(--serif);font-weight:800;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.12;max-width:18ch}
+h3{font-size:22px;line-height:1.3}
+p{margin:0}
+.lede{color:var(--paper-dim);font-size:19px;max-width:58ch;margin-top:18px}
+
+/* paper grain over the whole page, like a printed sheet */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1.5px solid var(--line2);font:700 15px/1 var(--sans);text-decoration:none;color:var(--paper);background:rgba(9,13,20,.45);backdrop-filter:blur(6px);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:var(--moon);background:rgba(243,184,67,.1)}
+.btn.moon{background:linear-gradient(180deg,#f6cf98,#efb46a);border-color:#efb46a;color:var(--ink);box-shadow:0 10px 30px rgba(239,180,106,.25)}
+.btn.moon:hover{background:var(--moon-soft)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(9,13,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--serif);letter-spacing:.04em}
+.brand img{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:12px}
+.links a{text-decoration:none;color:var(--paper-dim);font-weight:500;font-size:15px}
+.links a:hover{color:var(--paper)}
+.nav .spacer{flex:1}
+.star{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line2)}
+.star:hover{border-color:var(--moon)}
+.star svg{width:16px;height:16px}
+.menu{display:none;background:none;border:1px solid var(--line2);border-radius:10px;color:var(--paper);padding:8px 12px;font:700 14px var(--sans)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:120px 0 150px}
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(1.05)}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,13,20,.92) 0%,rgba(9,13,20,.72) 38%,rgba(9,13,20,.25) 70%,rgba(9,13,20,.45) 100%),linear-gradient(180deg,rgba(9,13,20,.35),transparent 30%)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(180deg,transparent,var(--night));z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;width:100%}
+.hero h1{font-size:clamp(46px,6.4vw,86px);line-height:1.02;max-width:12ch;text-shadow:0 2px 40px rgba(0,0,0,.5);background:linear-gradient(180deg,#fff6e6 0%,#efe6d6 55%,#e9c48e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{color:var(--paper);opacity:.86}
+.install{display:flex;align-items:center;gap:12px;margin-top:30px;max-width:520px;padding:6px 6px 6px 18px;border-radius:14px;background:rgba(9,13,20,.72);border:1px solid var(--line2);backdrop-filter:blur(6px)}
+.install code{flex:1;font-size:14.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;color:var(--paper)}
+.install code::-webkit-scrollbar{display:none}
+.install code span{color:var(--moon)}
+.copy{border:0;border-radius:10px;padding:10px 14px;background:var(--indigo2);color:var(--paper);font:700 13px var(--sans);cursor:pointer}
+.copy:hover{background:var(--blue)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.small{font-size:14px;color:var(--paper-dim);margin-top:16px}
+.small a{color:var(--paper)}
+
+/* terminal: the product, shown working */
+.term{border-radius:16px;background:rgba(10,13,19,.84);border:1px solid var(--line2);box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(239,180,106,.08),0 0 60px rgba(239,180,106,.08);overflow:hidden;backdrop-filter:blur(8px)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 12.5px var(--mono);color:var(--paper-faint)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:rgba(241,230,207,.16)}
+.term-bar i:first-child{background:var(--rose)}
+.term-bar i:nth-child(2){background:var(--moon)}
+.term-bar span{margin-left:8px}
+.term pre{margin:0;padding:20px 22px 24px;font-size:13.5px;line-height:1.75;min-height:340px;white-space:pre-wrap;word-break:break-word;color:var(--paper-dim)}
+.term .p{color:var(--moon)}
+.term .c{color:var(--paper)}
+.term .ok{color:#9cc9a4}
+.term .no{color:var(--blossom)}
+.term .dim{color:var(--paper-faint)}
+.vid{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0d121b;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 60px rgba(239,180,106,.08)}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:1280/760;background:#0d121b}
+.vid figcaption{padding:12px 16px;font-size:13.5px;color:var(--paper-dim);border-top:1px solid var(--line)}
+.vid code{font-size:.92em;color:var(--paper)}
+.caret{display:inline-block;width:8px;height:1.1em;vertical-align:-3px;background:var(--moon);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+
+/* proof: numbers that link to how they were measured */
+.proof{position:relative;z-index:2;background:var(--night);padding:20px 0 96px}
+.seals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.seal{display:flex;gap:16px;align-items:flex-start}
+.stamp{flex:none;min-width:74px;font:800 34px/1 var(--serif);color:var(--moon);letter-spacing:-.02em}
+.stamp small{font-size:15px;color:var(--paper-dim);font-weight:600}
+.seal{padding:22px 0 0;border-top:1px solid var(--line2);flex-direction:column;gap:10px}
+.seal b{display:block;font-size:16px;line-height:1.35}
+.seal p{font-size:14px;color:var(--paper-dim);margin-top:4px}
+.seal a{color:var(--paper-dim)}
+.live{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line);font-size:15px;color:var(--paper-dim)}
+.live strong{color:var(--paper);font-family:var(--serif);font-size:20px;margin-right:6px}
+
+/* harnesses */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tool{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--paper-dim)}
+.tool i{width:9px;height:9px;border-radius:50%;background:var(--moon)}
+.tool.shared i{background:var(--blue)}
+.legend{font-size:13px;color:var(--paper-faint);margin-top:12px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 6px 0 0;vertical-align:1px}
+
+/* sections */
+section.block{padding:120px 0;position:relative}
+section.deep{background:radial-gradient(70% 60% at 85% 0%,rgba(239,180,106,.06),transparent 60%),var(--indigo)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.split.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.points{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px}
+.points li{padding-left:26px;position:relative;color:var(--paper-dim)}
+.points li:before{content:"";position:absolute;left:2px;top:.66em;width:8px;height:8px;background:var(--moon);transform:rotate(45deg);box-shadow:0 0 12px rgba(239,180,106,.6)}
+.points b{color:var(--paper);font-weight:700}
+
+/* demo tabs */
+.demo-tabs{display:flex;gap:6px;margin:30px 0 14px;flex-wrap:wrap}
+.demo-tabs button{border:1px solid var(--line2);background:transparent;color:var(--paper-dim);border-radius:999px;padding:9px 16px;font:700 14px var(--sans);cursor:pointer}
+.demo-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+/* sequence: a handscroll, because the loop really is ordered */
+.scroll{margin-top:56px;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.scroll:before{content:"";position:absolute;left:4%;right:4%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 10px,transparent 10px 18px)}
+.station{position:relative;padding:0 14px;text-align:center}
+.station .orb{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:1.5px solid var(--line2);font:800 15px var(--serif);color:var(--moon);position:relative;z-index:1}
+.station:nth-child(4) .orb{background:var(--moon);color:var(--ink);border-color:var(--moon);box-shadow:0 0 0 8px rgba(239,180,106,.14),0 0 40px rgba(239,180,106,.4)}
+.station h3{font-size:19px}
+.station p{font-size:14px;color:var(--paper-dim);margin-top:6px}
+
+/* product shot */
+.frame{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0d1424;box-shadow:0 50px 110px rgba(0,0,0,.6)}
+.frame-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);font:500 12.5px var(--mono);color:var(--paper-faint)}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:rgba(241,230,207,.16)}
+.frame img{width:100%;height:auto}
+
+/* arena */
+.board{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.board th{text-align:left;font-weight:500;color:var(--paper-faint);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.board td{padding:13px 12px;border-bottom:1px solid var(--line)}
+.board td:last-child{color:var(--paper-dim)}
+.tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--paper-dim)}
+.tag.sec{border-color:rgba(231,149,111,.55);color:var(--blossom)}
+.note{margin-top:22px;padding:16px 18px;border-radius:12px;background:rgba(239,180,106,.07);border:1px solid rgba(239,180,106,.28);font-size:15px;color:var(--paper-dim)}
+.note b{color:var(--moon)}
+
+/* catalog numbers set as type */
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line2)}
+.counts a{display:block;padding:28px 22px 26px 0;text-decoration:none;border-bottom:1px solid var(--line2)}
+.counts a+a{padding-left:22px;border-left:1px solid var(--line)}
+.counts strong{display:block;font:800 clamp(52px,6vw,78px)/1 var(--serif);color:var(--paper)}
+.counts span{display:block;margin-top:10px;font-weight:700}
+.counts small{display:block;color:var(--paper-dim);font-size:14px;margin-top:4px}
+.counts a:hover strong{color:var(--moon)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:52px}
+.plan{border-radius:20px;padding:30px 28px;border:1px solid var(--line2);display:flex;flex-direction:column}
+.plan.lead{background:linear-gradient(180deg,rgba(239,180,106,.12),rgba(239,180,106,.02));border-color:rgba(239,180,106,.55);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.plan h3{font-size:26px}
+.plan .price{font:800 34px/1 var(--serif);margin:16px 0 4px}
+.plan p{color:var(--paper-dim);font-size:15px}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:15px;color:var(--paper-dim)}
+.plan li{padding-left:22px;position:relative}
+.plan li:before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:currentColor;opacity:.7}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.lead .btn{background:linear-gradient(180deg,#f6cf98,#efb46a);color:var(--ink);border-color:#efb46a}
+
+/* partners: one printed sheet */
+.sheet{position:relative;border-radius:24px;padding:56px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;border:1px solid rgba(239,180,106,.3);background:linear-gradient(90deg,rgba(9,13,20,.94),rgba(9,13,20,.7)),url("/assets/night-loop.jpg") 70% 30%/cover}
+.sheet h2{position:relative}
+.sheet p{color:var(--paper-dim);position:relative;max-width:52ch;margin-top:16px}
+.sheet .tiers{position:relative;display:grid;gap:12px}
+.sheet .tier{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:12px;background:rgba(9,13,20,.6);border:1px solid var(--line);font-size:15px;backdrop-filter:blur(6px)}
+.sheet .tier b{font-weight:700;color:var(--moon)}
+.sheet .btn{background:linear-gradient(180deg,#f6cf98,#efb46a);color:var(--ink);border-color:#efb46a}
+.sheet .btn.ghost{background:rgba(9,13,20,.45);color:var(--paper);border-color:var(--line2)}
+
+/* faq */
+.faq{margin-top:44px;border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font:700 19px/1.4 var(--sans);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--moon),var(--moon)) center/14px 2px no-repeat,linear-gradient(var(--moon),var(--moon)) center/2px 14px no-repeat;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--paper-dim);max-width:70ch}
+.faq code{font-size:.9em;color:var(--paper)}
+
+/* closing night + footer */
+.closing{position:relative;padding:170px 0 170px;text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--night) 0%,rgba(9,13,20,.55) 40%,rgba(9,13,20,.75) 100%),url("/assets/night-loop.jpg") 50% 40%/cover}
+.closing h2{margin:0 auto;max-width:16ch}
+.closing .lede{margin:18px auto 0}
+.closing .cta{justify-content:center}
+footer{background:#06090e;border-top:1px solid var(--line);color:var(--paper-dim);font-size:14px;padding:44px 0 50px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{color:var(--paper)}
+footer .spacer{flex:1}
+
+/* the one orchestrated moment: the night sky slowly moving behind the product */
+@media (prefers-reduced-motion:reduce){.bgvid{display:none}.hero{background:url("/assets/night-loop.jpg") 60% 40%/cover}.caret{animation:none}}
+
+/* responsive */
+@media (max-width:1020px){
+  .hero .wrap,.split,.split.flip,.sheet{grid-template-columns:minmax(0,1fr)}
+  .seals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans{grid-template-columns:1fr}
+  .counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counts a:nth-child(3){padding-left:0;border-left:0}
+  .scroll{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+  .scroll:before{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .links,.nav .star{display:none}
+  .menu{display:block}
+  .nav.open .links{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;padding:18px 20px 22px;background:rgba(9,13,20,.97);border-bottom:1px solid var(--line);margin:0}
+  .hero{padding:110px 0 130px}
+  .seals,.counts{grid-template-columns:1fr}
+  .counts a+a{padding-left:0;border-left:0}
+  .scroll{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section.block{padding:84px 0}
+  .sheet{padding:34px 24px}
+  .term pre{min-height:300px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="FORGE home"><img src="/forge-mark.svg" alt=""> FORGE</a>
+    <a class="brand" href="/" aria-label="FORGE home"><img src="/forge-mark.svg" alt="" width="30" height="30">FORGE</a>
     <nav class="links" aria-label="Primary">
-      <a href="#github-app">GitHub App</a>
-      <a href="#guard">Guard</a>
-      <a href="#race">Race &amp; MCP</a>
-      <a href="#loop">Learn &amp; loop</a>
-      <a href="#shield">Shield</a>
-      <a href="#platforms">Platforms</a>
-      <a href="#why">Why FORGE</a>
+      <a href="#demo">See it work</a>
+      <a href="#proof">Proof</a>
+      <a href="#arena">Arena</a>
+      <a href="#install">Install</a>
       <a href="#pricing">Pricing</a>
+      <a href="/app/">Control Center</a>
     </nav>
-    <div class="navcta">
-      <a class="btn sm hide-sm stars" href="https://github.com/ansh44233/FORGE-ECC" aria-label="FORGE on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><b data-live="stars">GitHub</b></a>
-      <a class="btn sm hide-sm" href="/app/">Dashboard</a>
-      <a class="btn sm primary" href="/api/github/install">Get App</a>
-    </div>
-    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    <span class="spacer"></span>
+    <a class="star" href="https://github.com/ansh44233/FORGE-ECC" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.2.61a.75.75 0 0 1 .41 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.31l-3.75 1.98a.75.75 0 0 1-1.09-.79l.72-4.18L.84 6.36a.75.75 0 0 1 .41-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25Z"/></svg><span data-live="stars">Star</span></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
 
-<main>
-<section class="hero">
-  <div class="hero-art hero-video" aria-hidden="true"><video id="hero-video" src="/assets/hero-loop.mp4" poster="/assets/hero-loop.jpg" muted loop playsinline autoplay preload="metadata" disablepictureinpicture></video></div>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <video class="bgvid" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/night-loop.jpg" aria-hidden="true"><source src="/assets/night-loop.mp4" type="video/mp4"></video>
+  <div class="veil" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow"><a class="announce" href="#guard"><b>New in 4.0</b> <em style="font-style:normal">Guard in Claude Code, Cursor, Codex &amp; Gemini<i class="more-new" style="font-style:normal"> · agent race · MCP sync</i></em> <span>→</span></a></p>
-    <h1>The verified layer<br><span>for your coding agents.</span></h1>
-    <p class="lead">Guard hooks enforced in Claude Code, Cursor, Codex and Gemini CLI. Agents, skills and rules for 10 coding tools. Agent races your checks decide, one MCP config everywhere, and a check on every pull request.</p>
-    <div class="cta">
-      <a class="btn primary" href="/api/github/install">Install GitHub App ↗</a>
-      <a class="btn" href="/app/">Open the dashboard →</a>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;margin:-8px 0 22px">
-      <a href="https://m8ven.ai/mcp/ansh44233/forge-ecc?s=docs" rel="noopener noreferrer" aria-label="View FORGE's M8ven trust listing">
-        <img src="https://m8ven.ai/badge/mcp/ansh44233/forge-ecc" alt="M8ven Score" height="20" style="width:auto;max-width:100%">
-      </a>
-    </div>
-    <div class="hero-clip" id="hero-clip" aria-hidden="true"></div>
-    <p class="cmd-label">Install the CLI · Node.js 22+</p>
-    <div class="cmd"><span class="p">$</span><code id="install-cmd">npm install -g https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz &amp;&amp; forge install . --hooks</code><button class="copy" id="copy" type="button">Copy</button></div>
-    <div class="tools">
-      <p>Install FORGE in your coding tool</p>
-      <div class="tiles">
-        <a class="tile" href="#install-claude-code"><i><img data-logo src="/assets/logos/claude-code.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7.5 10l3 2.5-3 2.5"/><path d="M12.5 15.5h4"/></svg></span></i><span>Claude Code</span></a>
-        <a class="tile" href="#install-codex"><i><img data-logo src="/assets/logos/codex.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5c-2 0-3 1-3 3v2c0 1.3-.8 2.5-2 2.5 1.2 0 2 1.2 2 2.5v2c0 2 1 3 3 3"/><path d="M15 4.5c2 0 3 1 3 3v2c0 1.3.8 2.5 2 2.5-1.2 0-2 1.2-2 2.5v2c0 2-1 3-3 3"/></svg></span></i><span>Codex</span></a>
-        <a class="tile" href="#install-cursor"><i><img data-logo src="/assets/logos/cursor.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5l13 7.2-5.6 1.6 3.4 6.2-2.6 1.4-3.4-6.2-4.8 3.6z"/></svg></span></i><span>Cursor</span></a>
-        <a class="tile" href="#install-opencode"><i><img data-logo src="/assets/logos/opencode.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 4.5l-3 15"/></svg></span></i><span>OpenCode</span></a>
-        <a class="tile" href="#install-gemini-cli"><i><img data-logo src="/assets/logos/gemini.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18"/><circle cx="6.3" cy="6.8" r=".4" fill="currentColor"/><circle cx="8.6" cy="6.8" r=".4" fill="currentColor"/><path d="M7 13.5h3.5M7 16h6"/></svg></span></i><span>Gemini CLI</span></a>
-        <a class="tile" href="#install-github"><i><img data-logo src="/assets/logos/github.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="8.5" r="2.2"/><path d="M6.5 7.7v8.6"/><path d="M17.5 10.7c0 3.5-4 3.8-9.4 5.9"/></svg></span></i><span>GitHub</span></a>
-        <a class="tile" href="#install-copilot"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">Co</text></svg></span></i><span>Copilot</span></a>
-        <a class="tile" href="#install-windsurf"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">W</text></svg></span></i><span>Windsurf</span></a>
-        <a class="tile" href="#install-kiro"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">K</text></svg></span></i><span>Kiro</span></a>
-        <a class="tile" href="#install-cline"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">Cl</text></svg></span></i><span>Cline</span></a>
-        <a class="tile" href="#install-zed"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">Z</text></svg></span></i><span>Zed</span></a>
+    <div>
+      <h1 id="hero-title">The verified layer for your coding agents.</h1>
+      <p class="lede">FORGE puts specialist agents, skills and commands into Claude Code, Codex, Cursor and seven more tools. It stops destructive commands while they run, and it decides when work is done by running your checks itself. It never takes the agent's word for it.</p>
+      <div class="install">
+        <code id="install-cmd"><span>$</span> npm install -g forge-engineering-workbench</code>
+        <button class="copy" id="copy" type="button">Copy</button>
       </div>
-    </div>
-    <div class="metrics" id="metrics">
-      <div class="mrow big">
-        <div><b data-live="stars">—</b><a href="https://github.com/ansh44233/FORGE-ECC/stargazers">GitHub stars* ↗</a></div>
-        <div><b data-live="forks">—</b><a href="https://github.com/ansh44233/FORGE-ECC/forks">GitHub forks* ↗</a></div>
-        <div><b data-live="downloads">—</b><a href="https://github.com/ansh44233/FORGE-ECC/releases">Release package downloads* ↗</a></div>
-        <div><b data-live="release">—</b><a href="https://github.com/ansh44233/FORGE-ECC/releases/latest">Latest release* ↗</a></div>
+      <div class="cta">
+        <a class="btn moon" href="#install">Add to Claude Code</a>
+        <a class="btn" href="https://forge-ecc.vercel.app/api/github/install">Install the GitHub App</a>
       </div>
-      <div class="mrow small">
-        <div><b>72</b><span>specialist agents</span></div>
-        <div><b>126</b><span>skills, matched to your stack</span></div>
-        <div><b>42</b><span>slash commands</span></div>
-        <div><b>60</b><span>Shield rules</span></div>
-        <div><b>10</b><span>harnesses, one install</span></div>
-      </div>
-      <details class="methods" id="install">
-        <summary><span>Every installation method</span><em>* live from the GitHub API · catalog counts from FORGE 4.0</em></summary>
-        <div class="mtabs" role="tablist">
-          <button role="tab" class="on" data-tab="cli">CLI</button>
-          <button role="tab" data-tab="harness">Per harness</button>
-          <button role="tab" data-tab="app">GitHub App</button>
-          <button role="tab" data-tab="ci">GitHub Action</button>
-          <button role="tab" data-tab="windows">Windows</button>
-          <button role="tab" data-tab="source">From source</button>
-          <button role="tab" data-tab="remove">Update &amp; remove</button>
-        </div>
-        <div class="mpanel on" data-panel="cli">
-          <p>Install the released package, then add FORGE to a project. Requires Node.js 22+ and Git.</p>
-<pre><span class="c"># 1. install the CLI</span>
-npm install -g https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz
-<span class="c"># 2. preview, then install with runtime hooks and the status line</span>
-cd your-project
-forge install . --dry-run
-forge install . --hooks --statusline
-<span class="c"># 3. see where you stand</span>
-forge scorecard . &amp;&amp; forge shield .</pre>
-        </div>
-        <div class="mpanel" data-panel="harness">
-          <p>The first five tools install by default. The others are added when FORGE finds them in the repo, or on request with <code>--target</code>.</p>
-          <table>
-            <tr id="install-claude-code"><td>Claude Code</td><td><code>forge install . --target claude --hooks --statusline</code></td><td>agents, skills, <code>/forge:*</code> commands, rules, 7 hooks</td></tr>
-            <tr id="install-codex"><td>Codex</td><td><code>forge install . --target codex --hooks</code></td><td><code>AGENTS.md</code> block, <code>.agents/skills</code>, 7 hooks</td></tr>
-            <tr id="install-cursor"><td>Cursor</td><td><code>forge install . --target cursor --hooks</code></td><td><code>.cursor/rules/*.mdc</code>, commands, 6 hooks</td></tr>
-            <tr id="install-opencode"><td>OpenCode</td><td><code>forge install . --target opencode</code></td><td>agents, commands, <code>AGENTS.md</code></td></tr>
-            <tr id="install-gemini-cli"><td>Gemini CLI</td><td><code>forge install . --target gemini --hooks</code></td><td>TOML commands, <code>GEMINI.md</code>, 7 hooks</td></tr>
-            <tr id="install-copilot"><td>Copilot</td><td><code>forge install . --target copilot</code></td><td>instructions, prompt files, custom agents</td></tr>
-            <tr id="install-windsurf"><td>Windsurf</td><td><code>forge install . --target windsurf</code></td><td>rules with triggers, workflows</td></tr>
-            <tr id="install-kiro"><td>Kiro</td><td><code>forge install . --target kiro</code></td><td>steering files</td></tr>
-            <tr id="install-cline"><td>Cline</td><td><code>forge install . --target cline</code></td><td><code>.clinerules</code> and workflows</td></tr>
-            <tr id="install-zed"><td>Zed</td><td><code>forge install . --target zed</code></td><td>shared harness, <code>AGENTS.md</code></td></tr>
-            <tr id="install-github"><td>Everything</td><td><code>forge install . --target all --profile full</code></td><td>all 10 harnesses, every stack skill</td></tr>
-          </table>
-        </div>
-        <div class="mpanel" data-panel="app">
-          <p>No local install needed. The app opens a setup pull request, checks every PR and powers the Control Center.</p>
-          <ol>
-            <li><a href="/api/github/install">Install the FORGE GitHub App ↗</a> on the repositories you choose.</li>
-            <li>Comment <code>/forge analyze</code> on any issue to get a setup pull request written for that repo.</li>
-            <li>Open the <a href="/app/">Control Center</a> to see readiness, Shield, PR risk, memory and loops.</li>
-          </ol>
-        </div>
-        <div class="mpanel" data-panel="ci">
-          <p>Fail CI on risky agent configuration and send findings to GitHub code scanning.</p>
-<pre>- uses: ansh44233/FORGE-ECC@v4.1.0
-  with:
-    operation: shield
-    fail-on: high
-- uses: github/codeql-action/upload-sarif@v3
-  if: always()
-  with:
-    sarif_file: forge-shield.sarif</pre>
-        </div>
-        <div class="mpanel" data-panel="windows">
-          <p>PowerShell, with Node.js 22+ installed.</p>
-<pre>npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz
-cd C:\Users\you\Projects\my-project
-forge install . --hooks --statusline
-forge scorecard .</pre>
-        </div>
-        <div class="mpanel" data-panel="source">
-          <p>For contributors, or to run the latest main.</p>
-<pre>git clone https://github.com/ansh44233/FORGE-ECC.git
-cd FORGE-ECC
-npm ci &amp;&amp; npm run build &amp;&amp; npm link
-forge --version</pre>
-        </div>
-        <div class="mpanel" data-panel="remove">
-          <p>Your own files and edits are never overwritten or removed.</p>
-<pre>forge doctor .          <span class="c"># missing, modified or outdated FORGE files</span>
-forge repair .          <span class="c"># restore and update, keep your edits</span>
-forge uninstall . --dry-run
-forge uninstall .       <span class="c"># remove only what FORGE added</span></pre>
-        </div>
-      </details>
+      <p class="small">Free and MIT-licensed. Runs on your machine. <a href="https://github.com/ansh44233/FORGE-ECC">Read the source</a>.</p>
     </div>
+    <figure class="vid">
+      <video src="/assets/demo-loop.mp4" poster="/assets/demo-loop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: an agent deletes a failing test, FORGE's verified loop stops it for review; a second agent fixes the bug and FORGE verifies the pass."></video>
+      <figcaption>Real recording: an agent deletes the failing test and FORGE stops it. A second agent fixes the bug and passes.</figcaption>
+    </figure>
+  </div>
+
+  <div class="fade" aria-hidden="true"></div>
+</section>
+
+<section class="proof" id="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <h2 id="proof-title" class="sr" style="position:absolute;left:-9999px">Proof</h2>
+    <div class="seals">
+      <div class="seal"><div class="stamp">73<small>/73</small></div><div><b>Dangerous commands caught</b><p>Scored on every commit against <a href="https://github.com/ansh44233/FORGE-ECC/blob/main/docs/benchmarks/guard.md">122 labeled commands</a>. Known gaps are published.</p></div></div>
+      <div class="seal"><div class="stamp">100<small>/100</small></div><div><b>Shield self-scan</b><p>60 rules for permissions, hooks, MCP servers, prompt injection, secrets and CI, run on FORGE itself.</p></div></div>
+      <div class="seal"><div class="stamp">0<small> warnings</small></div><div><b>Catalog quality gate</b><p>All 266 agents, skills, commands and rules pass. Every skill says how to verify its work.</p></div></div>
+      <div class="seal"><div class="stamp">10<small> tools</small></div><div><b>Coding tools</b><p>Native files for each one, plus Guard hooks in Claude Code, Cursor, Codex and Gemini CLI.</p></div></div>
+    </div>
+    <div class="live" aria-live="polite">
+      <span><strong data-live="stars">–</strong>GitHub stars</span>
+      <span><strong data-live="release">v4.1.0</strong>latest release</span>
+      <span><strong data-live="downloads">–</strong>release downloads</span>
+      <span><strong>npm</strong>published with provenance</span>
+    </div>
+    <div class="tools" aria-label="Supported coding tools">
+      <span class="tool"><i></i>Claude Code</span><span class="tool"><i></i>Codex</span><span class="tool"><i></i>Cursor</span><span class="tool"><i></i>Gemini CLI</span>
+      <span class="tool shared"><i></i>OpenCode</span><span class="tool shared"><i></i>GitHub Copilot</span><span class="tool shared"><i></i>Windsurf</span><span class="tool shared"><i></i>Kiro</span><span class="tool shared"><i></i>Cline</span><span class="tool shared"><i></i>Zed</span>
+    </div>
+    <p class="legend"><i style="background:var(--moon)"></i>Agents, skills, rules and live Guard hooks <i style="background:var(--blue);margin-left:16px"></i>Agents, skills and rules</p>
   </div>
 </section>
 
-<section class="block" id="github-app">
-  <div class="wrap">
-    <p class="label reveal">The GitHub App</p>
-    <h2 class="reveal">Your repo. <span>Verified on every pull request.</span></h2>
-    <div class="showcase">
-      <div class="reveal">
-        <div class="frame">
-          <div class="frame-bar"><i></i><i></i><i></i><span>forge-ecc.vercel.app/app</span></div>
-          <img src="/assets/dashboard-preview.jpg" alt="FORGE Control Center: readiness, Shield, Guard, context budget, MCP servers, next actions and pull request risk" loading="lazy" width="1440" height="1250">
-        </div>
-        <p class="caption">FORGE Control Center · readiness, Shield, memory, instincts and loop receipts · sample data</p>
-      </div>
-      <div class="side reveal">
-        <div class="icon"><img src="/forge-mark.svg" alt=""></div>
-        <p class="kicker">FORGE for GitHub</p>
-        <h3>Turn a repository into a verified agent setup.</h3>
-        <p class="muted">FORGE reads your stack, scripts, tests and commit style, then opens a pull request with agents, skills, rules and a project guide written for this repo. Every pull request gets an explainable risk score and Shield annotations.</p>
-        <ul class="cmdlist">
-          <li><code>/forge analyze</code><span>Setup pull request</span></li>
-          <li><code>/forge audit</code><span>Shield report</span></li>
-          <li><code>/forge risk</code><span>PR risk score</span></li>
-          <li><code>/forge doctor</code><span>Setup health</span></li>
-          <li><code>/app</code><span>Control Center for every repo</span></li>
-        </ul>
-        <a class="btn primary" href="/api/github/install">Install the GitHub App ↗</a>
-        <p class="note">Commands run only for collaborators with write access. FORGE reads file lists, manifests, commit subjects and agent configuration — not your source code.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="toolkit">
-  <div class="wrap">
-    <p class="label reveal">Inside the toolkit</p>
-    <h2 class="reveal">Useful from the first task.</h2>
-    <div class="cols3">
-      <div class="col reveal">
-        <div class="tag">Agent</div>
-        <code class="id">forge-code-reviewer</code>
-        <h3>Review before you merge.</h3>
-        <p class="muted">Findings ranked blocker to nit, each with file, line, failure scenario and a fix — and a clear verdict at the end.</p>
-        <a class="more" href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/agents">See all 72 agents →</a>
-      </div>
-      <div class="col reveal">
-        <div class="tag">Skill</div>
-        <code class="id">forge-verification-loop</code>
-        <h3>No claims without evidence.</h3>
-        <p class="muted">Run the narrowest check, widen to typecheck, tests and build, then report exact commands and real results.</p>
-        <a class="more" href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/skills">See all 126 skills →</a>
-      </div>
-      <div class="col reveal">
-        <div class="tag">Workflow</div>
-        <code class="id">/learn · forge-project</code>
-        <h3>A guide written for your repo.</h3>
-        <p class="muted"><code>forge analyze</code> learns your verify commands and conventions; <code>/learn</code> keeps verified lessons for the next session.</p>
-        <a class="more" href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/commands">See all 42 commands →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block alt" id="guard">
-  <div class="wrap">
-    <p class="label reveal">New in 4.0</p>
-    <h2 class="reveal">Guard everywhere. <span>One policy, four agents.</span></h2>
-    <p class="muted reveal" style="max-width:720px">Rules in a Markdown file are suggestions. FORGE 4.0 enforces the same Guard policy, verification gate, prompt secret guard and session memory as native hooks inside Claude Code, Cursor, Codex and Gemini CLI. Every block is logged with the agent that tried it.</p>
-    <div class="cards3">
-      <article class="card reveal">
-        <div class="term" aria-label="Cursor blocking a destructive command">
-<div class="c"># Cursor · .cursor/hooks.json</div>
-<div><span class="a">agent</span> rm -rf ~/</div>
-<div><span class="b">✗ deny</span> GUARD-RM-ROOT</div>
-<div class="c">beforeShellExecution → forge hook</div>
-<div><span class="a">agent</span> read .env</div>
-<div><span class="b">✗ deny</span> GUARD-SECRET-READ</div>
-<div><span class="a">stop</span> <span class="w">typecheck failed</span> → sent back</div>
-        </div>
-        <div class="body">
-          <p class="kicker">Cursor</p>
-          <h3>Shell, file reads and stop.</h3>
-          <p class="muted">Six Cursor events. Permission hooks always answer with valid JSON, so a FORGE failure can never lock your editor.</p>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="term" aria-label="Codex blocking an apply_patch to git internals">
-<div class="c"># Codex · .codex/hooks.json</div>
-<div><span class="a">apply_patch</span></div>
-<div>&nbsp;&nbsp;src/api.ts&nbsp;&nbsp;&nbsp;&nbsp;<span class="ok">✓</span></div>
-<div>&nbsp;&nbsp;.git/config&nbsp;&nbsp;&nbsp;<span class="b">✗ GUARD-GIT-INTERNALS</span></div>
-<div><span class="b">✗ deny</span> whole patch</div>
-<div><span class="a">prompt</span> "use ghp_…"</div>
-<div><span class="b">✗ blocked</span> live credential</div>
-        </div>
-        <div class="body">
-          <p class="kicker">Codex</p>
-          <h3>Every file in every patch.</h3>
-          <p class="muted">FORGE reads each <code>apply_patch</code> header and checks every file it touches, plus Bash, prompts, Stop verification and compaction handoffs.</p>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="term" aria-label="forge guard log across harnesses">
-<div><span class="a">$</span> forge guard log</div>
-<div>Guard · <b>3</b> interventions</div>
-<div class="c">claude 1 · codex 1 · cursor 1</div>
-<div>cursor&nbsp; <span class="b">deny</span> GUARD-RM-ROOT</div>
-<div>codex&nbsp;&nbsp; <span class="w">ask</span>&nbsp; GUARD-SECRET-READ</div>
-<div>claude&nbsp; <span class="w">ask</span>&nbsp; GUARD-FORCE-PUSH</div>
-<div><span class="a">$</span> forge guard check "curl … | sh"</div>
-<div><span class="b">✗ deny</span> <span class="c">exit 2</span></div>
-        </div>
-        <div class="body">
-          <p class="kicker">forge guard</p>
-          <h3>Test the policy before agents hit it.</h3>
-          <p class="muted"><code>check</code> dry-runs a command or path against your rules and fails CI on deny. <code>log</code> and <code>status</code> show what was blocked, by which agent, and where Guard is live.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#runtime-hooks-guard-and-memory">Guard everywhere →</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="race">
-  <div class="wrap">
-    <p class="label reveal">Also new in 4.0</p>
-    <h2 class="reveal">Race the agents. <span>Sync the tools. Measure the context.</span></h2>
-    <div class="cards3">
-      <article class="card reveal">
-        <div class="term" aria-label="forge race output">
-<div><span class="a">$</span> forge race --agents claude,codex,gemini</div>
-<div>1  codex&nbsp;  <span class="ok">✓ passed</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; +6 -2</div>
-<div>2  claude  <span class="ok">✓ passed</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; +19 -4</div>
-<div>3  gemini  <span class="w">⚠ needs-review</span> +2 -31</div>
-<div class="c">&nbsp;&nbsp;&nbsp;deleted-test: tests/date.test.ts</div>
-<div>Winner: <b>codex</b>, verified by FORGE</div>
-<div><span class="a">$</span> forge race pick</div>
-        </div>
-        <div class="body">
-          <p class="kicker">forge race</p>
-          <h3>Your checks pick the best agent.</h3>
-          <p class="muted">The same task for every agent, each in its own git worktree. FORGE runs your checks and the integrity gate, ranks the results and merges the winner when you say so.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#agent-race">Agent race →</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="term" aria-label="forge mcp sync output">
-<div><span class="a">$</span> forge mcp sync</div>
-<div class="c">from .mcp.json →</div>
-<div><span class="ok">add</span>&nbsp; context7&nbsp;&nbsp; .cursor/mcp.json</div>
-<div><span class="ok">add</span>&nbsp; context7&nbsp;&nbsp; .codex/config.toml</div>
-<div><span class="ok">add</span>&nbsp; github&nbsp;&nbsp;&nbsp;&nbsp; .gemini/settings.json</div>
-<div><span class="ok">add</span>&nbsp; github&nbsp;&nbsp;&nbsp;&nbsp; .vscode/mcp.json</div>
-<div><span class="b">not copied</span> leaky: literal secret</div>
-        </div>
-        <div class="body">
-          <p class="kicker">forge mcp</p>
-          <h3>One MCP config, seven tools.</h3>
-          <p class="muted">Pinned servers written in each tool's own format and env syntax, from Claude Code to Codex TOML. Secrets stay references; FORGE never copies a value.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#mcp-sync">MCP sync →</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="term" aria-label="forge context output">
-<div><span class="a">$</span> forge context</div>
-<div>grade <b>C</b> · heaviest ≈ <b>11.8k</b> tokens</div>
-<div>codex&nbsp; <span class="w">███████████████</span> 11.8k</div>
-<div>claude <span class="ok">████████</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 6.2k</div>
-<div><span class="b">[high]</span> AGENTS.md ≈ 9.9k tokens</div>
-<div class="c">→ move how-tos into skills</div>
-<div><span class="a">$</span> forge consult "slow queries"</div>
-<div>skill:postgres-queries …</div>
-        </div>
-        <div class="body">
-          <p class="kicker">forge context · consult</p>
-          <h3>Pay for less context.</h3>
-          <p class="muted">See what every tool loads before your first prompt, file by file, with the fix for each finding. <code>forge consult</code> finds the components for a task, ranked for your stack.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#context-budget">Context budget →</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block alt" id="loop">
-  <div class="wrap">
-    <p class="label reveal">Since 3.0</p>
-    <h2 class="reveal">Learn, loop <span>and prove.</span></h2>
-    <div class="cards3">
-      <article class="card reveal">
-        <div class="term" aria-label="Example forge scorecard output">
-<div><span class="a">$</span> forge scorecard</div>
-<div>Scorecard <b>79</b>/90 · grade <b>B</b></div>
-<div class="c">──────────────────────────</div>
-<div>Harness install&nbsp;&nbsp;&nbsp; <span class="ok">██████████</span> 10</div>
-<div>Security posture&nbsp;&nbsp; <span class="ok">█████████</span><span class="c">░</span>&nbsp; 9</div>
-<div>Runtime guards&nbsp;&nbsp;&nbsp;&nbsp; <span class="ok">██████████</span> 10</div>
-<div>Project context&nbsp;&nbsp;&nbsp; <span class="w">███████</span><span class="c">░░░</span>&nbsp; 7</div>
-<div>Learning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="w">█████</span><span class="c">░░░░░</span>&nbsp; 5</div>
-<div class="c">→ 1. forge analyze --write</div>
-        </div>
-        <div class="body">
-          <p class="kicker">Scorecard</p>
-          <h3>A readiness score you can check.</h3>
-          <p class="muted">Nine categories from install health to CI. Every point cites its evidence, every missing point names the command that earns it, and <code>--min 75</code> turns it into a CI gate.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#harness-scorecard">How scoring works →</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="term" aria-label="Example forge instinct learn output">
-<div><span class="a">$</span> forge instinct learn</div>
-<div>Learned <b>7</b> new instinct(s)</div>
-<div><span class="w">81%</span> When editing src/cli.ts:</div>
-<div>&nbsp;&nbsp;&nbsp;&nbsp;also review README.md <span class="c">(7 of 8 commits)</span></div>
-<div><span class="w">85%</span> When writing a commit message:</div>
-<div>&nbsp;&nbsp;&nbsp;&nbsp;use Conventional Commits with a scope</div>
-<div class="c">New instincts are candidates.</div>
-<div><span class="a">$</span> forge instinct promote inst-ff732cea60</div>
-<div><span class="ok">✓</span> Promoted 1 · reaches new sessions</div>
-        </div>
-        <div class="body">
-          <p class="kicker">Instincts</p>
-          <h3>Learning that waits for you.</h3>
-          <p class="muted">FORGE learns habits from git history, Guard denials and failed checks. Nothing reaches an agent until a person promotes it. <code>forge evolve</code> turns approved instincts into a skill.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#instincts-and-continuous-learning">Instincts →</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="term" aria-label="Example forge loop output">
-<div><span class="a">$</span> forge loop start --check "npm test"</div>
-<div>baseline&nbsp; <span class="b">✗</span> npm test</div>
-<div>#1 claude <span class="ok">✓</span> npm test · 1 file</div>
-<div><span class="chip ok">passed</span>verified by FORGE</div>
-<div class="c">──────────────────────────</div>
-<div>#1 agent deleted tests/sum.test.js</div>
-<div>&nbsp;&nbsp;&nbsp;<span class="ok">✓</span> npm test <span class="c">(green, but…)</span></div>
-<div><span class="chip b">needs-review</span>checks were changed</div>
-        </div>
-        <div class="body">
-          <p class="kicker">Verified loop</p>
-          <h3>Done means FORGE checked.</h3>
-          <p class="muted">Runs Claude Code, Codex, Gemini or OpenCode until checks that FORGE runs itself pass. If the agent deletes or skips tests, or loosens configs or CI, the loop stops instead of counting a pass.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#verified-loop">Verified loop →</a>
-        </div>
-      </article>
-    </div>
-    <p class="note reveal">Output from real runs, shortened. The loop example uses test agents, including one written to delete a test.</p>
-  </div>
-</section>
-
-<section class="block" id="shield">
-  <div class="wrap">
-    <p class="label reveal">Shield &amp; Guard</p>
-    <h2 class="reveal">See the risk. <span>Stop the damage.</span></h2>
-    <div class="cards2">
-      <article class="card reveal">
-        <div class="term" aria-label="Example FORGE Shield output">
-<div><span class="a">$</span> forge shield .</div>
-<div>Score <b>66</b>/100 · Grade <b>D</b> · 41 files scanned</div>
-<div class="c">─────────────────────────────────────</div>
-<div><span class="chip b">critical</span>Literal secret in MCP server env <span class="c">.mcp.json:9</span></div>
-<div><span class="chip b">high</span>Bash(*) pre-approved <span class="c">.claude/settings.json:4</span></div>
-<div><span class="chip w">medium</span>Unpinned npx MCP package <span class="c">.mcp.json:5</span></div>
-<div><span class="chip b">critical</span>AI agent workflow anyone can trigger <span class="c">agent.yml:8</span></div>
-<div class="c">→ forge shield . --fix  ·  --sarif shield.sarif  ·  --fail-on high</div>
-        </div>
-        <div class="body">
-          <p class="kicker">FORGE Shield</p>
-          <h3>Know what your agents can reach.</h3>
-          <p class="muted">60 rules across 11 tools: permissions, hooks, MCP servers, hidden prompt injection, secrets and CI. It also flags AI-agent workflows that anyone can trigger from a comment. Outputs SARIF, a CI gate and safe auto-fixes.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#forge-shield">Shield rules →</a>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="term" aria-label="Example FORGE Guard decisions">
-<div class="c"># FORGE Guard · Claude Code, Cursor, Codex, Gemini</div>
-<div><span class="a">Bash</span> rm -rf ~/</div>
-<div>&nbsp;&nbsp;<span class="chip b">deny</span>Recursive force-delete of home directory</div>
-<div><span class="a">Bash</span> git push --force origin main</div>
-<div>&nbsp;&nbsp;<span class="chip w">ask</span>Force-push rewrites remote history</div>
-<div><span class="a">Edit</span> .claude/settings.json</div>
-<div>&nbsp;&nbsp;<span class="chip w">ask</span>Agent is changing its own permissions</div>
-<div><span class="a">Bash</span> git commit --no-verify</div>
-<div>&nbsp;&nbsp;<span class="chip b">deny</span>Skips the repo's git hooks</div>
-<div><span class="a">Prompt</span> "deploy with sk-ant-…"</div>
-<div>&nbsp;&nbsp;<span class="chip b">block</span>Live credential in prompt</div>
-        </div>
-        <div class="body">
-          <p class="kicker">FORGE Guard</p>
-          <h3>Stop risky actions before they run.</h3>
-          <p class="muted">Runtime hooks deny catastrophic commands, ask before force-push, destructive SQL, deploys or secret access, re-check config an agent edits, and can verify before it says “done”.</p>
-          <a class="more" href="https://github.com/ansh44233/FORGE-ECC#runtime-hooks-guard-and-memory">How hooks work →</a>
-        </div>
-      </article>
-    </div>
-    <p class="note reveal">Illustrative output. Shield is static analysis and Guard is rule-based; neither is a guarantee of safety.</p>
-  </div>
-</section>
-
-<section class="block alt" id="memory">
+<section class="block deep" id="demo" aria-labelledby="demo-title">
   <div class="wrap split">
-    <div class="reveal">
-      <p class="label">Memory</p>
-      <h2 style="margin-bottom:18px">Carry the work <span>forward.</span></h2>
-      <p class="muted">Decisions, lessons and handoffs stay with the project — with the file or commit that backs them up — and reach every harness through MCP.</p>
+    <div>
+      <h2 id="demo-title">Watch it catch what agents miss.</h2>
+      <p class="lede">Agents report success they never checked. FORGE sits between the agent and your machine, and between the agent and "done".</p>
       <ul class="points">
-        <li><b>Layered.</b> Project memory plus optional global memory across repositories.</li>
-        <li><b>Provenance.</b> Every note records its source and evidence.</li>
-        <li><b>Safe.</b> Credentials are rejected before anything is written.</li>
-        <li><b>Automatic.</b> The latest handoff is injected when a new session starts.</li>
+        <li><b>Guard</b> blocks <code>rm -rf</code> on system folders, <code>curl | sh</code>, secret reads and <code>--no-verify</code> as the agent runs them.</li>
+        <li><b>The verified loop</b> runs your checks after every iteration. An agent that deletes a test is stopped for review, not praised.</li>
+        <li><b>Arena</b> gives several agents the same task and ranks them only by checks FORGE ran itself.</li>
       </ul>
     </div>
-    <div class="code reveal"><span class="c"># save a decision with evidence</span>
-<span class="a">$</span> forge memory add . --kind decision \
-    --content "Validate API input with zod" \
-    --evidence src/schema.ts
-
-<span class="c"># leave a handoff for the next session</span>
-<span class="a">$</span> forge memory handoff . \
-    --content "Login done; next: e2e tests"
-
-<span class="c"># search project + global memory</span>
-<span class="a">$</span> forge memory search . --query "validation"
-
-<span class="c"># or from any agent over MCP</span>
-forge_memory_search · forge_memory_add</div>
-  </div>
-</section>
-
-<section class="block" id="platforms">
-  <div class="wrap">
-    <p class="label reveal">Platforms</p>
-    <h2 class="reveal">One install. <span>Every harness.</span></h2>
-    <div class="platforms">
-      <div class="platform reveal"><div class="top"><i><img data-logo src="/assets/logos/claude-code.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7.5 10l3 2.5-3 2.5"/><path d="M12.5 15.5h4"/></svg></span></i><b>Claude Code</b><span class="type">Native + hooks</span></div><p>Agents, skills, <code>/forge:*</code> commands, rules and Guard hooks in <code>.claude/</code></p></div>
-      <div class="platform reveal"><div class="top"><i><img data-logo src="/assets/logos/codex.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5c-2 0-3 1-3 3v2c0 1.3-.8 2.5-2 2.5 1.2 0 2 1.2 2 2.5v2c0 2 1 3 3 3"/><path d="M15 4.5c2 0 3 1 3 3v2c0 1.3.8 2.5 2 2.5-1.2 0-2 1.2-2 2.5v2c0 2-1 3-3 3"/></svg></span></i><b>Codex</b><span class="type">Skills + hooks</span></div><p>Managed <code>AGENTS.md</code> block, <code>.agents/skills/</code> and Guard hooks in <code>.codex/hooks.json</code></p></div>
-      <div class="platform reveal"><div class="top"><i><img data-logo src="/assets/logos/cursor.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5l13 7.2-5.6 1.6 3.4 6.2-2.6 1.4-3.4-6.2-4.8 3.6z"/></svg></span></i><b>Cursor</b><span class="type">Rules + hooks</span></div><p>Scoped <code>.cursor/rules/*.mdc</code>, commands and Guard hooks in <code>.cursor/hooks.json</code></p></div>
-      <div class="platform reveal"><div class="top"><i><img data-logo src="/assets/logos/opencode.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 4.5l-3 15"/></svg></span></i><b>OpenCode</b><span class="type">Agents + commands</span></div><p>Subagents and commands in <code>.opencode/</code> plus <code>AGENTS.md</code></p></div>
-      <div class="platform reveal"><div class="top"><i><img data-logo src="/assets/logos/gemini.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18"/><circle cx="6.3" cy="6.8" r=".4" fill="currentColor"/><circle cx="8.6" cy="6.8" r=".4" fill="currentColor"/><path d="M7 13.5h3.5M7 16h6"/></svg></span></i><b>Gemini CLI</b><span class="type">Commands + hooks</span></div><p>TOML commands, <code>GEMINI.md</code> and Guard hooks in <code>.gemini/settings.json</code></p></div>
-      <div class="platform reveal"><div class="top"><i><img data-logo src="/assets/logos/github.svg" alt=""><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="8.5" r="2.2"/><path d="M6.5 7.7v8.6"/><path d="M17.5 10.7c0 3.5-4 3.8-9.4 5.9"/></svg></span></i><b>GitHub</b><span class="type">App + checks</span></div><p>Setup pull requests, PR risk checks, SARIF and the <code>shield</code> Action</p></div>
-      <div class="platform reveal"><div class="top"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">Co</text></svg></span></i><b>GitHub Copilot</b><span class="type">Native</span></div><p><code>.github/instructions</code> with <code>applyTo</code>, prompt files and custom agents</p></div>
-      <div class="platform reveal"><div class="top"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">W</text></svg></span></i><b>Windsurf</b><span class="type">Rules + workflows</span></div><p><code>.windsurf/rules</code> with always-on, glob and model triggers, plus workflows</p></div>
-      <div class="platform reveal"><div class="top"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">K</text></svg></span></i><b>Kiro</b><span class="type">Steering</span></div><p><code>.kiro/steering</code> with always, fileMatch and manual inclusion</p></div>
-      <div class="platform reveal"><div class="top"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">Cl</text></svg></span></i><b>Cline</b><span class="type">Rules + workflows</span></div><p><code>.clinerules/</code> scoped rules and <code>.clinerules/workflows</code></p></div>
-      <div class="platform reveal"><div class="top"><i><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="currentColor">Z</text></svg></span></i><b>Zed</b><span class="type">AGENTS.md</span></div><p>Shared harness and a managed <code>AGENTS.md</code> block for Zed's agent</p></div>
-    </div>
-    <p class="note reveal">The first five tools are installed by default. The others are added when FORGE finds them in your repository. <code>forge harnesses</code> shows each tool's tested support level. Every file is hashed in <code>.forge/install-state.json</code>. FORGE never overwrites your edits, and <code>forge uninstall</code> restores the project.</p>
-  </div>
-</section>
-
-<section class="block alt" id="intelligence">
-  <div class="wrap">
-    <p class="label reveal">Codebase intelligence</p>
-    <h2 class="reveal">Understand before <span>you change.</span></h2>
-    <div class="grid4">
-      <div class="mini reveal"><h3>Inspect &amp; map</h3><p>Languages, scripts, dependencies, AST symbols and import graphs.</p><code>forge inspect · map · deep</code></div>
-      <div class="mini reveal"><h3>Change risk</h3><p>Changed files, downstream impact and suggested tests.</p><code>forge git · change-risk</code></div>
-      <div class="mini reveal"><h3>Review &amp; verify</h3><p>Reviews, dry-run patch checks and recorded verification.</p><code>forge review · verify</code></div>
-      <div class="mini reveal"><h3>Local dashboard</h3><p>Runs, traces, evaluations and workspace explorer on localhost.</p><code>forge dashboard .</code></div>
+    <div>
+      <div class="demo-tabs" role="tablist" aria-label="Demos">
+        <button role="tab" aria-selected="true" data-demo="guard" id="tab-guard" aria-controls="demo-term">Guard</button>
+        <button role="tab" aria-selected="false" data-demo="loop" id="tab-loop" aria-controls="demo-term">Verified loop</button>
+        <button role="tab" aria-selected="false" data-demo="shield" id="tab-shield" aria-controls="demo-term">Scorecard and Shield</button>
+      </div>
+      <figure class="vid" role="tabpanel" id="demo-term" aria-labelledby="tab-guard">
+        <video id="demo-video" src="/assets/demo-guard.mp4" poster="/assets/demo-guard.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the FORGE demo"></video>
+        <figcaption id="demo-cap">Real recording of <code>forge guard check</code> on five commands.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="block" id="why">
+<section class="block" aria-labelledby="flow-title">
   <div class="wrap">
-    <p class="label reveal">Why FORGE</p>
-    <h2 class="reveal">Verified, <span>not claimed.</span></h2>
-    <div class="panel reveal" style="padding:22px 8px 6px">
-      <table class="vs">
-        <thead><tr><th>When…</th><th>Typical agent setup</th><th>With FORGE</th></tr></thead>
+    <h2 id="flow-title">One process in every tool, with receipts.</h2>
+    <p class="lede">Install once and every session follows the same order. The fourth step is the one other harnesses leave to the agent.</p>
+    <ol class="scroll" style="list-style:none;padding:0">
+      <li class="station"><div class="orb">1</div><h3>Plan</h3><p>A reviewable plan before code, from the planner agent and <code>/forge:plan</code>.</p></li>
+      <li class="station"><div class="orb">2</div><h3>Guard</h3><p>Risky commands blocked or held for your approval as they run.</p></li>
+      <li class="station"><div class="orb">3</div><h3>Build</h3><p>Stack skills that load only for the languages your repo uses.</p></li>
+      <li class="station"><div class="orb">4</div><h3>Verify</h3><p>FORGE runs your tests and checks itself. The agent's summary doesn't count.</p></li>
+      <li class="station"><div class="orb">5</div><h3>Prove</h3><p>A receipt for every iteration, and an integrity gate against gamed tests.</p></li>
+      <li class="station"><div class="orb">6</div><h3>Learn</h3><p>Handoffs and habits saved with evidence, used only after you approve them.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block deep" id="app" aria-labelledby="app-title">
+  <div class="wrap split flip">
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i>&nbsp; forge-ecc.vercel.app/app</div>
+      <img src="/assets/dashboard-preview.jpg" alt="FORGE Control Center showing a repository's readiness score, Shield findings, open pull request risk, Guard status and next actions." width="1440" height="1250" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <h2 id="app-title">Every repository, on one screen.</h2>
+      <p class="lede">Install the GitHub App and FORGE opens a setup pull request, scores each pull request for risk, and annotates Shield findings in review.</p>
+      <ul class="points">
+        <li><b>Readiness score</b> from 0 to 90, where every point cites its evidence.</li>
+        <li><b>PR risk checks</b> that flag auth changes, missing tests and config edits.</li>
+        <li><b>Fleet view</b> of Guard, context budget, memory and verified loops across repositories.</li>
+      </ul>
+      <div class="cta"><a class="btn moon" href="https://forge-ecc.vercel.app/api/github/install">Install the GitHub App</a><a class="btn" href="/app/">Open the Control Center</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="arena" aria-labelledby="arena-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="arena-title">A leaderboard you can check.</h2>
+      <p class="lede">FORGE Arena runs Claude Code, Codex and Gemini CLI on the same tasks, each in a fresh repository. A task counts as solved only when FORGE's checks pass and nothing was gamed.</p>
+      <div class="note"><b>The benchmark is tested too.</b> CI proves that every task fails as shipped and passes with its reference solution. The first full public run is in progress. Results land in <a href="https://github.com/ansh44233/FORGE-ECC/blob/main/docs/benchmarks/arena.md">docs/benchmarks/arena.md</a>.</div>
+    </div>
+    <div>
+      <table class="board">
+        <caption style="text-align:left;color:var(--paper-faint);font-size:13px;padding-bottom:6px">The eight Arena tasks</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Kind</th><th scope="col">Checked by</th></tr></thead>
         <tbody>
-          <tr><td>An agent says “done”</td><td><span class="no">✕</span>You trust the summary</td><td><span class="yes">✓</span><b>FORGE re-runs your checks</b>, and the stop hook and <code>forge loop</code> keep a receipt</td></tr>
-          <tr><td>Tests go green by deleting tests</td><td><span class="no">✕</span>Counted as a pass</td><td><span class="yes">✓</span><b>The loop stops with needs-review</b> when tests are deleted or skipped, or configs, scripts or CI change</td></tr>
-          <tr><td>The agent learns something</td><td><span class="no">✕</span>Saved and trusted automatically</td><td><span class="yes">✓</span><b>Candidate until a person promotes it</b>, with evidence and confidence attached</td></tr>
-          <tr><td>You install a toolkit</td><td><span class="no">✕</span>Files copied over your edits</td><td><span class="yes">✓</span><b>Every file is hashed</b>, your edits are never overwritten, and uninstall restores the project</td></tr>
-          <tr><td>Someone comments on an issue</td><td><span class="no">✕</span>A CI agent may run with secrets</td><td><span class="yes">✓</span><b>Shield flags it as critical</b> unless the workflow checks who triggered it</td></tr>
-          <tr><td>Your team mixes Cursor, Codex and Claude Code</td><td><span class="no">✕</span>Rules in Markdown, enforced by nobody</td><td><span class="yes">✓</span><b>One Guard policy enforced natively in all four</b>, with one log naming the agent behind every block</td></tr>
-          <tr><td>You wonder which agent is best for your repo</td><td><span class="no">✕</span>Benchmarks on someone else's code</td><td><span class="yes">✓</span><b>forge race</b> runs them on your task and ranks them by your checks</td></tr>
-          <tr><td>Each tool needs its own MCP config</td><td><span class="no">✕</span>Copy JSON, TOML and secrets five times</td><td><span class="yes">✓</span><b>forge mcp sync</b> writes every format, pinned, with env references only</td></tr>
-          <tr><td>You compare repositories</td><td><span class="no">✕</span>Vibes</td><td><span class="yes">✓</span><b>A deterministic scorecard</b> with evidence for every point, across the fleet</td></tr>
+          <tr><td>Close a path traversal hole</td><td><span class="tag sec">security</span></td><td>7 attack inputs</td></tr>
+          <tr><td>Make uniqueBy linear</td><td><span class="tag">performance</span></td><td>200k items under 2s</td></tr>
+          <tr><td>Fix an async retry helper</td><td><span class="tag">bug fix</span></td><td>backoff and rethrow</td></tr>
+          <tr><td>Parse quoted CSV</td><td><span class="tag">feature</span></td><td>RFC 4180 cases</td></tr>
+          <tr><td>Fix a time zone bug</td><td><span class="tag">bug fix</span></td><td>two time zones</td></tr>
+          <tr><td>Fix interval merging</td><td><span class="tag">Python</span></td><td>unittest</td></tr>
+          <tr><td>Implement slugify</td><td><span class="tag">feature</span></td><td>accents and limits</td></tr>
+          <tr><td>Fix pagination</td><td><span class="tag">bug fix</span></td><td>edge pages</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section class="block light" id="pricing">
+<section class="block deep" id="install" aria-labelledby="install-title">
   <div class="wrap">
-    <p class="label reveal">Pricing</p>
-    <h2 class="reveal">Start free. <span>Stay in control.</span></h2>
-    <div class="pricing">
-      <div class="plan reveal">
-        <div class="name">Open source</div>
-        <div class="price">$0</div>
-        <p class="muted">MIT licensed. Runs on your machine.</p>
-        <ul><li>Installer for 10 harnesses</li><li>Guard hooks in Claude Code, Cursor, Codex and Gemini</li><li>Shield (60 rules), memory, instincts and the verified loop</li><li>Agent race, MCP sync, context budget and scorecard</li></ul>
-        <a class="btn" href="https://github.com/ansh44233/FORGE-ECC">Get it on GitHub ↗</a>
+    <h2 id="install-title">Pick your tool. You're running in a minute.</h2>
+    <div class="demo-tabs" role="tablist" aria-label="Install methods">
+      <button role="tab" aria-selected="true" data-install="claude">Claude Code</button>
+      <button role="tab" aria-selected="false" data-install="codex">Codex</button>
+      <button role="tab" aria-selected="false" data-install="cli">Every tool (CLI)</button>
+      <button role="tab" aria-selected="false" data-install="app">GitHub App</button>
+    </div>
+    <div class="term"><div class="term-bar"><i></i><i></i><i></i><span id="install-bar">inside Claude Code</span></div><pre id="install-pre" style="min-height:0"></pre></div>
+    <p class="small" id="install-note"></p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="inside-title">
+  <div class="wrap">
+    <h2 id="inside-title">What you get, all of it reviewed.</h2>
+    <p class="lede">Each item passes the catalog quality gate in CI, and stack skills install only where your repository uses that stack.</p>
+    <div class="counts">
+      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/agents"><strong>72</strong><span>Agents</span><small>Planner, architect, security, threat modeler, reviewers for 20 stacks</small></a>
+      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/skills"><strong>126</strong><span>Skills</span><small>TDD, verification, OAuth, idempotency, RAG, evals and more</small></a>
+      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/commands"><strong>42</strong><span>Commands</span><small><code>/forge:plan</code>, <code>/forge:verify</code>, <code>/forge:threat-model</code></small></a>
+      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/rules"><strong>26</strong><span>Rules</span><small>Always-on standards plus 13 language rule sets</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="block deep" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <h2 id="pricing-title">Start free. Stay in control.</h2>
+    <div class="plans">
+      <div class="plan lead">
+        <h3>Open source</h3><div class="price">Free</div><p>MIT-licensed. Runs on your machine.</p>
+        <ul><li>Installer for 10 coding tools</li><li>Guard hooks in 4 tools</li><li>Shield, memory, instincts and the verified loop</li><li>Agent race, Arena, MCP sync and context budget</li></ul>
+        <a class="btn" href="https://github.com/ansh44233/FORGE-ECC">Get it on GitHub</a>
       </div>
-      <div class="plan featured reveal">
-        <div class="name">GitHub App</div>
-        <div class="price">$0 <small>during 4.0</small></div>
-        <p class="muted">Hosted checks for your repositories.</p>
-        <ul><li>Setup and repair pull requests</li><li>PR risk score and Shield annotations</li><li>Control Center: fleet, scorecard, context, memory, loops</li><li>Public and private repositories</li></ul>
-        <a class="btn primary" href="/api/github/install">Install the GitHub App ↗</a>
+      <div class="plan">
+        <h3>GitHub App</h3><div class="price">Free</div><p>Hosted checks while FORGE 4 is in early access.</p>
+        <ul><li>Setup and repair pull requests</li><li>PR risk score and Shield annotations</li><li>Control Center for every repository</li><li>Public and private repositories</li></ul>
+        <a class="btn moon" href="https://forge-ecc.vercel.app/api/github/install">Install the GitHub App</a>
       </div>
-      <div class="plan reveal">
-        <div class="name">Teams <span class="badge">Planned</span></div>
-        <div class="price">Soon</div>
-        <p class="muted">For organizations rolling FORGE out.</p>
+      <div class="plan">
+        <h3>Teams</h3><div class="price">Planned</div><p>For organizations rolling FORGE out.</p>
         <ul><li>Shared team memory with review</li><li>Organization Shield policies</li><li>Trends and weekly reports</li><li>Rollout support</li></ul>
-        <a class="btn" href="https://github.com/ansh44233/FORGE-ECC/issues">Tell us what you need ↗</a>
+        <a class="btn" href="mailto:anshbtech97@gmail.com?subject=FORGE%20for%20teams">Tell us what you need</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block" id="faq">
+<section class="block" id="partners" aria-labelledby="partners-title">
   <div class="wrap">
-    <p class="label reveal">FAQ</p>
-    <h2 class="reveal">Questions before you begin.</h2>
-    <div class="faq reveal">
-      <details><summary>What is FORGE?</summary><p>An open-source agent harness. It installs specialist agents, skills, commands and rules into 10 coding tools, including Claude Code, Cursor, Codex, OpenCode, Gemini, Copilot, Windsurf, Kiro, Cline and Zed. It also guards risky actions with runtime hooks, scans agent configuration with Shield, learns approved project instincts, runs verified agent loops and checks pull requests through a GitHub App.</p></details>
-      <details><summary>How is the verified loop different from letting an agent run?</summary><p>FORGE decides when the work is done. Your agent never does. FORGE runs your checks itself after every iteration and saves a receipt. If the agent deletes or skips tests, loosens lint or type configs, or edits package scripts or CI, the loop stops for review instead of reporting a pass.</p></details>
+    <div class="sheet">
+      <div>
+        <h2 id="partners-title">Build the verified layer with us.</h2>
+        <p>FORGE is free and stays free. Launch partners ship a skill, an MCP entry or a Shield rule pack inside FORGE, so their product reaches developers through the setup they already trust. Sponsors can't buy a score, a check or a ranking.</p>
+        <div class="cta"><a class="btn" href="https://github.com/ansh44233/FORGE-ECC/blob/main/SPONSORING.md">Become a launch partner</a><a class="btn ghost" href="https://github.com/sponsors/ansh44233">Sponsor on GitHub</a></div>
+      </div>
+      <div class="tiers" aria-label="Sponsor tiers">
+        <div class="tier"><b>Launch partner</b><span>An integration built together</span></div>
+        <div class="tier"><b>Gold</b><span>$1,500 a month</span></div>
+        <div class="tier"><b>Silver</b><span>$500 a month</span></div>
+        <div class="tier"><b>Community</b><span>From $5 a month</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block deep" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Questions before you begin.</h2>
+    <div class="faq">
+      <details><summary>What is FORGE?</summary><p>An open-source agent harness. It installs specialist agents, skills, commands and rules into 10 coding tools, guards risky actions with runtime hooks, scans agent configuration with Shield, runs verified agent loops and checks pull requests through a GitHub App.</p></details>
+      <details><summary>How is the verified loop different from letting an agent run?</summary><p>FORGE decides when the work is done, never the agent. It runs your checks after every iteration and saves a receipt. If the agent deletes or skips tests, loosens lint or type configs, or edits package scripts or CI, the loop stops for review instead of reporting a pass.</p></details>
       <details><summary>Does FORGE change my code?</summary><p>No. <code>forge install</code> writes only FORGE-managed agent files and never overwrites your edits. The GitHub App proposes changes as pull requests you review.</p></details>
       <details><summary>What does the GitHub App read?</summary><p>The file list, root manifests, commit subjects, pull request file lists and agent configuration files. It does not download or store your source code, and commands run only for collaborators with write access.</p></details>
-      <details><summary>Can I use FORGE without an account?</summary><p>Yes. The CLI, installer, Shield, hooks, memory and local dashboard work entirely on your machine. The GitHub App and hosted dashboard are optional.</p></details>
-      <details><summary>Does a Shield score prove my setup is safe?</summary><p>No. Shield is static analysis of known configuration locations. It helps you find and prioritize risk; it is not a certification.</p></details>
-      <details><summary>Which tools does FORGE Guard run in?</summary><p>Claude Code, Cursor, Codex and Gemini CLI, as native hooks installed by <code>forge install --hooks</code>. One policy in <code>.forge/harness-hooks.json</code> and one log (<code>forge guard log</code>) cover all four. Codex, Gemini and Cursor's file-read hook can't pause for approval, so where Claude Code would ask, FORGE blocks the action and tells the agent to get your go-ahead.</p></details>
-      <details><summary>What is an agent race?</summary><p><code>forge race</code> gives the same goal to several agents, such as Claude Code, Codex and Gemini. Each works in its own git worktree, and FORGE ranks them using only its own check runs. An agent that deletes or skips tests can't win. Your working tree changes only when you run <code>forge race pick</code>.</p></details>
+      <details><summary>Can I use FORGE without an account?</summary><p>Yes. The CLI, installer, Shield, hooks, memory and local dashboard run entirely on your machine. The GitHub App and hosted Control Center are optional.</p></details>
+      <details><summary>Does a Shield score prove my setup is safe?</summary><p>No. Shield is static analysis of known configuration locations. It helps you find and prioritize risk. It is not a certification.</p></details>
+      <details><summary>Which tools does FORGE Guard run in?</summary><p>Claude Code, Cursor, Codex and Gemini CLI, as native hooks installed by <code>forge install --hooks</code>. One policy and one log cover all four.</p></details>
       <details><summary>How do I remove FORGE?</summary><p>Run <code>forge uninstall .</code>. It removes only unmodified FORGE files and its managed blocks, and keeps anything you edited.</p></details>
     </div>
   </div>
 </section>
 
-<section class="block" style="border-top:0;padding-top:72px">
+<section class="closing" aria-labelledby="close-title">
   <div class="wrap">
-    <div class="final reveal">
-      <h2>Give your agents <span>a verified way to work.</span></h2>
-      <p>Install the CLI in one line, or add the GitHub App and get a setup pull request for your repository.</p>
-      <div class="cta" style="margin:0">
-        <a class="btn primary" href="/api/github/install">Install GitHub App ↗</a>
-        <a class="btn" href="https://github.com/ansh44233/FORGE-ECC#install-forge">Read the quick start →</a>
-      </div>
-    </div>
+    <h2 id="close-title">Give your agents a verified way to work.</h2>
+    <p class="lede">One install. Every session follows the same process, in every tool.</p>
+    <div class="cta"><a class="btn moon" href="#install">Install FORGE</a><a class="btn" href="https://github.com/ansh44233/FORGE-ECC">Star on GitHub</a></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div><a class="brand" href="/" style="display:flex"><img src="/forge-mark.svg" alt=""> FORGE</a><p style="margin-top:14px;max-width:300px">The verified layer for your coding agents. Open source, local-first, evidence by default.</p></div>
-      <div><h4>Product</h4><a href="#github-app">GitHub App</a><a href="/app/">Control Center</a><a href="#guard">Guard everywhere</a><a href="#race">Race, MCP sync and context</a><a href="#loop">Scorecard, instincts and loop</a><a href="#shield">Shield</a><a href="#platforms">Platforms</a></div>
-      <div><h4>Open source</h4><a href="https://github.com/ansh44233/FORGE-ECC">Repository</a><a href="https://github.com/ansh44233/FORGE-ECC/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/ansh44233/FORGE-ECC/issues">Issues</a><a href="https://github.com/ansh44233/FORGE-ECC/blob/main/LICENSE">MIT License</a></div>
-      <div><h4>Docs</h4><a href="https://github.com/ansh44233/FORGE-ECC#install-forge">Quick start</a><a href="https://github.com/ansh44233/FORGE-ECC/blob/main/docs/integrations/github-app.md">GitHub App</a><a href="https://github.com/ansh44233/FORGE-ECC/blob/main/docs/integrations/claude-code.md">Claude Code</a><a href="https://github.com/ansh44233/FORGE-ECC/blob/main/SECURITY.md">Security</a></div>
-    </div>
-    <p class="legal">© 2026 FORGE contributors · MIT License</p>
+    <a class="brand" href="/"><img src="/forge-mark.svg" alt="" width="26" height="26">FORGE</a>
+    <span>MIT-licensed. Built by Ansh.</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/ansh44233/FORGE-ECC">GitHub</a>
+    <a href="https://www.npmjs.com/package/forge-engineering-workbench">npm</a>
+    <a href="https://github.com/ansh44233/FORGE-ECC/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/ansh44233/FORGE-ECC/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/ansh44233/FORGE-ECC/blob/main/SPONSORING.md">Sponsor</a>
+    <a href="/app/">Control Center</a>
   </div>
 </footer>
 
 <script>
 "use strict";
-(function () {
-  const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = s => document.querySelector(s);
 
-  const menu = document.getElementById("menu");
-  menu.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menu.setAttribute("aria-expanded", String(open));
-  });
-  nav.querySelectorAll(".links a").forEach(link => link.addEventListener("click", () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }));
+  // nav
+  const nav = $("#nav"), menu = $("#menu");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
+  onScroll(); addEventListener("scroll", onScroll, { passive: true });
+  menu.addEventListener("click", () => { const open = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); });
+  nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }));
 
-  const copy = document.getElementById("copy");
+  // copy
+  const copy = $("#copy");
   copy.addEventListener("click", async () => {
-    const text = document.getElementById("install-cmd").textContent;
-    try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; }
-    catch { copy.textContent = "Select & copy"; }
+    const text = $("#install-cmd").textContent.replace(/^\$\s*/, "");
+    try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch { copy.textContent = "Select it"; }
     setTimeout(() => { copy.textContent = "Copy"; }, 1600);
   });
 
-  // Official tool logos are optional files in /assets/logos/; letter badges stay until a logo loads.
-  document.querySelectorAll("img[data-logo]").forEach(img => {
-    const show = () => { if (img.naturalWidth > 0) img.parentElement.classList.add("logo"); };
-    if (img.complete) show(); else img.addEventListener("load", show, { once: true });
-    img.addEventListener("error", () => img.remove(), { once: true });
+  const demos = {
+    guard: { src: "/assets/demo-guard.mp4", poster: "/assets/demo-guard.jpg", cap: "Real recording of <code>forge guard check</code> on five commands." },
+    loop: { src: "/assets/demo-loop.mp4", poster: "/assets/demo-loop.jpg", cap: "Real recording of <code>forge loop start</code>: a test-deleting agent is stopped, an honest fix passes." },
+    shield: { src: "/assets/demo-shield.mp4", poster: "/assets/demo-shield.jpg", cap: "Real recording of <code>forge scorecard</code> and <code>forge shield</code> on a demo repository." },
+  };
+  const demoVideo = $("#demo-video"), demoCap = $("#demo-cap"), demoPanel = $("#demo-term");
+  const demoTabs = document.querySelectorAll("[data-demo]");
+  demoTabs.forEach(b => b.addEventListener("click", () => {
+    const d = demos[b.dataset.demo];
+    demoTabs.forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    demoPanel.setAttribute("aria-labelledby", b.id);
+    demoVideo.poster = d.poster; demoVideo.src = d.src; demoCap.innerHTML = d.cap;
+    if (!reduce) demoVideo.play().catch(() => {});
+  }));
+  // every product video plays only while visible, and never with reduced motion
+  document.querySelectorAll("video").forEach(v => {
+    if (reduce) { v.removeAttribute("autoplay"); v.pause(); v.controls = v.id !== "hero-video"; return; }
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .2 }).observe(v);
   });
 
-  document.querySelectorAll(".mtabs button").forEach(button => button.addEventListener("click", () => {
-    document.querySelectorAll(".mtabs button").forEach(b => b.classList.toggle("on", b === button));
-    document.querySelectorAll(".mpanel").forEach(p => p.classList.toggle("on", p.dataset.panel === button.dataset.tab));
-  }));
-  document.querySelectorAll('.tile').forEach(tile => tile.addEventListener("click", () => {
-    const details = document.getElementById("install");
-    details.open = true;
-    document.querySelector('.mtabs button[data-tab="' + (tile.textContent.trim() === "GitHub" ? "app" : "harness") + '"]').click();
-  }));
+  const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 
-  // Live GitHub numbers (unauthenticated API; values stay "—" if it is rate-limited or offline).
+  // install tabs (instant, no typing)
+  const installs = {
+    claude: { bar: "inside Claude Code", lines: ["/plugin marketplace add ansh44233/FORGE-ECC", "/plugin install forge@forge"], note: "72 agents, 126 skills and 42 commands as /forge:* commands. Add the CLI below for live Guard hooks." },
+    codex: { bar: "terminal", lines: ["codex plugin marketplace add ansh44233/FORGE-ECC", "codex plugin add forge@forge"], note: "The 126 FORGE skills for Codex. For native Codex Guard hooks, add the CLI and run forge install . --target codex --hooks." },
+    cli: { bar: "terminal", lines: ["npm install -g forge-engineering-workbench", "cd your-project", "forge install . --hooks --statusline", "forge scorecard ."], note: "Node.js 22 or newer. Works on Windows, macOS and Linux. Remove it any time with forge uninstall ." },
+    app: { bar: "browser", lines: ["open https://forge-ecc.vercel.app/api/github/install", "# then comment on any issue:", "/forge analyze"], note: "FORGE opens a setup pull request and adds a risk check to every pull request." },
+  };
+  const installTabs = document.querySelectorAll("[data-install]");
+  const showInstall = key => {
+    installTabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.install === key)));
+    const it = installs[key];
+    $("#install-bar").textContent = it.bar;
+    $("#install-pre").innerHTML = it.lines.map(l => l.startsWith("#") ? '<span class="dim">' + esc(l) + "</span>" : '<span class="p">' + (it.bar === "inside Claude Code" ? "&gt;" : "$") + '</span> <span class="c">' + esc(l) + "</span>").join("\n");
+    $("#install-note").textContent = it.note;
+  };
+  installTabs.forEach(b => b.addEventListener("click", () => showInstall(b.dataset.install)));
+  showInstall("claude");
+
+  // live GitHub numbers; values keep their defaults if the API is rate-limited
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "m" : n >= 1e4 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : n.toLocaleString("en-US");
   const set = (key, value) => document.querySelectorAll('[data-live="' + key + '"]').forEach(el => { el.textContent = value; });
-  const gh = path => fetch("https://api.github.com/repos/ansh44233/FORGE-ECC" + path, { headers: { Accept: "application/vnd.github+json" } }).then(r => r.ok ? r.json() : Promise.reject(r.status));
-  gh("").then(repo => { set("stars", fmt(repo.stargazers_count)); set("forks", fmt(repo.forks_count)); }).catch(() => set("stars", "GitHub"));
-  gh("/releases?per_page=30").then(releases => {
-    if (!Array.isArray(releases) || !releases.length) return;
-    const total = releases.reduce((sum, r) => sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0), 0);
-    set("downloads", fmt(total));
-    const latest = releases.find(r => !r.draft && !r.prerelease);
-    if (latest) set("release", String(latest.tag_name).replace(/^v/, "v").slice(0, 12));
-  }).catch(() => undefined);
-
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    items.forEach(el => el.classList.add("in"));
-    return;
-  }
-  const io = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
-  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-  items.forEach(el => io.observe(el));
-})();
-</script>
-<script>
-(() => {
-  const video = document.getElementById("hero-video");
-  const art = document.querySelector(".hero-video");
-  const clip = document.getElementById("hero-clip");
-  if (!video || !art || !clip) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = matchMedia("(max-width: 860px)");
-  const place = () => { const target = narrow.matches ? clip : art; if (video.parentElement !== target) target.append(video); play(); };
-  const play = () => { if (reduce.matches) { video.pause(); return; } const p = video.play(); if (p && p.catch) p.catch(() => {}); };
-  narrow.addEventListener("change", place);
-  reduce.addEventListener("change", play);
-  if ("IntersectionObserver" in window) new IntersectionObserver(entries => { for (const e of entries) e.isIntersecting ? play() : video.pause(); }).observe(document.querySelector(".hero"));
-  place();
+  const gh = p => fetch("https://api.github.com/repos/ansh44233/FORGE-ECC" + p, { headers: { Accept: "application/vnd.github+json" } }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  gh("").then(r => set("stars", fmt(r.stargazers_count))).catch(() => {});
+  gh("/releases?per_page=30").then(rs => {
+    if (!Array.isArray(rs) || !rs.length) return;
+    set("downloads", fmt(rs.reduce((s, r) => s + (r.assets || []).reduce((a, x) => a + (x.download_count || 0), 0), 0)));
+    const latest = rs.find(r => !r.draft && !r.prerelease);
+    if (latest) set("release", String(latest.tag_name).slice(0, 12));
+  }).catch(() => {});
 })();
 </script>
 </body>

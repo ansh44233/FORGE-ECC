@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0e0f0a">
+<meta name="theme-color" content="#090d14">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/forge-mark.svg">
 <title>FORGE Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0f0a;--panel:#15160f;--panel2:#1b1c13;--panel3:#23241a;--ink:#f2efe1;--muted:#a8a38c;--faint:#716d58;--line:rgba(228,222,186,.12);--line2:rgba(228,222,186,.2);--accent:#e3b468;--accent2:#b9c97c;--ok:#b5d48a;--warn:#f0c77a;--high:#f29b7c;--crit:#ff6b6b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:#090d14;--panel:#0f151f;--panel2:#141c29;--panel3:#1a2332;--ink:#efe6d6;--muted:#bdb4a6;--faint:#857f76;--line:rgba(239,230,214,.10);--line2:rgba(239,230,214,.20);--accent:#efb46a;--accent2:#4f8a8b;--ok:#9cc9a4;--warn:#efb46a;--high:#e7956f;--crit:#e2604f;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Shippori Mincho B1",Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(227,180,104,.08),transparent 60%),var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(239,180,106,.08),transparent 60%),var(--bg);color:var(--ink);font:14px/1.55 "Zen Kaku Gothic New",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.top{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:18px;padding:0 10px 0 18px;height:56px;margin:10px 14px 0;border:1px solid var(--line2);border-radius:16px;background:rgba(14,15,10,.8);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.top{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:18px;padding:0 10px 0 18px;height:56px;margin:10px 14px 0;border:1px solid var(--line2);border-radius:16px;background:rgba(9,13,20,.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;text-decoration:none}
 .brand img{width:26px;height:26px}
 .brand small{font-weight:600;letter-spacing:.02em;color:var(--muted)}
@@ -26,9 +27,9 @@ button{font:inherit;color:inherit}
 .spacer{flex:1}
 .who{color:var(--muted);font-size:13px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-weight:650;font-size:13px;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s;white-space:nowrap}
-.btn:hover{border-color:var(--accent);background:rgba(227,180,104,.08)}
-.btn.primary{background:var(--accent);color:#1a1210;border-color:var(--accent)}
-.btn.primary:hover{background:#ecc584}
+.btn:hover{border-color:var(--accent);background:rgba(239,180,106,.08)}
+.btn.primary{background:linear-gradient(180deg,#f6cf98,#efb46a);color:#17120c;border-color:#efb46a}
+.btn.primary:hover{background:#f6cf98}
 .btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
 .btn[disabled]{opacity:.5;cursor:progress}
 .layout{display:grid;grid-template-columns:272px 1fr;min-height:calc(100vh - 76px);margin-top:10px}
@@ -44,12 +45,12 @@ aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(
 main{padding:26px 30px 70px;max-width:1320px;width:100%;min-width:0}
 .empty{max-width:600px;margin:11vh auto;text-align:center}
 .welcome{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 66px)}
-.welcome:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 70% at 50% 28%,rgba(14,15,10,.62),rgba(14,15,10,.9) 75%),linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
+.welcome:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 70% at 50% 28%,rgba(9,13,20,.55),rgba(9,13,20,.9) 75%),linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
 .welcome .empty{margin:9vh auto 0;max-width:720px}
-.welcome-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 80%;opacity:.72;filter:blur(3px) saturate(1.1);transform:scale(1.04)}
+.welcome-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:.8;filter:saturate(1.05);transform:scale(1.04)}
 @media (max-width:760px){.welcome-bg{filter:blur(2px) saturate(1.05);transform:none}}
-@media (prefers-reduced-motion:reduce){.welcome-bg{display:none}.welcome{background:url('/assets/hero-loop.jpg') 50% 78%/cover no-repeat}}
-.welcome .empty h1{font-size:48px;letter-spacing:-.03em}
+@media (prefers-reduced-motion:reduce){.welcome-bg{display:none}.welcome{background:url('/assets/night-loop.jpg') 60% 40%/cover no-repeat}}
+.welcome .empty h1{font:800 52px/1.08 var(--serif);letter-spacing:-.01em}
 .welcome .empty h1 span{color:var(--accent)}
 .shot{max-width:1100px;margin:44px auto 60px;padding:0 24px}
 .shot .frame{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#0d0c10;box-shadow:0 40px 100px rgba(0,0,0,.55)}
@@ -66,7 +67,7 @@ main{padding:26px 30px 70px;max-width:1320px;width:100%;min-width:0}
 .features span{color:var(--muted);font-size:12px}
 .banner{padding:12px 14px;border:1px solid rgba(240,199,122,.35);background:rgba(240,199,122,.07);border-radius:10px;margin-bottom:18px;color:#f6deb0}
 .head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.head h1{margin:0;font-size:24px;letter-spacing:-.01em;word-break:break-word}
+.head h1{margin:0;font:800 26px/1.2 var(--serif);letter-spacing:-.01em;word-break:break-word}
 .meta{color:var(--muted);font-size:13px;margin-top:2px}
 .head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 22px;overflow-x:auto;scrollbar-width:none}
@@ -139,7 +140,7 @@ details.catd summary::-webkit-details-marker{display:none}
 .actions-list li:first-child{border-top:0}
 .actions-list li:before{content:counter(a);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--panel3);color:var(--accent);font-weight:800;font-size:11px}
 .note{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel2);margin-bottom:12px}
-.note.handoff{border-color:rgba(227,180,104,.35)}
+.note.handoff{border-color:rgba(239,180,106,.35)}
 .note .fields{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .note .fields b{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:650;margin-left:4px}
 .note .body{white-space:pre-wrap;word-break:break-word;font-size:13px}
@@ -299,7 +300,7 @@ let current = { name: "", tab: "overview" };
 // Signed out
 // ---------------------------------------------------------------------------
 function signedOut() {
-  const bg = h("video", { class: "welcome-bg", src: "/assets/hero-loop.mp4", poster: "/assets/hero-loop.jpg", muted: true, loop: true, autoplay: true, playsinline: true, preload: "metadata", "aria-hidden": "true" });
+  const bg = h("video", { class: "welcome-bg", src: "/assets/night-loop.mp4", poster: "/assets/night-loop.jpg", muted: true, loop: true, autoplay: true, playsinline: true, preload: "metadata", "aria-hidden": "true" });
   bg.muted = true;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { const p = bg.play(); if (p && p.catch) p.catch(() => {}); }
   root.replaceChildren(h("div", { class: "welcome" }, bg, h("div", { class: "empty" },
