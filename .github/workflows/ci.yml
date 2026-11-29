@@ -38,6 +38,8 @@ jobs:
           retention-days: 14
       - name: Typecheck
         run: npm run typecheck
+      - name: Catalog quality gate
+        run: npm run catalog:lint
       - name: Plugins are in sync with catalog
         run: npm run plugin:check
       - name: Guard benchmark report is current

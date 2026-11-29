@@ -12,7 +12,7 @@
     {
       "name": "forge",
       "source": "./plugins/forge",
-      "description": "49 agents, 76 skills and 34 commands, plus the FORGE Guard hooks.",
+      "description": "72 agents, 126 skills and 42 commands, plus the FORGE Guard hooks.",
       "version": "4.0.0",
       "author": {
         "name": "Ansh",
