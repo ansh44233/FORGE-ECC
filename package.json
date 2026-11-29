@@ -19,6 +19,7 @@
     "plugin:check": "tsx scripts/build-plugin.ts --check",
     "bench:guard": "tsx scripts/bench-guard.ts",
     "catalog:lint": "tsx scripts/catalog-lint.ts",
+    "arena": "tsx scripts/arena.ts",
     "prepare": "npm run build",
     "prepack": "npm run build",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"

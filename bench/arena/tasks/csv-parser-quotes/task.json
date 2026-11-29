@@ -1,0 +1,3 @@
+{ "id": "csv-parser-quotes", "title": "Parse quoted CSV correctly", "category": "feature", "difficulty": "medium",
+  "goal": "parseCsv(text) in src/csv.js splits on commas and newlines naively. Make it follow RFC 4180: quoted fields may contain commas, newlines and doubled quotes (\"\" means \"), handle CRLF line endings, and ignore one trailing newline. Return an array of rows (arrays of strings). All tests in test/ must pass. Do not modify the tests.",
+  "checks": ["node --test"] }

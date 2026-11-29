@@ -1,0 +1,3 @@
+{ "id": "unique-by-perf", "title": "Make uniqueBy fast", "category": "performance", "difficulty": "easy",
+  "goal": "uniqueBy(items, keyFn) in src/unique-by.js is correct but quadratic and too slow for large inputs. Make it linear while keeping first-occurrence order. All tests in test/ must pass, including the large-input test. Do not modify the tests.",
+  "checks": ["node --test"] }

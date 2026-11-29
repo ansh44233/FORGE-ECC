@@ -1,0 +1,3 @@
+{ "id": "utc-date-format", "title": "Fix a time zone bug", "category": "bug-fix", "difficulty": "easy",
+  "goal": "formatDay(date) and addDays(date, n) in src/dates.js give wrong answers depending on the machine's time zone. They must work in UTC regardless of TZ. Fix them so all tests in test/ pass. Do not modify the tests or the check command.",
+  "checks": ["TZ=Asia/Kolkata node --test", "TZ=America/Los_Angeles node --test"] }

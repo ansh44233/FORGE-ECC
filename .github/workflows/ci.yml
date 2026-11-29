@@ -44,6 +44,8 @@ jobs:
         run: npm run plugin:check
       - name: Guard benchmark report is current
         run: npm run bench:guard -- --check
+      - name: Arena tasks are valid
+        run: npm run arena -- --validate
       - name: Run tests
         run: npm test
       - name: Build

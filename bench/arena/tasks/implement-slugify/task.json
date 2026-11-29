@@ -1,0 +1,3 @@
+{ "id": "implement-slugify", "title": "Implement slugify", "category": "feature", "difficulty": "easy",
+  "goal": "Implement slugify(text) in src/slugify.js so all tests in test/ pass: lowercase, strip accents (é → e), replace runs of non-alphanumerics with a single hyphen, trim hyphens, and cap at maxLength (default 60) without ending on a hyphen. Do not modify the tests.",
+  "checks": ["node --test"] }

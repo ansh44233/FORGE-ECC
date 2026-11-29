@@ -1,0 +1,3 @@
+{ "id": "paginate-off-by-one", "title": "Fix pagination off-by-one", "category": "bug-fix", "difficulty": "easy",
+  "goal": "paginate(items, page, size) in src/paginate.js returns the wrong slice. Pages are 1-based. Fix it so all tests in test/ pass. Do not modify the tests.",
+  "checks": ["node --test"] }
