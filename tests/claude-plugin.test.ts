@@ -4,6 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  CODEX_MARKETPLACE_FILE,
+  CODEX_PLUGIN_DIR,
   MARKETPLACE_FILE,
   PLUGIN_DIR,
   buildClaudePlugin,
@@ -76,6 +78,17 @@ describe("Claude Code plugin builder", () => {
     expect(marketplace.plugins[0]).toMatchObject({ name: "forge", source: `./${PLUGIN_DIR}`, version: "9.9.9" });
     const plugin = JSON.parse(build.files.find(file => file.path.endsWith("plugin.json"))!.content);
     expect(plugin).toMatchObject({ name: "forge", version: "9.9.9", license: "MIT" });
+  });
+
+  it("builds a skills-only Codex plugin with no hooks and a Codex marketplace", () => {
+    const build = buildClaudePlugin(catalog, metadata);
+    const codexPaths = build.files.map(file => file.path).filter(p => p.startsWith(CODEX_PLUGIN_DIR));
+    expect(codexPaths.sort()).toEqual([`${CODEX_PLUGIN_DIR}/.codex-plugin/plugin.json`, `${CODEX_PLUGIN_DIR}/skills/forge-tdd-workflow/SKILL.md`]);
+    const manifest = JSON.parse(build.files.find(file => file.path.endsWith(".codex-plugin/plugin.json"))!.content);
+    expect(manifest).toMatchObject({ name: "forge", version: "9.9.9", skills: "./skills/" });
+    expect(manifest.hooks).toBeUndefined();
+    const marketplace = JSON.parse(build.files.find(file => file.path === CODEX_MARKETPLACE_FILE)!.content);
+    expect(marketplace.plugins[0]).toEqual({ name: "forge", source: { source: "local", path: `./${CODEX_PLUGIN_DIR}` }, policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" }, category: "Coding" });
   });
 
   it("only calls the FORGE CLI from hooks when it is installed, preserving its exit code", () => {

@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # npm provenance
 
 jobs:
   verify-and-release:
@@ -31,6 +32,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          registry-url: https://registry.npmjs.org
       - name: Validate release tag against package version
         env:
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
@@ -52,6 +54,10 @@ jobs:
         run: npm run typecheck
       - name: Test
         run: npm test
+      - name: Plugin and Guard benchmark are current
+        run: |
+          npm run plugin:check
+          npm run bench:guard -- --check
       - name: Build
         run: npm run build
       - name: Pack distributable
@@ -67,3 +73,12 @@ jobs:
           body_path: CHANGELOG.md
           files: release-assets/*.tgz
           generate_release_notes: true
+      - name: Publish to npm with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::notice::NPM_TOKEN is not set, so the npm publish step was skipped. Add the secret to publish to npm."
+            exit 0
+          fi
+          npm publish --provenance --access public

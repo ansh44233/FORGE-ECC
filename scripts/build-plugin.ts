@@ -1,5 +1,5 @@
 /**
- * Regenerates the FORGE Claude Code plugin (plugins/forge and .claude-plugin/marketplace.json)
+ * Regenerates the FORGE Claude Code and Codex plugins (plugins/forge, plugins/forge-codex and their marketplaces)
  * from catalog/.
  *
  *   npm run plugin:build   # write the plugin
@@ -25,5 +25,5 @@ if (check) {
   console.log(`Plugin is in sync: ${agents} agents, ${skills} skills, ${commands} commands.`);
 } else {
   await writePlugin(root, build);
-  console.log(`Wrote plugins/forge and .claude-plugin/marketplace.json: ${agents} agents, ${skills} skills, ${commands} commands, ${build.files.length} files.`);
+  console.log(`Wrote the Claude Code and Codex plugins and marketplaces: ${agents} agents, ${skills} skills, ${commands} commands, ${build.files.length} files.`);
 }

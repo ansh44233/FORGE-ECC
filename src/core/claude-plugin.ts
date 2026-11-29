@@ -8,6 +8,11 @@ import { loadHarnessCatalog, type CatalogItem, type HarnessCatalog } from "./har
  *   /plugin marketplace add ansh44233/FORGE-ECC
  *   /plugin install forge@forge
  *
+ * and a Codex plugin and marketplace (skills only), so Codex users can run
+ *
+ *   codex plugin marketplace add ansh44233/FORGE-ECC
+ *   codex plugin add forge@forge
+ *
  * without installing the CLI first. The plugin is generated from `catalog/`, the same
  * source the CLI installer uses, and committed to the repository. CI runs the builder in
  * check mode so the committed plugin can never drift from the catalog.
@@ -21,6 +26,9 @@ export const PLUGIN_NAME = "forge";
 export const MARKETPLACE_NAME = "forge";
 export const PLUGIN_DIR = "plugins/forge";
 export const MARKETPLACE_FILE = ".claude-plugin/marketplace.json";
+/** Codex plugin: skills only (Codex plugins have no agents or commands) and no hooks, so it stays directory-eligible. */
+export const CODEX_PLUGIN_DIR = "plugins/forge-codex";
+export const CODEX_MARKETPLACE_FILE = ".agents/plugins/marketplace.json";
 
 export interface PluginMetadata {
   version: string;
@@ -41,6 +49,11 @@ export interface PluginFile {
 export interface PluginBuild {
   files: PluginFile[];
   counts: { agents: number; skills: number; commands: number; hooks: number };
+}
+
+function codexSkillFile(item: CatalogItem): PluginFile | undefined {
+  if (item.kind !== "skill") return undefined;
+  return { path: `${CODEX_PLUGIN_DIR}/skills/forge-${item.id}/SKILL.md`, content: frontmatter([["name", `forge-${item.id}`], ["description", item.description]]) + GENERATED_NOTE(item) + item.body.trim() + "\n" };
 }
 
 const GENERATED_NOTE = (item: CatalogItem) => `<!-- Generated from catalog/${item.sourcePath} by scripts/build-plugin.ts. Edit the catalog, not this file. -->\n\n`;
@@ -145,6 +158,46 @@ export function buildClaudePlugin(catalog: HarnessCatalog, metadata: PluginMetad
       }],
     }),
   });
+  for (const item of items) {
+    const file = codexSkillFile(item);
+    if (file) files.push(file);
+  }
+  files.push({
+    path: `${CODEX_PLUGIN_DIR}/.codex-plugin/plugin.json`,
+    content: json({
+      name: PLUGIN_NAME,
+      version: metadata.version,
+      description: `${metadata.description} ${counts.skills} verified engineering skills for Codex.`,
+      author: metadata.author,
+      homepage: metadata.homepage,
+      repository: metadata.repository,
+      license: metadata.license,
+      keywords: metadata.keywords,
+      skills: "./skills/",
+      interface: {
+        displayName: "FORGE",
+        shortDescription: "The verified layer for your coding agents",
+        longDescription: `${counts.skills} FORGE skills for planning, TDD, verification, security, review and stack-specific work. Install the FORGE CLI for Guard hooks, Shield and the verified loop in Codex.`,
+        developerName: metadata.author.name,
+        category: "Coding",
+        websiteURL: metadata.homepage,
+        brandColor: "#E3B468",
+      },
+    }),
+  });
+  files.push({
+    path: CODEX_MARKETPLACE_FILE,
+    content: json({
+      name: MARKETPLACE_NAME,
+      interface: { displayName: "FORGE" },
+      plugins: [{
+        name: PLUGIN_NAME,
+        source: { source: "local", path: `./${CODEX_PLUGIN_DIR}` },
+        policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
+        category: "Coding",
+      }],
+    }),
+  });
   files.sort((a, b) => a.path.localeCompare(b.path));
   return { files, counts };
 }
@@ -200,8 +253,10 @@ export async function checkPlugin(root: string, build: PluginBuild): Promise<Plu
     if (current === undefined) drift.missing.push(file.path);
     else if (current.replace(/\r\n/g, "\n") !== file.content) drift.changed.push(file.path);
   }
-  for (const rel of await listFiles(path.join(root, PLUGIN_DIR), PLUGIN_DIR)) {
-    if (!expected.has(rel)) drift.extra.push(rel);
+  for (const dir of [PLUGIN_DIR, CODEX_PLUGIN_DIR]) {
+    for (const rel of await listFiles(path.join(root, dir), dir)) {
+      if (!expected.has(rel)) drift.extra.push(rel);
+    }
   }
   return drift;
 }
@@ -209,6 +264,7 @@ export async function checkPlugin(root: string, build: PluginBuild): Promise<Plu
 /** Rewrites the plugin directory and marketplace file from the build. */
 export async function writePlugin(root: string, build: PluginBuild): Promise<void> {
   await rm(path.join(root, PLUGIN_DIR), { recursive: true, force: true });
+  await rm(path.join(root, CODEX_PLUGIN_DIR), { recursive: true, force: true });
   for (const file of build.files) {
     const target = path.join(root, ...file.path.split("/"));
     await mkdir(path.dirname(target), { recursive: true });

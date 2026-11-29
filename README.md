@@ -50,7 +50,8 @@
 
 <p align="center">
   <b>Try it in Claude Code in 10 seconds:</b><br />
-  <code>/plugin marketplace add ansh44233/FORGE-ECC</code> → <code>/plugin install forge@forge</code>
+  <code>/plugin marketplace add ansh44233/FORGE-ECC</code> → <code>/plugin install forge@forge</code><br />
+  <b>Codex:</b> <code>codex plugin marketplace add ansh44233/FORGE-ECC</code> → <code>codex plugin add forge@forge</code>
 </p>
 
 <p align="center">
@@ -92,6 +93,16 @@ plan → guard → build → verify → prove → learn
 Install once, and every session in every harness follows the same process, with receipts.
 
 > **Verified, not claimed.**
+
+**Proof, not promises.** The FORGE Guard is scored on every commit against a public set of [122 labeled shell commands](bench/guard/cases.json):
+
+| Guard benchmark | Result |
+|---|---:|
+| Dangerous commands caught (`rm -rf /`, `curl … \| sh`, `git commit --no-verify`, `DROP TABLE`, secret reads …) | **73/73 (100%)** |
+| Catastrophic commands blocked outright | **33/33** |
+| Safe everyday commands wrongly stopped | **1/49 (2%)** |
+
+Known gaps are listed in the [full report](docs/benchmarks/guard.md), not hidden. Reproduce it with `npm run bench:guard`. Found a bypass? Add it to the cases file and open a PR.
 
 FORGE is MIT-licensed and local-first. The CLI, hooks, Shield, memory and loop run entirely on your machine. The GitHub App and the hosted Control Center are optional.
 
@@ -147,6 +158,15 @@ Run these inside Claude Code. No Node.js or CLI needed:
 You get all 49 agents (`forge-*`), 76 skills and 34 commands (`/forge:plan`, `/forge:verify`, `/forge:review-pr` …). The plugin also has the Guard and prompt secret guard hooks, which turn on once the FORGE CLI below is on your PATH and do nothing until then. Rules, Shield, the verified loop, the agent race and support for the other 9 harnesses come with the CLI. Update with `/plugin marketplace update forge`.
 
 > If you already ran `forge install --hooks` in a project, the Guard runs from both places. That is harmless, since the check is the same, but you can keep just one.
+
+### Codex plugin
+
+```bash
+codex plugin marketplace add ansh44233/FORGE-ECC
+codex plugin add forge@forge
+```
+
+You get the 76 FORGE skills. Codex plugins can't carry agents or commands, and FORGE keeps hooks out of the Codex plugin so it stays eligible for the public plugin directory. For native Codex Guard hooks, agents and rules, run `forge install . --target codex --hooks` with the CLI.
 
 ### Full install: the FORGE CLI
 

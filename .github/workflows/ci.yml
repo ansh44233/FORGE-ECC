@@ -38,8 +38,10 @@ jobs:
           retention-days: 14
       - name: Typecheck
         run: npm run typecheck
-      - name: Claude Code plugin is in sync with catalog
+      - name: Plugins are in sync with catalog
         run: npm run plugin:check
+      - name: Guard benchmark report is current
+        run: npm run bench:guard -- --check
       - name: Run tests
         run: npm test
       - name: Build
