@@ -8,9 +8,8 @@
   <a href="https://github.com/ansh44233/FORGE-ECC/graphs/contributors"><img src="https://img.shields.io/github/contributors/ansh44233/FORGE-ECC?style=flat" alt="Contributors" /></a>
   <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/v/forge-engineering-workbench?logo=npm&label=npm&color=cb3837" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/dw/forge-engineering-workbench?logo=npm&label=downloads" alt="npm weekly downloads" /></a>
-   [![M8ven Score](https://m8ven.ai/badge/mcp/ansh44233/forge-ecc)](https://m8ven.ai/mcp/ansh44233/forge-ecc?s=readme)
 </p>
-
+[![M8ven Score](https://m8ven.ai/badge/mcp/ansh44233/forge-ecc)](https://m8ven.ai/mcp/ansh44233/forge-ecc?s=readme)
 <p align="center">
   <a href="https://forge-ecc.vercel.app/"><img src="https://img.shields.io/badge/Website-forge--ecc.vercel.app-ecb3cb?logo=vercel&logoColor=black" alt="Website" /></a>
   <a href="https://forge-ecc.vercel.app/api/github/install"><img src="https://img.shields.io/badge/GitHub%20App-Install%20FORGE-181717?logo=github&logoColor=white" alt="GitHub App" /></a>
