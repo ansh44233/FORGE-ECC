@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "The FORGE marketplace: the verified layer for your coding agents.",
-    "version": "4.1.0"
+    "version": "4.1.1"
   },
   "plugins": [
     {
       "name": "forge",
       "source": "./plugins/forge",
       "description": "72 agents, 126 skills and 42 commands, plus the FORGE Guard hooks.",
-      "version": "4.1.0",
+      "version": "4.1.1",
       "author": {
         "name": "Ansh",
         "url": "https://github.com/ansh44233"
