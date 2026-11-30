@@ -1,5 +1,22 @@
 # FORGE Changelog
 
+## 4.1.1 — New name and brand
+
+The repository is now [ansh44233/forge](https://github.com/ansh44233/forge). Old FORGE-ECC links and install commands keep working through GitHub's redirect.
+
+- **New name.** Package metadata, plugin manifests, the GitHub Action and every install command point to `ansh44233/forge`. The harness scorecard still recognizes the old name in existing CI workflows.
+- **New brand.** A new FORGE logo, a rebuilt [website](https://forge-ecc.vercel.app/) with every installation method in one place, and a refreshed Control Center.
+- **GitHub App.** After installing the App you land in the Control Center instead of the homepage.
+- **Control Center fix.** The signed-out page no longer renders blank.
+
+Install:
+
+```bash
+npm install -g forge-engineering-workbench
+# or, inside Claude Code
+/plugin marketplace add ansh44233/forge
+```
+
 ## 4.1.0 — Verified everywhere
 
 FORGE 4.1 makes every claim checkable. The Guard is scored against a public benchmark, every catalog item passes a quality gate, and coding agents are ranked by FORGE Arena on tasks that are themselves verified. FORGE also installs in seconds as a native Claude Code or Codex plugin, and publishes to npm.

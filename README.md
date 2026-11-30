@@ -49,7 +49,7 @@ Using Codex? `codex plugin marketplace add ansh44233/forge` then `codex plugin a
 <tr><td><b>Pick your tools</b></td><td><code>forge install . --target claude,cursor,codex,gemini --hooks</code></td><td>Targets: claude, codex, cursor, gemini, opencode, copilot, windsurf, kiro, cline, zed.</td></tr>
 <tr><td><b>Every tool at once</b></td><td><code>forge install . --target all</code></td><td>All 10 coding tools in one run.</td></tr>
 <tr><td><b>Preview first</b></td><td><code>forge install . --dry-run</code></td><td>Shows every file FORGE would write. Nothing changes.</td></tr>
-<tr><td><b>GitHub release (.tgz)</b></td><td><code>npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz</code></td><td>Same CLI from the GitHub release. Works in Windows PowerShell too.</td></tr>
+<tr><td><b>GitHub release (.tgz)</b></td><td><code>npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.1/forge-engineering-workbench-4.1.1.tgz</code></td><td>Same CLI from the GitHub release. Works in Windows PowerShell too.</td></tr>
 <tr><td><b>From source</b></td><td><code>git clone https://github.com/ansh44233/forge.git</code><br><code>cd forge &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm link</code></td><td>For contributors.</td></tr>
 <tr><td><b>GitHub App</b></td><td><a href="https://forge-ecc.vercel.app/api/github/install">Install the App</a>, then comment <code>/forge analyze</code></td><td>FORGE opens a setup pull request for your repository.</td></tr>
 <tr><td><b>Remove FORGE</b></td><td><code>forge uninstall . --dry-run</code><br><code>forge uninstall .</code></td><td>Removes only files you didn't edit. Your own settings stay.</td></tr>
@@ -226,7 +226,7 @@ You get the 126 FORGE skills. Codex plugins can't carry agents or commands, and 
 ```bash
 # 1. Install the CLI from npm
 npm install --global forge-engineering-workbench
-# (or from the GitHub release: npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz)
+# (or from the GitHub release: npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.1/forge-engineering-workbench-4.1.1.tgz)
 
 # 2. Add FORGE to your project: preview, then install with runtime hooks and the status line
 cd /path/to/your-project
@@ -249,7 +249,7 @@ That's it. Open Claude Code, Codex, Cursor or any installed harness and the FORG
 
 ```powershell
 node --version   # 22 or newer
-npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz
+npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.1/forge-engineering-workbench-4.1.1.tgz
 cd C:\Users\YourName\Projects\my-project
 forge install . --hooks --statusline
 forge scorecard .
@@ -341,7 +341,7 @@ FORGE install complete
 
 $ forge status
 FORGE status
-  ✓ install   4.1.0 · standard · claude, cursor, codex, opencode, gemini
+  ✓ install   4.1.1 · standard · claude, cursor, codex, opencode, gemini
   ✓ guard     live in claude, cursor, codex, gemini · 3 intervention(s), 1 in 24h
   ✓ context   grade B · heaviest codex ≈ 4,397 tokens · 1 finding(s)
   ! mcp       3 server(s) · 1 missing in some tools
@@ -611,7 +611,7 @@ forge shield . --sarif shield.sarif --fail-on high   # CI gate + GitHub code sca
 GitHub Action:
 
 ```yaml
-- uses: ansh44233/forge@v4.1.0
+- uses: ansh44233/forge@v4.1.1
   with:
     operation: shield
     fail-on: high
@@ -1226,9 +1226,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ansh44233/forge@v4.1.0
+      - uses: ansh44233/forge@v4.1.1
         with:
-          version: v4.1.0
+          version: v4.1.1
           project-path: .
           operation: inspect
 ```

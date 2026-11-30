@@ -27,5 +27,5 @@ npm publishes from GitHub Actions with **trusted publishing**: an OIDC identity 
 
 1. Bump `version` in `package.json` and add a CHANGELOG section.
 2. Merge to `main` and wait for CI to pass.
-3. Tag and push: `git tag v4.1.0 && git push origin v4.1.0`, or run the **FORGE Release** workflow manually.
+3. Tag and push: `git tag v4.1.1 && git push origin v4.1.1`, or run the **FORGE Release** workflow manually.
 4. The workflow verifies the package, creates the GitHub release with the tarball, and publishes to npm with provenance.
