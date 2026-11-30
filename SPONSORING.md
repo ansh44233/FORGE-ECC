@@ -14,12 +14,14 @@ This page explains what sponsoring gets you. The current list of sponsors lives 
 
 | Tier | Monthly | What you get |
 |---|---:|---|
-| **Community** | $5 | Your GitHub handle under *Community sponsors* in the README and in SPONSORS.md |
-| **Supporter** | $25 | Everything in Community, plus a vote on roadmap priorities in sponsor discussions |
-| **Bronze** | $100 | Small logo in SPONSORS.md and a thank-you in release notes |
-| **Silver** | $500 | Logo in the README *Partners & sponsors* block and on the website |
-| **Gold** | $1,500 | Large logo at the top of the README and the website, plus a written integration guide in `docs/integrations/` |
-| **Launch partner** | Custom | Everything in Gold, plus a FORGE integration built together: a skill, an MCP sync entry or a Shield rule pack, with a joint launch post |
+| **Community** | ₹100 (about $1) | Your GitHub handle under *Community sponsors* in the README and in SPONSORS.md |
+| **Supporter** | ₹300 (about $4) | Everything in Community, plus a vote on roadmap priorities in sponsor discussions |
+| **Bronze** | ₹750 (about $9) | Small logo in SPONSORS.md and a thank-you in release notes |
+| **Silver** | ₹1,200 (about $14) | Logo in the README *Partners & sponsors* block and on the website |
+| **Gold** | ₹2,000 (about $24) | Large logo at the top of the README and the website, plus a written integration guide in `docs/integrations/` |
+| **Launch partner** | ₹2,000 (about $24) | Everything in Gold, plus a FORGE integration built together at no extra cost: a skill, an MCP sync entry or a Shield rule pack, with a joint launch post |
+
+Prices are in Indian rupees. Dollar amounts are approximate and depend on the exchange rate.
 
 One-time sponsorships, credits for FORGE's CI or AI providers, and in-kind support are welcome too. Credits sponsors get the Bronze tier's thank-you for the period the credits cover.
 
