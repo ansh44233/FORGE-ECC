@@ -3,26 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b14">
+<meta name="theme-color" content="#070b18">
 <title>FORGE | The verified layer for your coding agents</title>
 <link rel="icon" type="image/svg+xml" href="/forge-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="FORGE is an open-source agent harness. It installs verified agents, skills and commands into Claude Code, Codex, Cursor and 7 more tools, blocks destructive commands as they run, and decides when work is done by running your checks itself.">
 <meta property="og:title" content="FORGE: the verified layer for your coding agents">
 <meta property="og:description" content="Guard hooks that caught 73 of 73 dangerous commands in a public benchmark, 266 catalog items that pass a quality gate, and a verified loop where an agent that deletes tests can't pass.">
-<meta property="og:image" content="https://forge-ecc.vercel.app/assets/demo-loop.jpg">
+<meta property="og:image" content="https://forge-ecc.vercel.app/assets/og-forge.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0b0b14;--bg2:#11131e;--card:#11111b;--card2:#1a1a26;--frame:#0e0e16;
-  --ink:#f3eef0;--muted:#bcb9c7;--faint:#8a8696;
-  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.145);--line3:rgba(255,255,255,.25);
-  --pink:#ecb3cb;--pink2:#f3c7d8;--ok:#9fd1a9;--bad:#ef8b7a;
-  --sans:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bg:#070b18;--bg2:#0a1022;--card:#0c1328;--card2:#111a33;--frame:#0a0f20;
+  --ink:#eef2fb;--muted:#a9b3cc;--faint:#7c87a4;
+  --line:rgba(160,185,255,.10);--line2:rgba(160,185,255,.16);--line3:rgba(170,195,255,.28);
+  --pink:#ffa53a;--pink2:#ffc061;--ok:#a6e36b;--bad:#ff8a6b;
+  --flame:linear-gradient(100deg,#fa3d08 0%,#ff7a12 38%,#f7b500 70%,#b9f000 100%);
+  --sans:"Exo 2",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -32,60 +35,61 @@ a{color:inherit}
 img,video{display:block;max-width:100%}
 code{font-family:var(--mono)}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:10px;z-index:99;background:var(--pink);color:#241a20;padding:8px 14px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:10px;z-index:99;background:var(--pink);color:#1a0d02;padding:8px 14px;border-radius:8px}
 .skip:focus{left:10px}
 .wrap{max-width:1180px;margin:0 auto}
 section{padding:72px 48px}
 h1,h2,h3{margin:0;font-weight:600}
-h2{font-size:clamp(30px,3.4vw,42px);line-height:1.2;letter-spacing:-.035em;max-width:24ch}
+h2{font-size:clamp(30px,3.4vw,42px);line-height:1.2;letter-spacing:-.03em;max-width:24ch}
 h3{font-size:19px;line-height:1.35;letter-spacing:-.01em}
 p{margin:0}
 .eyebrow{font-size:13.6px;font-weight:500;color:var(--muted);margin-bottom:10px}
 .lead{color:var(--muted);font-size:17px;line-height:1.75;max-width:60ch;margin-top:14px}
-.button{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;font:600 14px/1.5 var(--sans);text-decoration:none;border:1px solid var(--pink);background:var(--pink);color:#241a20;transition:background .15s,border-color .15s;cursor:pointer;white-space:nowrap}
-.button:hover{background:var(--pink2);border-color:var(--pink2)}
-.button.secondary{background:rgba(18,18,28,.55);color:var(--ink);border-color:var(--line3);backdrop-filter:blur(8px)}
-.button.secondary:hover{border-color:var(--pink);background:rgba(236,179,203,.08)}
+.button{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;font:600 14.5px/1.5 var(--sans);text-decoration:none;border:1px solid transparent;background:var(--flame);color:#1a0d02;transition:filter .15s,border-color .15s;cursor:pointer;white-space:nowrap}
+.button:hover{filter:brightness(1.08)}
+.button.secondary{background:rgba(9,14,30,.6);color:var(--ink);border-color:var(--line3);backdrop-filter:blur(8px)}
+.button.secondary:hover{filter:none;border-color:var(--pink);background:rgba(255,165,58,.08)}
 .link{color:var(--pink);font-size:13.6px;font-weight:600;text-decoration:none}
 .link:hover{text-decoration:underline}
 .header{position:fixed;top:8px;left:0;right:0;z-index:50;padding:0 24px}
-.header-inner{max-width:1280px;margin:0 auto;height:56px;display:flex;align-items:center;gap:20px;padding:0 10px 0 18px;border-radius:14px;border:1px solid rgba(255,255,255,.19);background:rgba(18,18,27,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.15)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.02em}
-.brand img{width:26px;height:26px}
+.header-inner{max-width:1280px;margin:0 auto;height:56px;display:flex;align-items:center;gap:20px;padding:0 10px 0 18px;border-radius:14px;border:1px solid rgba(170,195,255,.18);background:rgba(8,12,26,.74);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:27px;width:auto}
 .nav{display:flex;gap:22px;margin-left:auto;align-items:center}
-.nav a{text-decoration:none;color:#d4ccdf;font-size:15px;font-weight:500;padding:8px 0}
+.nav a{text-decoration:none;color:#cdd5ea;font-size:15px;font-weight:500;padding:8px 0}
 .nav a:hover{color:var(--ink)}
 .gh{display:inline-flex;align-items:center;gap:7px;padding:6px 10px!important;border-radius:8px;border:1px solid var(--line2);color:#eee8f0!important}
 .gh svg{width:16px;height:16px}
-.appbtn{padding:6px 11px!important;border-radius:12px;background:rgba(236,179,203,.1);border:1px solid rgba(236,179,203,.22);color:#fff!important}
+.appbtn{padding:6px 12px!important;border-radius:10px;background:var(--flame);color:#1a0d02!important;font-weight:600!important}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:7px 12px;font:600 14px var(--sans)}
 .hero{position:relative;min-height:812px;padding:132px 48px 28px;background:var(--bg2);overflow:hidden;isolation:isolate}
 .hero-art{position:absolute;inset:0;z-index:-1}
-.hero-art img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,20,.94) 0%,rgba(11,11,20,.78) 34%,rgba(11,11,20,.18) 62%,rgba(11,11,20,.35) 100%),linear-gradient(180deg,rgba(11,11,20,.2) 0%,transparent 40%,rgba(11,11,20,.75) 88%,var(--bg) 100%)}
-.hero h1{font-size:clamp(42px,4.4vw,62px);line-height:1.12;letter-spacing:-.035em;max-width:13ch}
-.hero h1 em{font-style:normal;color:var(--pink2)}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;image-rendering:pixelated}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,24,.95) 0%,rgba(7,11,24,.82) 32%,rgba(7,11,24,.2) 62%,rgba(7,11,24,.1) 100%),linear-gradient(180deg,rgba(7,11,24,.35) 0%,transparent 30%,rgba(7,11,24,.7) 84%,var(--bg) 100%)}
+.hero h1{font-size:clamp(42px,4.4vw,64px);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.hero h1 em{font-style:normal;background:var(--flame);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-copy{font-size:17.6px;line-height:1.75;color:var(--muted);max-width:470px;margin-top:20px}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
 .setup-label{font-size:12.5px;color:var(--faint);margin:26px 0 8px}
-.install-line{display:flex;align-items:center;gap:10px;max-width:470px;padding:3px 4px 3px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(16,17,27,.86)}
+.install-line{display:flex;align-items:center;gap:10px;max-width:470px;padding:3px 4px 3px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(8,12,26,.86)}
 .install-line code{flex:1;font-size:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 0}
 .install-line code::-webkit-scrollbar{display:none}
 .install-line .dollar{color:var(--pink);margin-right:8px}
 .copy{border:0;background:transparent;color:var(--muted);font:600 13px var(--sans);padding:9px 12px;border-radius:8px;cursor:pointer}
 .copy:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .tools-label{font-size:12.5px;color:var(--faint);margin:28px 0 10px}
-.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:1180px}
-.tool{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(16,17,27,.6);color:var(--ink);font:500 14px/1.3 var(--sans);text-align:left;cursor:pointer;backdrop-filter:blur(8px)}
-.tool:hover,.tool[aria-pressed="true"]{border-color:rgba(236,179,203,.45);background:rgba(236,179,203,.07)}
-.tool i{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal;color:#241a20;background:var(--pink)}
-.tools li:nth-child(2) i{background:#cfe3d6}.tools li:nth-child(3) i{background:#d9d4f7}.tools li:nth-child(4) i{background:#f2d8b4}.tools li:nth-child(5) i{background:#bfd7f2}.tools li:nth-child(6) i{background:#e9e4ee}
+.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:1180px}
+.tool{display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);font:600 14.5px/1.3 var(--sans);text-align:left;cursor:pointer}
+.tool:hover{background:rgba(160,185,255,.06)}
+.tool[aria-pressed="true"]{border-color:rgba(255,165,58,.4);background:rgba(255,165,58,.07)}
+.tool i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line2);font:600 13px var(--mono);font-style:normal;color:var(--ink)}
+.tool i img{width:17px;height:17px}
 .tool small{display:block;font-size:11.5px;color:var(--faint);font-weight:400}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border:1px solid var(--line2);border-radius:12px;background:var(--card);max-width:1180px}
 .stat{display:block;padding:16px 20px 14px;text-decoration:none}
 .stat+.stat{border-left:1px solid var(--line)}
 .stat strong{display:block;font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.25}
-.stat span{display:block;font-size:12px;color:#c6bdcc}
+.stat span{display:block;font-size:12.5px;color:#b9c2da}
 .stat:hover strong{color:var(--pink2)}
 .method{max-width:1180px;margin-top:10px;border:1px solid var(--line);border-radius:12px}
 .method summary{list-style:none;cursor:pointer;padding:12px 18px;font-size:13px;font-weight:600;color:var(--pink)}
@@ -106,6 +110,7 @@ p{margin:0}
 .badge{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2)}
 .badge img{width:22px;height:22px}
 .badge svg{width:20px;height:20px;color:var(--pink)}
+.trio a b,.feature-body b{background:var(--flame);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px;border-top:1px solid var(--line)}
 .trio a{display:block;padding:22px 0 8px;text-decoration:none}
 .trio a b{display:block;font-size:12.5px;color:var(--pink);font-weight:500;margin-bottom:10px}
@@ -133,21 +138,21 @@ p{margin:0}
 .board tr:last-child td{border-bottom:0}
 .pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--line3)}
 .pill.sec{border-color:rgba(239,139,122,.55);color:var(--bad)}
-.light{background:#efebf1;color:#29232f}
-.light .eyebrow{color:#6d6575}
+.light{background:#e9edf6;color:#141b2e}
+.light .eyebrow{color:#5d6782}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
-.plan{border-radius:16px;padding:24px;border:1px solid rgba(170,160,176,.36);background:rgba(255,255,255,.45);display:flex;flex-direction:column}
-.plan.featured{background:#f8f4f7;border-color:#a18b9e;box-shadow:0 18px 50px rgba(64,40,60,.1)}
-.plan small{font-size:12.5px;color:#7a7181}
+.plan{border-radius:16px;padding:24px;border:1px solid rgba(120,135,170,.3);background:rgba(255,255,255,.5);display:flex;flex-direction:column}
+.plan.featured{background:#fff;border-color:#f09a3a;box-shadow:0 18px 50px rgba(20,30,60,.12)}
+.plan small{font-size:12.5px;color:#6b748c}
 .plan h3{font-size:16px;margin-top:6px}
 .plan .price{font-size:40px;font-weight:600;letter-spacing:-.04em;margin:18px 0 2px}
-.plan .price span{font-size:13px;font-weight:400;color:#7a7181;letter-spacing:0}
-.plan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px;font-size:14px;color:#4d4653}
+.plan .price span{font-size:13px;font-weight:400;color:#6b748c;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px;font-size:14px;color:#3d4660}
 .plan li{padding-left:20px;position:relative}
-.plan li:before{content:"";position:absolute;left:2px;top:.58em;width:8px;height:8px;border-radius:50%;background:#c9a0b6}
+.plan li:before{content:"";position:absolute;left:2px;top:.58em;width:8px;height:8px;border-radius:50%;background:var(--flame)}
 .plan .button{margin-top:auto;justify-content:center}
-.plan .button.secondary{background:#fff;color:#29232f;border-color:rgba(41,35,47,.25)}
-.note-light{font-size:13px;color:#6d6575;margin-top:16px}
+.plan .button.secondary{background:#fff;color:#141b2e;border-color:rgba(20,27,46,.25)}
+.note-light{font-size:13px;color:#5d6782;margin-top:16px}
 .sponsors-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:22px}
 .sponsors-head span{font-size:13px;color:var(--muted)}
 .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
@@ -180,10 +185,18 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
 .foot a{font-size:13.5px;color:var(--muted);text-decoration:none}
 .foot a:hover{color:var(--ink)}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.works{padding:8px 48px 24px}
+.works-card{max-width:1180px;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 28px 20px;text-align:center}
+.works-card p{font-size:13px;color:var(--faint)}
+.works-row{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px}
+.works-row li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:#d6ddef}
+.works-row img{width:20px;height:20px;opacity:.9}
+.works-row .glyph{font:600 13px var(--mono);width:20px;text-align:center}
+@media (max-width:960px){.works{padding-left:24px;padding-right:24px}}
 @media (max-width:1120px){
   .nav{display:none}
   .menu{display:block}
-  .header.open .nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:absolute;top:64px;left:24px;right:24px;padding:16px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.19);background:rgba(18,18,27,.97)}
+  .header.open .nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:absolute;top:64px;left:24px;right:24px;padding:16px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.19);background:rgba(8,12,26,.97)}
   .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:960px){
@@ -195,7 +208,7 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
   .stat:nth-child(n+3),.counts a:nth-child(n+3){border-top:1px solid var(--line)}
   .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-art:after{background:linear-gradient(180deg,rgba(11,11,20,.55),rgba(11,11,20,.85) 55%,var(--bg))}
+  .hero-art:after{background:linear-gradient(180deg,rgba(7,11,24,.5),rgba(7,11,24,.86) 55%,var(--bg))}
 }
 @media (max-width:560px){
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -208,7 +221,7 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
 
 <header class="header" id="header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="FORGE home"><img src="/forge-mark.svg" alt="" width="26" height="26">FORGE</a>
+    <a class="brand" href="/" aria-label="FORGE home"><img src="/brand/forge-logo.svg" alt="FORGE" width="106" height="24"></a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Primary">
       <a href="#toolkit">Toolkit</a>
@@ -225,10 +238,10 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <picture class="hero-art" aria-hidden="true"><img src="/assets/hero-cosmos.jpg" alt="" width="2208" height="1644" fetchpriority="high"></picture>
+  <picture class="hero-art" aria-hidden="true"><img src="/assets/bg-night.jpg" alt="" width="2205" height="1242" fetchpriority="high"></picture>
   <div class="wrap">
     <p class="eyebrow">The verified agent harness</p>
-    <h1 id="hero-title">The verified layer <em>for coding agents.</em></h1>
+    <h1 id="hero-title">The verified layer<br><em>for coding agents.</em></h1>
     <p class="hero-copy">Agents, skills, guard hooks and security scans for the coding tools you already use. FORGE runs your checks itself, so "done" means done.</p>
     <div class="actions">
       <a class="button" href="https://forge-ecc.vercel.app/api/github/install">Install GitHub App ↗</a>
@@ -241,18 +254,18 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
     </div>
     <p class="tools-label">Install FORGE in your coding tool</p>
     <ul class="tools" aria-label="Coding tools">
-      <li><button class="tool" type="button" aria-pressed="true" data-tool="claude"><i>CC</i><span>Claude Code<small>Native plugin</small></span></button></li>
-      <li><button class="tool" type="button" aria-pressed="false" data-tool="codex"><i>Cx</i><span>Codex<small>Native plugin</small></span></button></li>
-      <li><button class="tool" type="button" aria-pressed="false" data-tool="cursor"><i>Cu</i><span>Cursor<small>Native hooks</small></span></button></li>
-      <li><button class="tool" type="button" aria-pressed="false" data-tool="gemini"><i>Ge</i><span>Gemini CLI<small>Native hooks</small></span></button></li>
-      <li><button class="tool" type="button" aria-pressed="false" data-tool="more"><i>+6</i><span>OpenCode, Copilot…<small>Managed adapter</small></span></button></li>
-      <li><button class="tool" type="button" aria-pressed="false" data-tool="github"><i>GH</i><span>GitHub<small>GitHub App</small></span></button></li>
+      <li><button class="tool" type="button" aria-pressed="true" data-tool="claude"><i><img src="/assets/brands/claude.svg" alt=""></i><span>Claude Code<small>Native plugin</small></span></button></li>
+      <li><button class="tool" type="button" aria-pressed="false" data-tool="codex"><i>&gt;_</i><span>Codex<small>Native plugin</small></span></button></li>
+      <li><button class="tool" type="button" aria-pressed="false" data-tool="cursor"><i><img src="/assets/brands/cursor.svg" alt=""></i><span>Cursor<small>Native hooks</small></span></button></li>
+      <li><button class="tool" type="button" aria-pressed="false" data-tool="gemini"><i><img src="/assets/brands/googlegemini.svg" alt=""></i><span>Gemini CLI<small>Native hooks</small></span></button></li>
+      <li><button class="tool" type="button" aria-pressed="false" data-tool="more"><i>+6</i><span>6 more tools<small>OpenCode, Copilot, Zed…</small></span></button></li>
+      <li><button class="tool" type="button" aria-pressed="false" data-tool="github"><i><img src="/assets/brands/github.svg" alt=""></i><span>GitHub<small>GitHub App</small></span></button></li>
     </ul>
     <div class="stats" aria-label="FORGE in numbers">
       <a class="stat" href="https://github.com/ansh44233/FORGE-ECC/blob/main/docs/benchmarks/guard.md"><strong>73/73</strong><span>dangerous commands caught ↗</span></a>
       <a class="stat" href="https://github.com/ansh44233/FORGE-ECC#forge-shield"><strong>100/100</strong><span>Shield self-scan ↗</span></a>
       <a class="stat" href="https://github.com/ansh44233/FORGE-ECC#catalog-quality-gate"><strong>266</strong><span>catalog items, 0 warnings ↗</span></a>
-      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC/stargazers"><strong data-live="stars">–</strong><span>GitHub stars ↗</span></a>
+      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC#platform-support"><strong>10</strong><span>coding tools, native formats ↗</span></a>
     </div>
     <details class="method">
       <summary>Where every number comes from</summary>
@@ -261,9 +274,27 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
         <tr><td>73/73</td><td>Guard benchmark over 122 labeled commands, re-run in CI on every commit. One known false positive is published.</td></tr>
         <tr><td>100/100</td><td><code>forge shield .</code> run on this repository in CI with <code>--fail-on high</code>.</td></tr>
         <tr><td>266</td><td><code>npm run catalog:lint</code>: 72 agents, 126 skills, 42 commands and 26 rules with 0 errors and 0 warnings.</td></tr>
-        <tr><td>Stars</td><td>Live from the GitHub API when this page loads.</td></tr>
+        <tr><td>10</td><td>Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, Kiro, Cline and Zed, each installed in its own format.</td></tr>
       </table>
     </details>
+  </div>
+</section>
+
+<section class="works" aria-label="Works with">
+  <div class="works-card">
+    <p>Works natively with the coding tools your team already uses</p>
+    <ul class="works-row">
+      <li><img src="/assets/brands/claude.svg" alt="">Claude Code</li>
+      <li><span class="glyph" aria-hidden="true">&gt;_</span>Codex</li>
+      <li><img src="/assets/brands/cursor.svg" alt="">Cursor</li>
+      <li><img src="/assets/brands/googlegemini.svg" alt="">Gemini CLI</li>
+      <li><img src="/assets/brands/githubcopilot.svg" alt="">Copilot</li>
+      <li><img src="/assets/brands/windsurf.svg" alt="">Windsurf</li>
+      <li><img src="/assets/brands/opencode.svg" alt="">OpenCode</li>
+      <li><img src="/assets/brands/cline.svg" alt="">Cline</li>
+      <li><img src="/assets/brands/zedindustries.svg" alt="">Zed</li>
+      <li><span class="glyph" aria-hidden="true">K</span>Kiro</li>
+    </ul>
   </div>
 </section>
 
@@ -274,7 +305,7 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
     <div class="demo-layout">
       <div class="demo-frame"><img src="/assets/dashboard-preview.jpg" alt="FORGE Control Center showing a repository's readiness score, Shield findings, pull request risk, Guard status and next actions." width="1440" height="1250" loading="lazy"></div>
       <div class="side">
-        <div class="badge"><img src="/forge-mark.svg" alt=""></div>
+        <div class="badge"><img src="/brand/forge-mark.svg" alt=""></div>
         <h3>Turn every pull request into a verified one.</h3>
         <p>Install the App and FORGE opens a setup pull request, scores each pull request for risk, and annotates Shield findings in review. The Control Center shows every repository on one screen.</p>
         <a class="link" href="https://forge-ecc.vercel.app/api/github/install">Install the GitHub App ↗</a>
@@ -439,7 +470,7 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><a class="brand" href="/"><img src="/forge-mark.svg" alt="" width="24" height="24">FORGE</a><p>The verified layer for coding agents. Guard, Shield and verified loops across the tools your team uses.</p></div>
+      <div><a class="brand" href="/"><img src="/brand/forge-logo.svg" alt="FORGE" width="106" height="24"></a><p>The verified layer for coding agents. Guard, Shield and verified loops across the tools your team uses.</p></div>
       <div><h4>Product</h4><ul><li><a href="https://forge-ecc.vercel.app/api/github/install">Install App</a></li><li><a href="/app/">Control Center</a></li><li><a href="#plans">Pricing</a></li></ul></div>
       <div><h4>Explore</h4><ul><li><a href="#toolkit">Toolkit</a></li><li><a href="#security">Shield</a></li><li><a href="#arena">Arena</a></li></ul></div>
       <div><h4>Open source</h4><ul><li><a href="https://github.com/ansh44233/FORGE-ECC">GitHub repo</a></li><li><a href="https://www.npmjs.com/package/forge-engineering-workbench">npm package</a></li><li><a href="https://github.com/ansh44233/FORGE-ECC/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>

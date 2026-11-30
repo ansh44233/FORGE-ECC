@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ansh44233/FORGE-ECC/stargazers"><img src="https://img.shields.io/github/stars/ansh44233/FORGE-ECC?style=flat&logo=github&color=ecb3cb" alt="GitHub stars" /></a>
+  <a href="https://github.com/ansh44233/FORGE-ECC/stargazers"><img src="https://img.shields.io/github/stars/ansh44233/FORGE-ECC?style=flat&logo=github&color=ffa53a" alt="GitHub stars" /></a>
   <a href="https://github.com/ansh44233/FORGE-ECC/forks"><img src="https://img.shields.io/github/forks/ansh44233/FORGE-ECC?style=flat" alt="GitHub forks" /></a>
   <a href="https://github.com/ansh44233/FORGE-ECC/graphs/contributors"><img src="https://img.shields.io/github/contributors/ansh44233/FORGE-ECC?style=flat" alt="Contributors" /></a>
   <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/v/forge-engineering-workbench?logo=npm&label=npm&color=cb3837" alt="npm version" /></a>
@@ -18,9 +18,9 @@
 </p>
 
 <p align="center">
-  <a href="https://forge-ecc.vercel.app/"><img src="https://img.shields.io/badge/Website-forge--ecc.vercel.app-ecb3cb?logo=vercel&logoColor=black" alt="Website" /></a>
+  <a href="https://forge-ecc.vercel.app/"><img src="https://img.shields.io/badge/Website-forge--ecc.vercel.app-ffa53a?logo=vercel&logoColor=black" alt="Website" /></a>
   <a href="https://forge-ecc.vercel.app/api/github/install"><img src="https://img.shields.io/badge/GitHub%20App-Install%20FORGE-181717?logo=github&logoColor=white" alt="GitHub App" /></a>
-  <a href="https://forge-ecc.vercel.app/app/"><img src="https://img.shields.io/badge/Control%20Center-Open-1a1a26?logo=githubactions&logoColor=white" alt="Control Center" /></a>
+  <a href="https://forge-ecc.vercel.app/app/"><img src="https://img.shields.io/badge/Control%20Center-Open-111a33?logo=githubactions&logoColor=white" alt="Control Center" /></a>
   <a href="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml"><img src="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
 </p>
