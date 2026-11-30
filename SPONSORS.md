@@ -20,7 +20,7 @@ Thank you to everyone who funds FORGE. See [SPONSORING.md](SPONSORING.md) for th
 
 ## Community sponsors
 
-*Be the first: use the **Sponsor** button on the repository.*
+*Be the first: see [SPONSORING.md](SPONSORING.md) or email [anshbtech97@gmail.com](mailto:anshbtech97@gmail.com?subject=FORGE%20sponsorship).*
 
 ## Ecosystem listings
 
