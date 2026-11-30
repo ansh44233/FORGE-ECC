@@ -10,7 +10,7 @@
 <title>FORGE Control Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070b18;--panel:#0c1328;--panel2:#111a33;--panel3:#18223f;--ink:#eef2fb;--muted:#a9b3cc;--faint:#7c87a4;--line:rgba(160,185,255,.10);--line2:rgba(160,185,255,.16);--accent:#ffa53a;--accent2:#b9f000;--ok:#9fd1a9;--warn:#f2d08a;--high:#f2a58f;--crit:#ef8b7a;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Exo 2",sans-serif}
+:root{color-scheme:dark;--bg:#070b18;--panel:#0c1328;--panel2:#111a33;--panel3:#18223f;--ink:#eef2fb;--muted:#a9b3cc;--faint:#7c87a4;--line:rgba(160,185,255,.10);--line2:rgba(160,185,255,.16);--accent:#ffa53a;--accent2:#ffb238;--ok:#9fd1a9;--warn:#f2d08a;--high:#f2a58f;--crit:#ef8b7a;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Exo 2",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(255,165,58,.08),transparent 60%),var(--bg);color:var(--ink);font:14px/1.55 "Exo 2",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -29,7 +29,8 @@ button{font:inherit;color:inherit}
 .who{color:var(--muted);font-size:13px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-weight:650;font-size:13px;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s;white-space:nowrap}
 .btn:hover{border-color:var(--accent);background:rgba(255,165,58,.08)}
-.btn.primary{background:linear-gradient(100deg,#fa3d08,#ff7a12 38%,#f7b500 70%,#b9f000);color:#1a0d02;border-color:transparent}
+.btn.primary{background:#ff7a1a;color:#160a02;border-color:#ff7a1a}
+.btn.primary:hover{background:#ff9440;border-color:#ff9440}
 .btn.primary:hover{background:#f3c7d8}
 .btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
 .btn[disabled]{opacity:.5;cursor:progress}

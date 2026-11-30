@@ -23,7 +23,7 @@
   --ink:#eef2fb;--muted:#a9b3cc;--faint:#7c87a4;
   --line:rgba(160,185,255,.10);--line2:rgba(160,185,255,.16);--line3:rgba(170,195,255,.28);
   --pink:#ffa53a;--pink2:#ffc061;--ok:#a6e36b;--bad:#ff8a6b;
-  --flame:linear-gradient(100deg,#fa3d08 0%,#ff7a12 38%,#f7b500 70%,#b9f000 100%);
+  --flame:linear-gradient(100deg,#ff5a14 0%,#ff8a1f 55%,#ffb238 100%);--fire:#ff7a1a;--fire2:#ff9440;
   --sans:"Exo 2",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -45,8 +45,8 @@ h3{font-size:19px;line-height:1.35;letter-spacing:-.01em}
 p{margin:0}
 .eyebrow{font-size:13.6px;font-weight:500;color:var(--muted);margin-bottom:10px}
 .lead{color:var(--muted);font-size:17px;line-height:1.75;max-width:60ch;margin-top:14px}
-.button{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;font:600 14.5px/1.5 var(--sans);text-decoration:none;border:1px solid transparent;background:var(--flame);color:#1a0d02;transition:filter .15s,border-color .15s;cursor:pointer;white-space:nowrap}
-.button:hover{filter:brightness(1.08)}
+.button{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;font:600 14.5px/1.5 var(--sans);text-decoration:none;border:1px solid var(--fire);background:var(--fire);color:#160a02;transition:filter .15s,border-color .15s;cursor:pointer;white-space:nowrap}
+.button:hover{background:var(--fire2);border-color:var(--fire2)}
 .button.secondary{background:rgba(9,14,30,.6);color:var(--ink);border-color:var(--line3);backdrop-filter:blur(8px)}
 .button.secondary:hover{filter:none;border-color:var(--pink);background:rgba(255,165,58,.08)}
 .link{color:var(--pink);font-size:13.6px;font-weight:600;text-decoration:none}
@@ -60,7 +60,7 @@ p{margin:0}
 .nav a:hover{color:var(--ink)}
 .gh{display:inline-flex;align-items:center;gap:7px;padding:6px 10px!important;border-radius:8px;border:1px solid var(--line2);color:#eee8f0!important}
 .gh svg{width:16px;height:16px}
-.appbtn{padding:6px 12px!important;border-radius:10px;background:var(--flame);color:#1a0d02!important;font-weight:600!important}
+.appbtn{padding:6px 12px!important;border-radius:10px;background:var(--fire);color:#1a0d02!important;font-weight:600!important}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:7px 12px;font:600 14px var(--sans)}
 .hero{position:relative;min-height:812px;padding:132px 48px 28px;background:var(--bg2);overflow:hidden;isolation:isolate}
 .hero-art{position:absolute;inset:0;z-index:-1}
@@ -110,7 +110,7 @@ p{margin:0}
 .badge{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2)}
 .badge img{width:22px;height:22px}
 .badge svg{width:20px;height:20px;color:var(--pink)}
-.trio a b,.feature-body b{background:var(--flame);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.trio a b,.feature-body b{color:var(--fire2)!important}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px;border-top:1px solid var(--line)}
 .trio a{display:block;padding:22px 0 8px;text-decoration:none}
 .trio a b{display:block;font-size:12.5px;color:var(--pink);font-weight:500;margin-bottom:10px}
@@ -149,7 +149,7 @@ p{margin:0}
 .plan .price span{font-size:13px;font-weight:400;color:#6b748c;letter-spacing:0}
 .plan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px;font-size:14px;color:#3d4660}
 .plan li{padding-left:20px;position:relative}
-.plan li:before{content:"";position:absolute;left:2px;top:.58em;width:8px;height:8px;border-radius:50%;background:var(--flame)}
+.plan li:before{content:"";position:absolute;left:2px;top:.58em;width:8px;height:8px;border-radius:50%;background:var(--fire)}
 .plan .button{margin-top:auto;justify-content:center}
 .plan .button.secondary{background:#fff;color:#141b2e;border-color:rgba(20,27,46,.25)}
 .note-light{font-size:13px;color:#5d6782;margin-top:16px}
@@ -258,7 +258,7 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
       <li><button class="tool" type="button" aria-pressed="false" data-tool="codex"><i>&gt;_</i><span>Codex<small>Native plugin</small></span></button></li>
       <li><button class="tool" type="button" aria-pressed="false" data-tool="cursor"><i><img src="/assets/brands/cursor.svg" alt=""></i><span>Cursor<small>Native hooks</small></span></button></li>
       <li><button class="tool" type="button" aria-pressed="false" data-tool="gemini"><i><img src="/assets/brands/googlegemini.svg" alt=""></i><span>Gemini CLI<small>Native hooks</small></span></button></li>
-      <li><button class="tool" type="button" aria-pressed="false" data-tool="more"><i>+6</i><span>6 more tools<small>OpenCode, Copilot, Zed…</small></span></button></li>
+      <li><button class="tool" type="button" aria-pressed="false" data-tool="more"><i>+6</i><span>6 more tools<small>OpenCode, Zed…</small></span></button></li>
       <li><button class="tool" type="button" aria-pressed="false" data-tool="github"><i><img src="/assets/brands/github.svg" alt=""></i><span>GitHub<small>GitHub App</small></span></button></li>
     </ul>
     <div class="stats" aria-label="FORGE in numbers">
