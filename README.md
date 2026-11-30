@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://forge-ecc.vercel.app/"><img src="docs/readme/forge-banner.jpg" alt="FORGE: the verified layer for coding agents. 73/73 dangerous commands caught, 72 agents and 126 skills, 60 Shield rules across 11 tools, 10 harnesses." width="100%" /></a>
+  <a href="https://forge-ecc.vercel.app/"><img src="docs/readme/forge-banner.jpg" alt="FORGE: the verified layer for coding agents. 72 specialist agents, 126 skills, 42 slash commands, 10 coding tools." width="100%" /></a>
 </p>
 
 <p align="center">

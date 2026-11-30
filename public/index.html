@@ -91,6 +91,20 @@ p{margin:0}
 .stat strong{display:block;font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.25}
 .stat span{display:block;font-size:12.5px;color:#b9c2da}
 .stat:hover strong{color:var(--pink2)}
+.every{max-width:1180px;margin-top:10px;border:1px solid var(--line2);border-radius:12px;background:var(--card)}
+.every>summary{list-style:none;cursor:pointer;padding:14px 20px;font-size:14.5px;font-weight:600;color:var(--fire2);display:flex;align-items:baseline;gap:8px}
+.every>summary::-webkit-details-marker{display:none}
+.every>summary:before{content:"▸"}
+.every[open]>summary:before{content:"▾"}
+.every>summary span{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--faint)}
+.every-body{border-top:1px solid var(--line2);padding:6px 20px 16px}
+.every table{width:100%;border-collapse:collapse;font-size:13.5px}
+.every th{text-align:left;font-weight:600;color:var(--ink);padding:12px 12px 8px 0;font-size:13px}
+.every td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.every td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.every code{display:block;font-size:12.5px;color:#e6ebf7;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.every td:nth-child(2){width:52%}
+@media (max-width:760px){.every table,.every tbody,.every tr,.every td{display:block}.every thead{display:none}.every td{border-top:0;padding:4px 0}.every tr{border-top:1px solid var(--line);padding:10px 0}.every td:nth-child(2){width:auto}}
 .method{max-width:1180px;margin-top:10px;border:1px solid var(--line);border-radius:12px}
 .method summary{list-style:none;cursor:pointer;padding:12px 18px;font-size:13px;font-weight:600;color:var(--pink)}
 .method summary::-webkit-details-marker{display:none}
@@ -261,21 +275,20 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
       <li><button class="tool" type="button" aria-pressed="false" data-tool="more"><i>+6</i><span>6 more tools<small>OpenCode, Zed…</small></span></button></li>
       <li><button class="tool" type="button" aria-pressed="false" data-tool="github"><i><img src="/assets/brands/github.svg" alt=""></i><span>GitHub<small>GitHub App</small></span></button></li>
     </ul>
-    <div class="stats" aria-label="FORGE in numbers">
-      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC/blob/main/docs/benchmarks/guard.md"><strong>73/73</strong><span>dangerous commands caught ↗</span></a>
-      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC#forge-shield"><strong>100/100</strong><span>Shield self-scan ↗</span></a>
-      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC#catalog-quality-gate"><strong>266</strong><span>catalog items, 0 warnings ↗</span></a>
+    <div class="stats" aria-label="What FORGE installs">
+      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/agents"><strong>72</strong><span>specialist agents ↗</span></a>
+      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/skills"><strong>126</strong><span>skills, each with a Verify step ↗</span></a>
+      <a class="stat" href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/commands"><strong>42</strong><span>slash commands ↗</span></a>
       <a class="stat" href="https://github.com/ansh44233/FORGE-ECC#platform-support"><strong>10</strong><span>coding tools, native formats ↗</span></a>
     </div>
-    <details class="method">
-      <summary>Where every number comes from</summary>
-      <table>
-        <tr><th scope="col">Number</th><th scope="col">Source</th></tr>
-        <tr><td>73/73</td><td>Guard benchmark over 122 labeled commands, re-run in CI on every commit. One known false positive is published.</td></tr>
-        <tr><td>100/100</td><td><code>forge shield .</code> run on this repository in CI with <code>--fail-on high</code>.</td></tr>
-        <tr><td>266</td><td><code>npm run catalog:lint</code>: 72 agents, 126 skills, 42 commands and 26 rules with 0 errors and 0 warnings.</td></tr>
-        <tr><td>10</td><td>Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Copilot, Windsurf, Kiro, Cline and Zed, each installed in its own format.</td></tr>
-      </table>
+    <details class="every" id="install">
+      <summary>Every installation method <span>11 ways · all free</span></summary>
+      <div class="every-body"><table><thead><tr><th scope="col">Method</th><th scope="col">Command</th><th scope="col">What you get</th></tr></thead><tbody><tr><td>Claude Code plugin</td><td><code>/plugin marketplace add ansh44233/FORGE-ECC
+/plugin install forge@forge</code></td><td>Inside Claude Code. 72 agents, 126 skills, 42 commands. No Node.js needed.</td></tr><tr><td>Codex plugin</td><td><code>codex plugin marketplace add ansh44233/FORGE-ECC
+codex plugin add forge@forge</code></td><td>The 126 skills. Add the CLI for Codex hooks, agents and rules.</td></tr><tr><td>npm (global CLI)</td><td><code>npm install --global forge-engineering-workbench
+forge install . --hooks --statusline</code></td><td>Node.js 22+. Detects the tools in your repo and installs each in its own format.</td></tr><tr><td>npx (no global install)</td><td><code>npx forge-engineering-workbench install . --hooks</code></td><td>One-off install into the current project.</td></tr><tr><td>Pick your tools</td><td><code>forge install . --target claude,cursor,codex,gemini --hooks</code></td><td>Targets: claude, codex, cursor, gemini, opencode, copilot, windsurf, kiro, cline, zed.</td></tr><tr><td>Every tool at once</td><td><code>forge install . --target all</code></td><td>All 10 coding tools in one run.</td></tr><tr><td>Preview first</td><td><code>forge install . --dry-run</code></td><td>Shows every file FORGE would write. Nothing changes.</td></tr><tr><td>GitHub release (.tgz)</td><td><code>npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz</code></td><td>Same CLI, straight from the GitHub release. Works in Windows PowerShell too.</td></tr><tr><td>From source</td><td><code>git clone https://github.com/ansh44233/FORGE-ECC.git
+cd FORGE-ECC &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm link</code></td><td>For contributors.</td></tr><tr><td>GitHub App</td><td><code>/forge analyze</code></td><td>Install the App, then comment on any issue. FORGE opens a setup pull request.</td></tr><tr><td>Remove FORGE</td><td><code>forge uninstall . --dry-run
+forge uninstall .</code></td><td>Removes only files you didn't edit. Your own settings stay.</td></tr></tbody></table></div>
     </details>
   </div>
 </section>
@@ -325,10 +338,10 @@ footer{padding:56px 48px 40px;border-top:1px solid var(--line)}
       <a href="#security"><b>Shield</b><h3>See what your agents can reach.</h3><p>60 rules for permissions, hooks, MCP servers, prompt injection, secrets and CI, with SARIF output.</p><span>Run a scan →</span></a>
     </div>
     <div class="counts">
-      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/agents"><strong>72</strong><span>specialist agents</span></a>
-      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/skills"><strong>126</strong><span>skills, each with a Verify step</span></a>
-      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/commands"><strong>42</strong><span>slash commands</span></a>
-      <a href="https://github.com/ansh44233/FORGE-ECC#platform-support"><strong>10</strong><span>coding tools supported</span></a>
+      <a href="https://github.com/ansh44233/FORGE-ECC/tree/main/catalog/rules"><strong>26</strong><span>always-on and language rules</span></a>
+      <a href="https://github.com/ansh44233/FORGE-ECC#runtime-hooks-guard-and-memory"><strong>4</strong><span>tools with native Guard hooks</span></a>
+      <a href="https://github.com/ansh44233/FORGE-ECC#forge-shield"><strong>60</strong><span>Shield security rules</span></a>
+      <a href="https://github.com/ansh44233/FORGE-ECC#mcp-sync"><strong>7</strong><span>tools synced with one MCP config</span></a>
     </div>
   </div>
 </section>
