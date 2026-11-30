@@ -106,7 +106,7 @@ jobs:
         run: npm run arena -- --agents "${LIST}" --max-iterations "${MAX_ITERATIONS}"
       - name: Upload results
         if: steps.agents.outputs.list != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: forge-arena-results
           path: docs/benchmarks/arena.*
