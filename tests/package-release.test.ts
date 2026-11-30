@@ -20,7 +20,7 @@ describe("npm package release metadata", () => {
     expect(packageJson.scripts?.prepack).toContain("npm run build");
     expect(packageJson.scripts?.prepublishOnly).toContain("npm run typecheck");
     expect(packageJson.scripts?.prepublishOnly).toContain("npm test");
-    expect(packageJson.repository?.url).toContain("FORGE-ECC");
+    expect(packageJson.repository?.url).toContain("ansh44233/forge");
     const changelog = await readFile(path.join(process.cwd(), "CHANGELOG.md"), "utf8");
     expect(changelog).toContain("## 4.1.0 — Verified everywhere");
     expect(changelog).toContain("## 4.0.0 — Guard everywhere");

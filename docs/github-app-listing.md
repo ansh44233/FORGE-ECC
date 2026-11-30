@@ -36,4 +36,4 @@ Sign in at [forge-ecc.vercel.app/app](https://forge-ecc.vercel.app/app/) to see 
 
 ## Open source
 
-FORGE is MIT-licensed: [github.com/ansh44233/FORGE-ECC](https://github.com/ansh44233/FORGE-ECC). The Guard is scored in public on every commit: 73 of 73 dangerous commands caught, 1 of 49 safe commands wrongly stopped.
+FORGE is MIT-licensed: [github.com/ansh44233/forge](https://github.com/ansh44233/forge). The Guard is scored in public on every commit: 73 of 73 dangerous commands caught, 1 of 49 safe commands wrongly stopped.

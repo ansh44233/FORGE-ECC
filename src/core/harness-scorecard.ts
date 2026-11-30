@@ -235,7 +235,7 @@ export async function buildScorecard(options: ScorecardOptions): Promise<Scoreca
     const c = new Category("ci", "CI integration");
     c.check(workflows.length > 0, 3, `${workflows.length} GitHub workflow(s)`, "Add a CI workflow that runs tests on every pull request.");
     c.check(/\b(npm|pnpm|yarn|bun)\s+(run\s+)?test\b|pytest|go test|cargo test/.test(workflowText), 3, "CI runs the test suite", "Run the test suite in CI.");
-    c.check(/forge(?:-engineering-workbench)?[^\n]*shield|ansh44233\/FORGE-ECC|forge shield/i.test(workflowText), 2, "FORGE Shield runs in CI", "Add the FORGE Shield action to CI (see README → GitHub Action).");
+    c.check(/forge(?:-engineering-workbench)?[^\n]*shield|ansh44233\/(?:FORGE-ECC|forge)\b|forge shield/i.test(workflowText), 2, "FORGE Shield runs in CI", "Add the FORGE Shield action to CI (see README → GitHub Action).");
     c.check(await exists(path.join(root, ".github", "dependabot.yml")) || await exists(path.join(root, ".github", "renovate.json")) || await exists(path.join(root, "renovate.json")), 2, "dependency updates automated", "Add Dependabot or Renovate for dependency updates.");
     categories.push(c.done());
   }
