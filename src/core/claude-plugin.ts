@@ -5,12 +5,12 @@ import { loadHarnessCatalog, type CatalogItem, type HarnessCatalog } from "./har
 /**
  * Builds FORGE as a native Claude Code plugin and marketplace, so people can run
  *
- *   /plugin marketplace add ansh44233/FORGE-ECC
+ *   /plugin marketplace add ansh44233/forge
  *   /plugin install forge@forge
  *
  * and a Codex plugin and marketplace (skills only), so Codex users can run
  *
- *   codex plugin marketplace add ansh44233/FORGE-ECC
+ *   codex plugin marketplace add ansh44233/forge
  *   codex plugin add forge@forge
  *
  * without installing the CLI first. The plugin is generated from `catalog/`, the same
@@ -209,7 +209,7 @@ export async function readPluginMetadata(root: string): Promise<PluginMetadata> 
     version: pkg.version,
     description: "The verified layer for your coding agents: specialist agents, skills and commands, with guard hooks that block destructive commands and secret reads.",
     homepage: "https://forge-ecc.vercel.app/",
-    repository: "https://github.com/ansh44233/FORGE-ECC",
+    repository: "https://github.com/ansh44233/forge",
     license: pkg.license ?? "MIT",
     author: { name: "Ansh", url: "https://github.com/ansh44233" },
     keywords: ["agents", "skills", "hooks", "security", "verification", "tdd", "code-review", "mcp"],

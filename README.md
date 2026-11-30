@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/v/forge-engineering-workbench?logo=npm&label=npm&color=cb3837" alt="npm version" /></a>
-  <a href="https://github.com/ansh44233/FORGE-ECC/releases"><img src="https://img.shields.io/github/v/release/ansh44233/FORGE-ECC?color=ffa53a&label=release" alt="Latest release" /></a>
+  <a href="https://github.com/ansh44233/forge/releases"><img src="https://img.shields.io/github/v/release/ansh44233/forge?color=ffa53a&label=release" alt="Latest release" /></a>
   <a href="https://m8ven.ai/mcp/ansh44233/forge-ecc?s=readme"><img src="https://m8ven.ai/badge/mcp/ansh44233/forge-ecc" alt="M8ven Score" height="20" /></a>
 </p>
 
@@ -12,7 +12,7 @@
   <a href="https://forge-ecc.vercel.app/"><img src="https://img.shields.io/badge/Website-forge--ecc.vercel.app-ffa53a?logo=vercel&logoColor=black" alt="Website" /></a>
   <a href="https://forge-ecc.vercel.app/api/github/install"><img src="https://img.shields.io/badge/GitHub%20App-Install%20FORGE-181717?logo=github&logoColor=white" alt="GitHub App" /></a>
   <a href="https://forge-ecc.vercel.app/app/"><img src="https://img.shields.io/badge/Control%20Center-Open-111a33?logo=githubactions&logoColor=white" alt="Control Center" /></a>
-  <a href="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml"><img src="https://github.com/ansh44233/FORGE-ECC/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/ansh44233/forge/actions/workflows/ci.yml"><img src="https://github.com/ansh44233/forge/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
 </p>
 
@@ -25,16 +25,16 @@
 </p>
 
 > [!WARNING]
-> **Official sources only.** Install FORGE from this repository's [GitHub releases](https://github.com/ansh44233/FORGE-ECC/releases), the [FORGE GitHub App](https://forge-ecc.vercel.app/api/github/install) and the website [forge-ecc.vercel.app](https://forge-ecc.vercel.app/). Re-uploads and mirrors are not reviewed by the project.
+> **Official sources only.** Install FORGE from this repository's [GitHub releases](https://github.com/ansh44233/forge/releases), the [FORGE GitHub App](https://forge-ecc.vercel.app/api/github/install) and the website [forge-ecc.vercel.app](https://forge-ecc.vercel.app/). Re-uploads and mirrors are not reviewed by the project.
 
 ## Install with Claude Code
 
 ```text
-/plugin marketplace add ansh44233/FORGE-ECC
+/plugin marketplace add ansh44233/forge
 /plugin install forge@forge
 ```
 
-Using Codex? `codex plugin marketplace add ansh44233/FORGE-ECC` then `codex plugin add forge@forge`. Want the full CLI with runtime hooks? See [Install FORGE](#install-forge). Pick one path per harness; don't stack them.
+Using Codex? `codex plugin marketplace add ansh44233/forge` then `codex plugin add forge@forge`. Want the full CLI with runtime hooks? See [Install FORGE](#install-forge). Pick one path per harness; don't stack them.
 
 <details>
 <summary><b>Every installation method</b> (11 ways, all free)</summary>
@@ -42,15 +42,15 @@ Using Codex? `codex plugin marketplace add ansh44233/FORGE-ECC` then `codex plug
 
 <table>
 <tr><th align="left">Method</th><th align="left">Command</th><th align="left">What you get</th></tr>
-<tr><td><b>Claude Code plugin</b></td><td><code>/plugin marketplace add ansh44233/FORGE-ECC</code><br><code>/plugin install forge@forge</code></td><td>Inside Claude Code. 72 agents, 126 skills, 42 commands. No Node.js needed.</td></tr>
-<tr><td><b>Codex plugin</b></td><td><code>codex plugin marketplace add ansh44233/FORGE-ECC</code><br><code>codex plugin add forge@forge</code></td><td>The 126 skills. Add the CLI for Codex hooks, agents and rules.</td></tr>
+<tr><td><b>Claude Code plugin</b></td><td><code>/plugin marketplace add ansh44233/forge</code><br><code>/plugin install forge@forge</code></td><td>Inside Claude Code. 72 agents, 126 skills, 42 commands. No Node.js needed.</td></tr>
+<tr><td><b>Codex plugin</b></td><td><code>codex plugin marketplace add ansh44233/forge</code><br><code>codex plugin add forge@forge</code></td><td>The 126 skills. Add the CLI for Codex hooks, agents and rules.</td></tr>
 <tr><td><b>npm (global CLI)</b></td><td><code>npm install --global forge-engineering-workbench</code><br><code>forge install . --hooks --statusline</code></td><td>Node.js 22+. Detects the tools in your repo and installs each in its own format.</td></tr>
 <tr><td><b>npx (no global install)</b></td><td><code>npx forge-engineering-workbench install . --hooks</code></td><td>One-off install into the current project.</td></tr>
 <tr><td><b>Pick your tools</b></td><td><code>forge install . --target claude,cursor,codex,gemini --hooks</code></td><td>Targets: claude, codex, cursor, gemini, opencode, copilot, windsurf, kiro, cline, zed.</td></tr>
 <tr><td><b>Every tool at once</b></td><td><code>forge install . --target all</code></td><td>All 10 coding tools in one run.</td></tr>
 <tr><td><b>Preview first</b></td><td><code>forge install . --dry-run</code></td><td>Shows every file FORGE would write. Nothing changes.</td></tr>
-<tr><td><b>GitHub release (.tgz)</b></td><td><code>npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz</code></td><td>Same CLI from the GitHub release. Works in Windows PowerShell too.</td></tr>
-<tr><td><b>From source</b></td><td><code>git clone https://github.com/ansh44233/FORGE-ECC.git</code><br><code>cd FORGE-ECC &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm link</code></td><td>For contributors.</td></tr>
+<tr><td><b>GitHub release (.tgz)</b></td><td><code>npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz</code></td><td>Same CLI from the GitHub release. Works in Windows PowerShell too.</td></tr>
+<tr><td><b>From source</b></td><td><code>git clone https://github.com/ansh44233/forge.git</code><br><code>cd forge &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm link</code></td><td>For contributors.</td></tr>
 <tr><td><b>GitHub App</b></td><td><a href="https://forge-ecc.vercel.app/api/github/install">Install the App</a>, then comment <code>/forge analyze</code></td><td>FORGE opens a setup pull request for your repository.</td></tr>
 <tr><td><b>Remove FORGE</b></td><td><code>forge uninstall . --dry-run</code><br><code>forge uninstall .</code></td><td>Removes only files you didn't edit. Your own settings stay.</td></tr>
 </table>
@@ -76,7 +76,7 @@ Using Codex? `codex plugin marketplace add ansh44233/FORGE-ECC` then `codex plug
   <sub>Fund the open-source project</sub>
 </td>
 <td width="33%" align="center">
-  <a href="https://github.com/ansh44233/FORGE-ECC/discussions">
+  <a href="https://github.com/ansh44233/forge/discussions">
     <img src="docs/readme/icon-chat.svg" height="42" alt="" /><br />
     <strong>Community</strong>
   </a><br />
@@ -187,10 +187,10 @@ Known gaps are listed in the [full report](docs/benchmarks/guard.md), not hidden
 </p>
 
 <p align="center">
-  <a href="https://www.star-history.com/ansh44233/FORGE-ECC">
+  <a href="https://www.star-history.com/ansh44233/forge">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ansh44233/FORGE-ECC&type=Date&theme=dark" />
-      <img src="https://api.star-history.com/svg?repos=ansh44233/FORGE-ECC&type=Date" alt="FORGE GitHub star history" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ansh44233/forge&type=Date&theme=dark" />
+      <img src="https://api.star-history.com/svg?repos=ansh44233/forge&type=Date" alt="FORGE GitHub star history" width="100%" />
     </picture>
   </a>
 </p>
@@ -202,7 +202,7 @@ Known gaps are listed in the [full report](docs/benchmarks/guard.md), not hidden
 Run these inside Claude Code. No Node.js or CLI needed:
 
 ```text
-/plugin marketplace add ansh44233/FORGE-ECC
+/plugin marketplace add ansh44233/forge
 /plugin install forge@forge
 ```
 
@@ -213,7 +213,7 @@ You get all 72 agents (`forge-*`), 126 skills and 42 commands (`/forge:plan`, `/
 ### Codex plugin
 
 ```bash
-codex plugin marketplace add ansh44233/FORGE-ECC
+codex plugin marketplace add ansh44233/forge
 codex plugin add forge@forge
 ```
 
@@ -226,7 +226,7 @@ You get the 126 FORGE skills. Codex plugins can't carry agents or commands, and 
 ```bash
 # 1. Install the CLI from npm
 npm install --global forge-engineering-workbench
-# (or from the GitHub release: npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz)
+# (or from the GitHub release: npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz)
 
 # 2. Add FORGE to your project: preview, then install with runtime hooks and the status line
 cd /path/to/your-project
@@ -249,7 +249,7 @@ That's it. Open Claude Code, Codex, Cursor or any installed harness and the FORG
 
 ```powershell
 node --version   # 22 or newer
-npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz
+npm install --global https://github.com/ansh44233/forge/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz
 cd C:\Users\YourName\Projects\my-project
 forge install . --hooks --statusline
 forge scorecard .
@@ -260,8 +260,8 @@ forge scorecard .
 <summary><b>Build from source</b></summary>
 
 ```bash
-git clone https://github.com/ansh44233/FORGE-ECC.git
-cd FORGE-ECC
+git clone https://github.com/ansh44233/forge.git
+cd forge
 npm ci
 npm run typecheck
 npm test
@@ -419,7 +419,7 @@ See the full [CHANGELOG](CHANGELOG.md).
 ## What's inside
 
 ```text
-FORGE-ECC/
+forge/
 |-- catalog/
 |   |-- agents/       # 72 specialist agents: planner, architect, reviewers per language, security, TDD, release
 |   |-- skills/       # 126 skills: verification, TDD, research, security + stack skills (installed per language)
@@ -611,7 +611,7 @@ forge shield . --sarif shield.sarif --fail-on high   # CI gate + GitHub code sca
 GitHub Action:
 
 ```yaml
-- uses: ansh44233/FORGE-ECC@v4.1.0
+- uses: ansh44233/forge@v4.1.0
   with:
     operation: shield
     fail-on: high
@@ -1160,7 +1160,7 @@ Example project configuration:
   "mcpServers": {
     "forge": {
       "command": "node",
-      "args": ["C:/path/to/FORGE-ECC/dist/mcp/server.js"],
+      "args": ["C:/path/to/forge/dist/mcp/server.js"],
       "env": {
         "FORGE_WORKSPACE": "C:/path/to/your-project"
       }
@@ -1226,7 +1226,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ansh44233/FORGE-ECC@v4.1.0
+      - uses: ansh44233/forge@v4.1.0
         with:
           version: v4.1.0
           project-path: .
@@ -1287,7 +1287,7 @@ FORGE is a TypeScript/Node.js application with a CLI entry point and focused cor
 ### Repository layout
 
 ```text
-FORGE-ECC/
+forge/
 ├── .forge/                 # Built-in evaluation data
 ├── .github/workflows/      # CI, release and sandbox workflows
 ├── api/
@@ -1438,8 +1438,8 @@ No. Shield is static analysis of known configuration locations. Guard is rule-ba
 ### Clone and install
 
 ```bash
-git clone https://github.com/ansh44233/FORGE-ECC.git
-cd FORGE-ECC
+git clone https://github.com/ansh44233/forge.git
+cd forge
 npm ci
 ```
 
@@ -1487,11 +1487,11 @@ For release-by-release changes, see [CHANGELOG.md](CHANGELOG.md).
 |---|---|
 | Product website | [forge-ecc.vercel.app](https://forge-ecc.vercel.app/) |
 | Get the GitHub App | [Install FORGE](https://forge-ecc.vercel.app/api/github/install) |
-| Source repository | [ansh44233/FORGE-ECC](https://github.com/ansh44233/FORGE-ECC) |
+| Source repository | [ansh44233/forge](https://github.com/ansh44233/forge) |
 | Organization | [FORGE WORKBENCH](https://github.com/forge-workbench) |
-| Releases | [GitHub Releases](https://github.com/ansh44233/FORGE-ECC/releases) |
-| Issues and bugs | [GitHub Issues](https://github.com/ansh44233/FORGE-ECC/issues) |
-| CI and automation | [GitHub Actions](https://github.com/ansh44233/FORGE-ECC/actions) |
+| Releases | [GitHub Releases](https://github.com/ansh44233/forge/releases) |
+| Issues and bugs | [GitHub Issues](https://github.com/ansh44233/forge/issues) |
+| CI and automation | [GitHub Actions](https://github.com/ansh44233/forge/actions) |
 | Roadmap | [Capability Roadmap](docs/FORGE-CAPABILITY-ROADMAP.md) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 | Provider guide | [docs/providers.md](docs/providers.md) |

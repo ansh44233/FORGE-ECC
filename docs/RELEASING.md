@@ -7,7 +7,7 @@ npm publishes from GitHub Actions with **trusted publishing**: an OIDC identity 
 1. **Create an npm account** at https://www.npmjs.com/signup and turn on two-factor authentication.
 2. **First publish from your machine:**
    ```bash
-   git clone https://github.com/ansh44233/FORGE-ECC.git && cd FORGE-ECC
+   git clone https://github.com/ansh44233/forge.git && cd forge
    npm ci
    npm login                      # opens the browser
    npm publish --access public    # runs typecheck, tests and build first (prepublishOnly)
@@ -15,7 +15,7 @@ npm publishes from GitHub Actions with **trusted publishing**: an OIDC identity 
    If npm says the name is taken, change `"name"` in `package.json` (for example to `@<your-npm-username>/forge`) and publish again.
 3. **Trust the release workflow:** on npmjs.com open the package → **Settings** → **Trusted Publisher** → **GitHub Actions**, then enter:
    - Organization or user: `ansh44233`
-   - Repository: `FORGE-ECC`
+   - Repository: `forge`
    - Workflow filename: `release.yml`
    - Environment: leave empty
    - Allow direct publishing with `npm publish`: **on**

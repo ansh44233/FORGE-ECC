@@ -48,9 +48,9 @@ runs:
         set -euo pipefail
         if [[ "$FORGE_VERSION" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
           # Released versions install the prebuilt package attached to the GitHub release (no build step).
-          npm install --global "https://github.com/ansh44233/FORGE-ECC/releases/download/${FORGE_VERSION}/forge-engineering-workbench-${BASH_REMATCH[1]}.tgz"
+          npm install --global "https://github.com/ansh44233/forge/releases/download/${FORGE_VERSION}/forge-engineering-workbench-${BASH_REMATCH[1]}.tgz"
         else
-          npm install --global "git+https://github.com/ansh44233/FORGE-ECC.git#${FORGE_VERSION}"
+          npm install --global "git+https://github.com/ansh44233/forge.git#${FORGE_VERSION}"
         fi
         forge --version
     - name: Run FORGE

@@ -16,7 +16,7 @@ npm run build
 Run this from the project you want Claude Code to work on. Replace the two absolute paths:
 
 ```bash
-claude mcp add --transport stdio forge --env FORGE_WORKSPACE=/absolute/path/to/your/project -- node /absolute/path/to/FORGE-ECC/dist/mcp/server.js
+claude mcp add --transport stdio forge --env FORGE_WORKSPACE=/absolute/path/to/your/project -- node /absolute/path/to/forge/dist/mcp/server.js
 ```
 
 The command registers a local stdio MCP server. Claude Code may ask you to approve or trust the project/server; review the displayed configuration before approving.

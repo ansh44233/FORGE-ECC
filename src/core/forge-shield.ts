@@ -540,7 +540,7 @@ export function toSarif(report: ShieldReport, version: string): Record<string, u
         driver: {
           name: "FORGE Shield",
           version,
-          informationUri: "https://github.com/ansh44233/FORGE-ECC",
+          informationUri: "https://github.com/ansh44233/forge",
           rules: usedRules.map(id => {
             const rule = ruleFor(id);
             const severity = rule && "severity" in rule ? rule.severity : "medium";
