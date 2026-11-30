@@ -107,6 +107,13 @@ Using Codex? `codex plugin marketplace add ansh44233/FORGE-ECC` then `codex plug
 
 <p align="center"><a href="#install-forge">Jump to install ↓</a></p>
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/forge-logo.svg" />
+    <img src="docs/readme/forge-logo-dark.svg" alt="FORGE" height="46" />
+  </picture>
+</p>
+
 # FORGE
 
 Coding agents are fast, but they also claim things they never checked, skip tests and go wherever their permissions let them. **FORGE gives your agents a verified way to work:** it guards every shell command, makes the agent loop until real checks pass, scans its permissions and MCP config, and races agents against each other on your own tests.
@@ -825,8 +832,6 @@ The **FORGE Control Center** at [`/app/`](https://forge-ecc.vercel.app/app/) (si
 | **Harnesses** | Which of the 10 tools the repo uses, which FORGE covers, where Guard is live, and the MCP server matrix |
 
 Collaborators with write access can open setup and repair pull requests in one click. Memory, instincts and loops come from the committed `.forge/` files, so teams choose what they share.
-
-<p align="center"><img src="docs/control-center-fleet.jpg" alt="FORGE Control Center fleet view" width="100%" /></p>
 
 <table>
   <tr>
