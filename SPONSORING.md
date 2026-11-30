@@ -33,5 +33,5 @@ One-time sponsorships, credits for FORGE's CI or AI providers, and in-kind suppo
 
 ## How to sponsor
 
-- **Individuals:** use the **Sponsor** button on the repository (GitHub Sponsors).
+- **Individuals:** GitHub Sponsors is coming soon. Until then, email [anshbtech97@gmail.com](mailto:anshbtech97@gmail.com?subject=FORGE%20sponsorship).
 - **Companies and partners:** email **[anshbtech97@gmail.com](mailto:anshbtech97@gmail.com?subject=FORGE%20sponsorship)** with the tier or integration you have in mind. We'll reply within a few days.
