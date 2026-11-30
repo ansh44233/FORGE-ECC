@@ -3,18 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ansh44233/FORGE-ECC/stargazers"><img src="https://img.shields.io/github/stars/ansh44233/FORGE-ECC?style=flat&logo=github&color=ffa53a" alt="GitHub stars" /></a>
-  <a href="https://github.com/ansh44233/FORGE-ECC/forks"><img src="https://img.shields.io/github/forks/ansh44233/FORGE-ECC?style=flat" alt="GitHub forks" /></a>
-  <a href="https://github.com/ansh44233/FORGE-ECC/graphs/contributors"><img src="https://img.shields.io/github/contributors/ansh44233/FORGE-ECC?style=flat" alt="Contributors" /></a>
   <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/v/forge-engineering-workbench?logo=npm&label=npm&color=cb3837" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/forge-engineering-workbench"><img src="https://img.shields.io/npm/dw/forge-engineering-workbench?logo=npm&label=downloads" alt="npm weekly downloads" /></a>
-  <p align="center">
-  <a href="https://m8ven.ai/mcp/ansh44233/forge-ecc?s=readme">
-    <img
-      src="https://m8ven.ai/badge/mcp/ansh44233/forge-ecc"
-      alt="M8ven Score"
-    />
-  </a>
+  <a href="https://github.com/ansh44233/FORGE-ECC/releases"><img src="https://img.shields.io/github/v/release/ansh44233/FORGE-ECC?color=ffa53a&label=release" alt="Latest release" /></a>
+  <a href="https://m8ven.ai/mcp/ansh44233/forge-ecc?s=readme"><img src="https://m8ven.ai/badge/mcp/ansh44233/forge-ecc" alt="M8ven Score" height="20" /></a>
 </p>
 
 <p align="center">
@@ -44,6 +35,27 @@
 ```
 
 Using Codex? `codex plugin marketplace add ansh44233/FORGE-ECC` then `codex plugin add forge@forge`. Want the full CLI with runtime hooks? See [Install FORGE](#install-forge). Pick one path per harness; don't stack them.
+
+<details>
+<summary><b>Every installation method</b> (11 ways, all free)</summary>
+<br />
+
+<table>
+<tr><th align="left">Method</th><th align="left">Command</th><th align="left">What you get</th></tr>
+<tr><td><b>Claude Code plugin</b></td><td><code>/plugin marketplace add ansh44233/FORGE-ECC</code><br><code>/plugin install forge@forge</code></td><td>Inside Claude Code. 72 agents, 126 skills, 42 commands. No Node.js needed.</td></tr>
+<tr><td><b>Codex plugin</b></td><td><code>codex plugin marketplace add ansh44233/FORGE-ECC</code><br><code>codex plugin add forge@forge</code></td><td>The 126 skills. Add the CLI for Codex hooks, agents and rules.</td></tr>
+<tr><td><b>npm (global CLI)</b></td><td><code>npm install --global forge-engineering-workbench</code><br><code>forge install . --hooks --statusline</code></td><td>Node.js 22+. Detects the tools in your repo and installs each in its own format.</td></tr>
+<tr><td><b>npx (no global install)</b></td><td><code>npx forge-engineering-workbench install . --hooks</code></td><td>One-off install into the current project.</td></tr>
+<tr><td><b>Pick your tools</b></td><td><code>forge install . --target claude,cursor,codex,gemini --hooks</code></td><td>Targets: claude, codex, cursor, gemini, opencode, copilot, windsurf, kiro, cline, zed.</td></tr>
+<tr><td><b>Every tool at once</b></td><td><code>forge install . --target all</code></td><td>All 10 coding tools in one run.</td></tr>
+<tr><td><b>Preview first</b></td><td><code>forge install . --dry-run</code></td><td>Shows every file FORGE would write. Nothing changes.</td></tr>
+<tr><td><b>GitHub release (.tgz)</b></td><td><code>npm install --global https://github.com/ansh44233/FORGE-ECC/releases/download/v4.1.0/forge-engineering-workbench-4.1.0.tgz</code></td><td>Same CLI from the GitHub release. Works in Windows PowerShell too.</td></tr>
+<tr><td><b>From source</b></td><td><code>git clone https://github.com/ansh44233/FORGE-ECC.git</code><br><code>cd FORGE-ECC &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm link</code></td><td>For contributors.</td></tr>
+<tr><td><b>GitHub App</b></td><td><a href="https://forge-ecc.vercel.app/api/github/install">Install the App</a>, then comment <code>/forge analyze</code></td><td>FORGE opens a setup pull request for your repository.</td></tr>
+<tr><td><b>Remove FORGE</b></td><td><code>forge uninstall . --dry-run</code><br><code>forge uninstall .</code></td><td>Removes only files you didn't edit. Your own settings stay.</td></tr>
+</table>
+
+</details>
 
 <div align="center">
 
@@ -366,6 +378,7 @@ The agent changed what the checks measure. Review the diff before trusting any r
 
 ## What's new in 4.1
 
+- **New brand and site.** A new FORGE logo, a rebuilt [website](https://forge-ecc.vercel.app/) with every installation method in one place, and a refreshed [Control Center](https://forge-ecc.vercel.app/app/). After installing the GitHub App you now land straight in the Control Center.
 - **Proof you can check:** the [Guard benchmark](docs/benchmarks/guard.md) catches 73/73 dangerous commands with a 2% false-positive rate, and it found and closed real bypasses such as `rm -Rf /etc` and `curl … | python3`.
 - **FORGE Arena:** a [coding-agent leaderboard](#forge) on 8 verified tasks. An agent that deletes tests scores zero.
 - **One-command install:** a native Claude Code plugin, a Codex plugin, and npm (`npm install -g forge-engineering-workbench`).
